@@ -195,7 +195,8 @@ jobs:
   # ╚─────────────────────────╝
   build-docs:
     name: Build and deploy documentation to GitHub Pages
-    runs-on: ubuntu-latest
+    # Pinned: the graphviz package on ubuntu-latest (26.04) no longer provides `gvpack`
+    runs-on: ubuntu-24.04
     needs: [tests, prepare-release]
     if: |
       always()
