@@ -16,6 +16,9 @@
                  xmlns:gli="clr-namespace:Bonsai.Shaders.Input;assembly=Bonsai.Shaders"
                  xmlns:sys="clr-namespace:System;assembly=mscorlib"
                  xmlns:ui="clr-namespace:Bonsai.Design;assembly=Bonsai.Design"
+                 xmlns:cored="clr-namespace:AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design"
+                 xmlns:viddes="clr-namespace:AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design"
+                 xmlns:manipdes="clr-namespace:AllenNeuralDynamics.AindManipulator.Design;assembly=AllenNeuralDynamics.AindManipulator.Design"
                  xmlns="https://bonsai-rx.org/2018/workflow">
   <Workflow>
     <Nodes>
@@ -59,105 +62,51 @@
               <Name>CameraVisualizer</Name>
               <Workflow>
                 <Nodes>
+                  <Expression xsi:type="cored:ImGuiPanelBuilder">
+                    <cored:Name>TriggeredCameras</cored:Name>
+                  </Expression>
                   <Expression xsi:type="SubscribeSubject">
                     <Name>TriggeredCamerasStream</Name>
                   </Expression>
-                  <Expression xsi:type="gui:SliderBuilder">
-                    <gui:Name>Transparency</gui:Name>
-                    <gui:Enabled>true</gui:Enabled>
-                    <gui:Visible>true</gui:Visible>
-                    <gui:Minimum>0</gui:Minimum>
-                    <gui:Maximum>1</gui:Maximum>
-                    <gui:DecimalPlaces>2</gui:DecimalPlaces>
-                    <gui:Value>1</gui:Value>
-                  </Expression>
-                  <Expression xsi:type="PropertyMapping">
-                    <PropertyMappings>
-                      <Property Name="OverlayAlpha" />
-                    </PropertyMappings>
-                  </Expression>
-                  <Expression xsi:type="IncludeWorkflow" Path="Extensions\SpinnakerCameraControllerVisualizer.bonsai">
-                    <Minimum>1</Minimum>
-                    <Maximum>254</Maximum>
-                    <OverlayAlpha>1</OverlayAlpha>
-                  </Expression>
-                  <Expression xsi:type="VisualizerMapping">
-                    <VisualizerType xsi:type="TypeMapping" TypeArguments="gui:TableLayoutPanelVisualizer" />
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="viddes:CameraVisualizer">
+                      <viddes:Name>TriggeredCameras</viddes:Name>
+                      <viddes:ShowSaturation>true</viddes:ShowSaturation>
+                      <viddes:LowThreshold>1</viddes:LowThreshold>
+                      <viddes:HighThreshold>254</viddes:HighThreshold>
+                    </Combinator>
                   </Expression>
                   <Expression xsi:type="VisualizerMapping" />
-                  <Expression xsi:type="gui:TableLayoutPanelBuilder">
-                    <gui:Name>CameraVisualizer</gui:Name>
-                    <gui:Enabled>true</gui:Enabled>
-                    <gui:Visible>true</gui:Visible>
-                    <gui:ColumnCount>1</gui:ColumnCount>
-                    <gui:RowCount>2</gui:RowCount>
-                    <gui:ColumnStyles />
-                    <gui:RowStyles>
-                      <gui:RowStyle>
-                        <gui:SizeType>Percent</gui:SizeType>
-                        <gui:Height>0.9</gui:Height>
-                      </gui:RowStyle>
-                      <gui:RowStyle>
-                        <gui:SizeType>Percent</gui:SizeType>
-                        <gui:Height>0.1</gui:Height>
-                      </gui:RowStyle>
-                    </gui:RowStyles>
-                    <gui:CellSpans />
+                  <Expression xsi:type="cored:ImGuiPanelBuilder">
+                    <cored:Name>TriggeredCameras2</cored:Name>
                   </Expression>
-                  <Expression xsi:type="VisualizerMapping" />
                   <Expression xsi:type="SubscribeSubject">
                     <Name>TriggeredCamerasStream</Name>
                   </Expression>
-                  <Expression xsi:type="gui:SliderBuilder">
-                    <gui:Name>Transparency</gui:Name>
-                    <gui:Enabled>true</gui:Enabled>
-                    <gui:Visible>true</gui:Visible>
-                    <gui:Minimum>0</gui:Minimum>
-                    <gui:Maximum>1</gui:Maximum>
-                    <gui:DecimalPlaces>2</gui:DecimalPlaces>
-                    <gui:Value>1</gui:Value>
-                  </Expression>
-                  <Expression xsi:type="PropertyMapping">
-                    <PropertyMappings>
-                      <Property Name="OverlayAlpha" />
-                    </PropertyMappings>
-                  </Expression>
-                  <Expression xsi:type="IncludeWorkflow" Path="Extensions\SpinnakerCameraControllerVisualizer.bonsai">
-                    <Minimum>1</Minimum>
-                    <Maximum>254</Maximum>
-                    <OverlayAlpha>1</OverlayAlpha>
-                  </Expression>
-                  <Expression xsi:type="VisualizerMapping">
-                    <VisualizerType xsi:type="TypeMapping" TypeArguments="gui:TableLayoutPanelVisualizer" />
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="viddes:CameraVisualizer">
+                      <viddes:Name>TriggeredCameras2</viddes:Name>
+                      <viddes:ShowSaturation>true</viddes:ShowSaturation>
+                      <viddes:LowThreshold>1</viddes:LowThreshold>
+                      <viddes:HighThreshold>254</viddes:HighThreshold>
+                    </Combinator>
                   </Expression>
                   <Expression xsi:type="VisualizerMapping" />
-                  <Expression xsi:type="gui:TableLayoutPanelBuilder">
-                    <gui:Name>CameraVisualizer</gui:Name>
-                    <gui:Enabled>true</gui:Enabled>
-                    <gui:Visible>true</gui:Visible>
-                    <gui:ColumnCount>1</gui:ColumnCount>
-                    <gui:RowCount>2</gui:RowCount>
-                    <gui:ColumnStyles />
-                    <gui:RowStyles>
-                      <gui:RowStyle>
-                        <gui:SizeType>Percent</gui:SizeType>
-                        <gui:Height>0.9</gui:Height>
-                      </gui:RowStyle>
-                      <gui:RowStyle>
-                        <gui:SizeType>Percent</gui:SizeType>
-                        <gui:Height>0.1</gui:Height>
-                      </gui:RowStyle>
-                    </gui:RowStyles>
-                    <gui:CellSpans />
+                  <Expression xsi:type="cored:ImGuiPanelBuilder">
+                    <cored:Name>MonitoringCameras</cored:Name>
                   </Expression>
-                  <Expression xsi:type="VisualizerMapping" />
                   <Expression xsi:type="SubscribeSubject">
                     <Name>MonitoringCamerasStream</Name>
                   </Expression>
-                  <Expression xsi:type="IncludeWorkflow" Path="Extensions\WebCameraControllerVisualizer.bonsai" />
-                  <Expression xsi:type="VisualizerMapping">
-                    <VisualizerType xsi:type="TypeMapping" TypeArguments="gui:TableLayoutPanelVisualizer" />
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="viddes:CameraVisualizer">
+                      <viddes:Name>MonitoringCameras</viddes:Name>
+                      <viddes:ShowSaturation>true</viddes:ShowSaturation>
+                      <viddes:LowThreshold>1</viddes:LowThreshold>
+                      <viddes:HighThreshold>254</viddes:HighThreshold>
+                    </Combinator>
                   </Expression>
+                  <Expression xsi:type="VisualizerMapping" />
                   <Expression xsi:type="gui:TableLayoutPanelBuilder">
                     <gui:Name>CameraVisualizer</gui:Name>
                     <gui:Enabled>true</gui:Enabled>
@@ -171,28 +120,19 @@
                   <Expression xsi:type="WorkflowOutput" />
                 </Nodes>
                 <Edges>
+                  <Edge From="0" To="2" Label="Source1" />
                   <Edge From="0" To="3" Label="Source1" />
-                  <Edge From="1" To="2" Label="Source1" />
-                  <Edge From="1" To="5" Label="Source1" />
-                  <Edge From="2" To="3" Label="Source2" />
-                  <Edge From="3" To="4" Label="Source1" />
+                  <Edge From="1" To="2" Label="Source2" />
+                  <Edge From="3" To="12" Label="Source1" />
                   <Edge From="4" To="6" Label="Source1" />
+                  <Edge From="4" To="7" Label="Source1" />
                   <Edge From="5" To="6" Label="Source2" />
-                  <Edge From="6" To="7" Label="Source1" />
-                  <Edge From="7" To="19" Label="Source1" />
+                  <Edge From="7" To="12" Label="Source2" />
+                  <Edge From="8" To="10" Label="Source1" />
                   <Edge From="8" To="11" Label="Source1" />
-                  <Edge From="9" To="10" Label="Source1" />
-                  <Edge From="9" To="13" Label="Source1" />
-                  <Edge From="10" To="11" Label="Source2" />
-                  <Edge From="11" To="12" Label="Source1" />
-                  <Edge From="12" To="14" Label="Source1" />
-                  <Edge From="13" To="14" Label="Source2" />
-                  <Edge From="14" To="15" Label="Source1" />
-                  <Edge From="15" To="19" Label="Source2" />
-                  <Edge From="16" To="17" Label="Source1" />
-                  <Edge From="17" To="18" Label="Source1" />
-                  <Edge From="18" To="19" Label="Source3" />
-                  <Edge From="19" To="20" Label="Source1" />
+                  <Edge From="9" To="10" Label="Source2" />
+                  <Edge From="11" To="12" Label="Source3" />
+                  <Edge From="12" To="13" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
@@ -1125,10 +1065,44 @@ it.Item6 as Notes)
             <Expression xsi:type="VisualizerMapping">
               <VisualizerType xsi:type="TypeMapping" TypeArguments="gui:TableLayoutPanelVisualizer" />
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="Extensions\AindManipulatorGui.bonsai" />
-            <Expression xsi:type="VisualizerMapping">
-              <VisualizerType xsi:type="TypeMapping" TypeArguments="gui:TableLayoutPanelVisualizer" />
+            <Expression xsi:type="rx:Defer">
+              <Name>ManipulatorVisualizer</Name>
+              <Workflow>
+                <Nodes>
+                  <Expression xsi:type="cored:ImGuiPanelBuilder">
+                    <cored:Name>Manipulator</cored:Name>
+                  </Expression>
+                  <Expression xsi:type="SubscribeSubject">
+                    <Name>Manipulator</Name>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="manipdes:AindManipulatorVisualizer">
+                      <manipdes:Name>Manipulator</manipdes:Name>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="VisualizerMapping" />
+                  <Expression xsi:type="gui:TableLayoutPanelBuilder">
+                    <gui:Name>Manipulator</gui:Name>
+                    <gui:Enabled>true</gui:Enabled>
+                    <gui:Visible>true</gui:Visible>
+                    <gui:ColumnCount>1</gui:ColumnCount>
+                    <gui:RowCount>1</gui:RowCount>
+                    <gui:ColumnStyles />
+                    <gui:RowStyles />
+                    <gui:CellSpans />
+                  </Expression>
+                  <Expression xsi:type="WorkflowOutput" />
+                </Nodes>
+                <Edges>
+                  <Edge From="0" To="2" Label="Source1" />
+                  <Edge From="0" To="3" Label="Source1" />
+                  <Edge From="1" To="2" Label="Source2" />
+                  <Edge From="3" To="4" Label="Source1" />
+                  <Edge From="4" To="5" Label="Source1" />
+                </Edges>
+              </Workflow>
             </Expression>
+            <Expression xsi:type="VisualizerMapping" />
             <Expression xsi:type="rx:Defer">
               <Name>LauncherControl</Name>
               <Workflow>

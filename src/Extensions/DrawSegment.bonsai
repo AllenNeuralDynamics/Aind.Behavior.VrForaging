@@ -143,7 +143,7 @@ PostCorridorSpecs.CenterZ as CenterZ)</scr:Expression>
               </PropertyMappings>
               <Selector>Item1</Selector>
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DrawScaledTexturedModel.bonsai">
+            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DrawScaledTexturedModel.bonsai">
               <TranslationX>0</TranslationX>
               <TranslationY>0</TranslationY>
               <TranslationZ>25</TranslationZ>
@@ -216,7 +216,7 @@ CorridorSpecs.Size.Height as TranslationY)</scr:Expression>
               </PropertyMappings>
               <Selector>Item1</Selector>
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DrawScaledTexturedModel.bonsai">
+            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DrawScaledTexturedModel.bonsai">
               <TranslationX>0</TranslationX>
               <TranslationY>0</TranslationY>
               <TranslationZ>25</TranslationZ>
@@ -291,7 +291,7 @@ PostCorridorSpecs.NegOffsetX as NegOffsetX)</scr:Expression>
               </PropertyMappings>
               <Selector>Item1</Selector>
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DrawScaledTexturedModel.bonsai">
+            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DrawScaledTexturedModel.bonsai">
               <TranslationX>0</TranslationX>
               <TranslationY>0</TranslationY>
               <TranslationZ>25</TranslationZ>
@@ -367,7 +367,7 @@ CorridorSpecs.Size.Height as TranslationY)</scr:Expression>
               </PropertyMappings>
               <Selector>Item1</Selector>
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DrawScaledTexturedModel.bonsai">
+            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DrawScaledTexturedModel.bonsai">
               <TranslationX>0</TranslationX>
               <TranslationY>0</TranslationY>
               <TranslationZ>25</TranslationZ>
