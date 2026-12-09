@@ -1,0 +1,15 @@
+{
+  "aind_behavior_services_pkg_version": "0.13.7",
+  "version": "0.13.7",
+  "experiment": "AindVrForaging",
+  "experimenter": [
+    "preview"
+  ],
+  "date": "2026-10-04T21:49:36.546664Z",
+  "session_name": "preview",
+  "subject": "000000",
+  "notes": "Synthetic session for VisualizersPreview.bonsai",
+  "commit_hash": null,
+  "allow_dirty_repo": true,
+  "skip_hardware_validation": true
+}
