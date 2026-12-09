@@ -18,14 +18,29 @@ namespace AllenNeuralDynamics.VrForaging
     [Description("Draws a rolling ethogram of software events on every frame tick. Source1 = Tuple<Unit, double> (tick and current timestamp); Source2 = SoftwareEvent stream.")]
     public class SoftwareEventDisplay
     {
+        bool visible = true;
         [Description("Whether the ethogram is drawn.")]
-        public bool Visible { get; set; } = true;
+        public bool Visible
+        {
+            get { return visible; }
+            set { visible = value; }
+        }
 
+        double windowSize = 1000;
         [Description("The width of the time window, in seconds.")]
-        public double WindowSize { get; set; } = 1000;
+        public double WindowSize
+        {
+            get { return windowSize; }
+            set { windowSize = value; }
+        }
 
+        float fontSize = AindImGuiStyle.FontSize;
         [Description("The font size, in pixels at 96 DPI.")]
-        public float FontSize { get; set; } = AindImGuiStyle.FontSize;
+        public float FontSize
+        {
+            get { return fontSize; }
+            set { fontSize = value; }
+        }
 
         public IObservable<Tuple<Unit, double>> Process(IObservable<Tuple<Unit, double>> frames, IObservable<SoftwareEvent> data)
         {

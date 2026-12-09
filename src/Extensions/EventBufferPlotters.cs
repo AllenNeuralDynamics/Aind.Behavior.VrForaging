@@ -138,7 +138,7 @@ namespace AllenNeuralDynamics.VrForaging
         {
             if (Seconds.Length == 0) return;
             // No color: the text color of the current theme.
-            var color = Color ?? ImGui.GetStyle().Colors[(int)ImGuiCol.Text];
+            var color = Color ?? *ImGui.GetStyleColorVec4(ImGuiCol.Text);
             if (Marker.HasValue)
             {
                 var yys = Enumerable.Repeat(YPoint, Seconds.Length).ToArray();

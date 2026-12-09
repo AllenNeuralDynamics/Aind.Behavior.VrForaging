@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -18,11 +18,21 @@ namespace AllenNeuralDynamics.VrForaging
     {
         static readonly string[] Fields = { "Probability", "Amount", "Available" };
 
+        bool visible = true;
         [Description("Whether the charts are drawn.")]
-        public bool Visible { get; set; } = true;
+        public bool Visible
+        {
+            get { return visible; }
+            set { visible = value; }
+        }
 
+        float fontSize = AindImGuiStyle.FontSize;
         [Description("The font size, in pixels at 96 DPI.")]
-        public float FontSize { get; set; } = AindImGuiStyle.FontSize;
+        public float FontSize
+        {
+            get { return fontSize; }
+            set { fontSize = value; }
+        }
 
         public IObservable<TTickSource> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<PatchState> data)
         {
@@ -69,7 +79,7 @@ namespace AllenNeuralDynamics.VrForaging
                 case "Probability": return state.Probability;
                 case "Amount": return state.Amount;
                 case "Available": return state.Available;
-                default: throw new ArgumentException("Invalid field.", nameof(field));
+                default: throw new ArgumentException("Invalid field.", "field");
             }
         }
 

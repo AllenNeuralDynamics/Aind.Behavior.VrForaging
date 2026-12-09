@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Reactive.Linq;
 using AllenNeuralDynamics.Core.Design;
@@ -16,11 +16,21 @@ using Hexa.NET.ImPlot;
 [Description("Applies font size and line width style settings to all downstream plot operators for each plot frame. Sizes are in pixels at 96 DPI.")]
 public class PlotStyle
 {
+    float fontSize = AindImGuiStyle.FontSize;
     [Description("The font size of the plot, in pixels at 96 DPI.")]
-    public float FontSize { get; set; } = AindImGuiStyle.FontSize;
+    public float FontSize
+    {
+        get { return fontSize; }
+        set { fontSize = value; }
+    }
 
+    float lineWidth = 1f;
     [Description("The width of plotted lines, in pixels at 96 DPI.")]
-    public float LineWidth { get; set; } = 1f;
+    public float LineWidth
+    {
+        get { return lineWidth; }
+        set { lineWidth = value; }
+    }
 
     public IObservable<T> Process<T>(IObservable<T> source)
     {

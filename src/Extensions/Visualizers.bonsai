@@ -108,10 +108,17 @@
                       <viddes:HighThreshold>254</viddes:HighThreshold>
                     </Combinator>
                   </Expression>
+                  <Expression xsi:type="rx:PublishSubject">
+                    <Name>CameraTick</Name>
+                  </Expression>
+                  <Expression xsi:type="SubscribeSubject">
+                    <Name>CameraTick</Name>
+                  </Expression>
                 </Nodes>
                 <Edges>
-                  <Edge From="0" To="1" Label="Source1" />
-                  <Edge From="0" To="2" Label="Source1" />
+                  <Edge From="0" To="12" Label="Source1" />
+                  <Edge From="12" To="1" Label="Source1" />
+                  <Edge From="13" To="2" Label="Source1" />
                   <Edge From="2" To="3" Label="Source1" />
                   <Edge From="2" To="6" Label="Source1" />
                   <Edge From="2" To="9" Label="Source1" />
@@ -138,6 +145,7 @@
                   <Expression xsi:type="cored:ImGuiRegionBuilder">
                     <cored:Name>Summary</cored:Name>
                     <cored:Visible>true</cored:Visible>
+                    <cored:Top>0</cored:Top>
                     <cored:Height>0.38</cored:Height>
                     <cored:MinHeight>40</cored:MinHeight>
                     <cored:Card>true</cored:Card>
@@ -460,6 +468,7 @@
                   <Expression xsi:type="cored:ImGuiRegionBuilder">
                     <cored:Name>Ethogram</cored:Name>
                     <cored:Visible>true</cored:Visible>
+                    <cored:Top>0.38</cored:Top>
                     <cored:Height>0.3</cored:Height>
                     <cored:MinHeight>40</cored:MinHeight>
                     <cored:Card>true</cored:Card>
@@ -648,6 +657,7 @@
                   <Expression xsi:type="cored:ImGuiRegionBuilder">
                     <cored:Name>Sensors</cored:Name>
                     <cored:Visible>true</cored:Visible>
+                    <cored:Top>0.68</cored:Top>
                     <cored:Height>0</cored:Height>
                     <cored:MinHeight>40</cored:MinHeight>
                     <cored:Card>true</cored:Card>
@@ -1006,18 +1016,25 @@
                       </Edges>
                     </Workflow>
                   </Expression>
+                                                      <Expression xsi:type="rx:PublishSubject">
+                                                        <Name>TaskTick</Name>
+                                                      </Expression>
+                                                      <Expression xsi:type="SubscribeSubject">
+                                                        <Name>TaskTick</Name>
+                                                      </Expression>
                 </Nodes>
                 <Edges>
-                  <Edge From="0" To="1" Label="Source1" />
-                  <Edge From="0" To="2" Label="Source1" />
+                  <Edge From="0" To="20" Label="Source1" />
+                                                      <Edge From="20" To="1" Label="Source1" />
+                                                      <Edge From="21" To="2" Label="Source1" />
                   <Edge From="2" To="3" Label="Source1" />
                   <Edge From="3" To="4" Label="Source1" />
                   <Edge From="4" To="5" Label="Source1" />
                   <Edge From="3" To="6" Label="Source1" />
                   <Edge From="6" To="7" Label="Source1" />
-                  <Edge From="0" To="8" Label="Source1" />
+                  <Edge From="21" To="8" Label="Source1" />
                   <Edge From="8" To="9" Label="Source1" />
-                  <Edge From="0" To="10" Label="Source1" />
+                  <Edge From="21" To="10" Label="Source1" />
                   <Edge From="10" To="11" Label="Source1" />
                   <Edge From="11" To="12" Label="Source1" />
                   <Edge From="12" To="13" Label="Source1" />
@@ -1030,9 +1047,7 @@
                 </Edges>
               </Workflow>
             </Expression>
-            <Expression xsi:type="VisualizerMapping">
-              <VisualizerType xsi:type="TypeMapping" TypeArguments="gui:TableLayoutPanelVisualizer" />
-            </Expression>
+            <Expression xsi:type="VisualizerMapping" />
             <Expression xsi:type="rx:Defer">
               <Name>ManipulatorVisualizer</Name>
               <Workflow>
@@ -1049,10 +1064,17 @@
                       <manipdes:Name>Manipulator</manipdes:Name>
                     </Combinator>
                   </Expression>
+                  <Expression xsi:type="rx:PublishSubject">
+                    <Name>ManipulatorTick</Name>
+                  </Expression>
+                  <Expression xsi:type="SubscribeSubject">
+                    <Name>ManipulatorTick</Name>
+                  </Expression>
                 </Nodes>
                 <Edges>
-                  <Edge From="0" To="1" Label="Source1" />
-                  <Edge From="0" To="3" Label="Source1" />
+                  <Edge From="0" To="4" Label="Source1" />
+                  <Edge From="4" To="1" Label="Source1" />
+                  <Edge From="5" To="3" Label="Source1" />
                   <Edge From="2" To="3" Label="Source2" />
                 </Edges>
               </Workflow>

@@ -11,11 +11,21 @@ using Hexa.NET.ImGui;
 [Description("Draws the subject and experimenters as a one-line status bar on every frame tick.")]
 public class SessionInfoFooterVisualizer
 {
+    bool visible = true;
     [Description("Whether the footer is drawn.")]
-    public bool Visible { get; set; } = true;
+    public bool Visible
+    {
+        get { return visible; }
+        set { visible = value; }
+    }
 
+    float fontSize = AindImGuiStyle.FontSize;
     [Description("The font size, in pixels at 96 DPI.")]
-    public float FontSize { get; set; } = AindImGuiStyle.FontSize;
+    public float FontSize
+    {
+        get { return fontSize; }
+        set { fontSize = value; }
+    }
 
     [Description("The subject. Map it with PropertyMapping.")]
     public string Subject { get; set; }
