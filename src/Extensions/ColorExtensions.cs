@@ -7,9 +7,9 @@ static class ColorExtensions
     public static readonly Dictionary<VirtualSiteLabels, Vector4> SiteColors = new Dictionary<VirtualSiteLabels, Vector4>
     {
         { VirtualSiteLabels.RewardSite, Vector4.Zero},
-        { VirtualSiteLabels.InterSite, new Vector4(0.3f, 0.3f, 0.3f, 1f) }, // #4d4d4d
-        { VirtualSiteLabels.InterPatch, new Vector4(0.8f, 0.8f, 0.8f, 1f) }, // #ccccccff
-        { VirtualSiteLabels.PostPatch, new Vector4(0.8f, 0.8f, 0.8f, 1f) }, // #cccccc
+        { VirtualSiteLabels.InterSite, new Vector4(0.200f, 0.216f, 0.247f, 1f) }, // #33373f, dark: the gaps between reward sites
+        { VirtualSiteLabels.InterPatch, new Vector4(0.294f, 0.318f, 0.357f, 1f) }, // #4b515b, a little lighter: between patches
+        { VirtualSiteLabels.PostPatch, new Vector4(0.294f, 0.318f, 0.357f, 1f) }, // #4b515b
         { VirtualSiteLabels.Unspecified, new Vector4(0.0f, 0.0f, 0.0f, 1f) }, // #000000
     };
 

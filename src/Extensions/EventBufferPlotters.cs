@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -138,12 +138,14 @@ namespace AllenNeuralDynamics.VrForaging
         {
             if (Seconds.Length == 0) return;
             // No color: the text color of the current theme.
+            // No color: the text color of the current theme, a little transparent so ticks stay quiet.
             var color = Color ?? *ImGui.GetStyleColorVec4(ImGuiCol.Text);
+            if (!Color.HasValue) color.W *= 0.65f;
             if (Marker.HasValue)
             {
                 var yys = Enumerable.Repeat(YPoint, Seconds.Length).ToArray();
                 ImPlot.PushStyleVar(ImPlotStyleVar.FillAlpha, 1f);
-                ImPlot.SetNextMarkerStyle(Marker.Value, ImGuiDpi.Px(Size), color, ImGuiDpi.Px(1f), color);
+                ImPlot.SetNextMarkerStyle(Marker.Value, ImGuiDpi.Px(Size), color, ImGuiDpi.Px(1.5f), new Vector4(0.08f, 0.09f, 0.10f, 1f));
                 fixed (double* x = Seconds)
                 fixed (double* y = yys)
                 {
@@ -213,7 +215,9 @@ namespace AllenNeuralDynamics.VrForaging
                     ? ColorExtensions.PatchColors[e.PatchIndex % ColorExtensions.PatchColors.Count]
                     : ColorExtensions.SiteColors[e.Label];
 
-                ImPlot.SetNextFillStyle(color, 0.8f);
+                // Patches keep their bar-chart colour, softened so markers and velocity read on top;
+                // the dark neutral sites stay opaque.
+                ImPlot.SetNextFillStyle(color, e.Label == VirtualSiteLabels.RewardSite ? 0.55f : 1f);
                 double[] yHigh = new double[] { 1, 1 };
 
                 fixed (double* x = timestamps)

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -13,13 +13,13 @@ namespace AllenNeuralDynamics.VrForaging
 {
     [Combinator]
     [WorkflowElementCategory(ElementCategory.Combinator)]
-    [Description("Draws the probability, amount and availability of each patch as bar charts, side by side, on every frame tick.")]
+    [Description("Draws the probability, amount or availability of each patch as one bar chart, with a combo to pick which, on every frame tick.")]
     public class PatchStateVisualizer
     {
         static readonly string[] Fields = { "Probability", "Amount", "Available" };
 
         bool visible = true;
-        [Description("Whether the charts are drawn.")]
+        [Description("Whether the chart is drawn.")]
         public bool Visible
         {
             get { return visible; }
@@ -36,12 +36,30 @@ namespace AllenNeuralDynamics.VrForaging
 
         public IObservable<TTickSource> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<PatchState> data)
         {
+            return Draw(frames, data, Observable.Never<AindVrForagingDataSchema.Patch>());
+        }
+
+        // Source3 = the patches (for example GlobalActivePatch), so hovering a bar shows the patch label.
+        public IObservable<TTickSource> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<PatchState> data, IObservable<AindVrForagingDataSchema.Patch> patches)
+        {
+            return Draw(frames, data, patches);
+        }
+
+        IObservable<TTickSource> Draw<TTickSource>(IObservable<TTickSource> frames, IObservable<PatchState> data, IObservable<AindVrForagingDataSchema.Patch> patches)
+        {
             return Observable.Defer(() =>
             {
                 var scopeId = ImGuiWidgets.NewScopeId();
                 var patchStates = new SortedDictionary<int, PatchState>();
                 var stateLock = new object();
+                var mode = 0;
+                var labels = new Dictionary<int, string>();
                 var dataSub = data.Subscribe(state => { lock (stateLock) patchStates[state.PatchId] = state; });
+                var patchSub = patches.Subscribe(patch =>
+                {
+                    if (patch == null) return;
+                    lock (stateLock) labels[patch.StateIndex] = patch.Label;
+                });
 
                 return frames.Do(_ =>
                 {
@@ -49,7 +67,12 @@ namespace AllenNeuralDynamics.VrForaging
                     if (!Visible) return;
 
                     PatchState[] snapshot;
-                    lock (stateLock) snapshot = patchStates.Values.ToArray();
+                    Dictionary<int, string> names;
+                    lock (stateLock)
+                    {
+                        snapshot = patchStates.Values.ToArray();
+                        names = new Dictionary<int, string>(labels);
+                    }
 
                     ImGui.PushID(scopeId);
                     ImGui.PushFont(ImGui.GetFont(), FontSize);
@@ -57,18 +80,16 @@ namespace AllenNeuralDynamics.VrForaging
                     {
                         ImGui.TextDisabled("No patch state yet");
                     }
-                    else if (ImGui.BeginTable("##PatchColumns", Fields.Length, ImGuiTableFlags.SizingStretchSame, ImGui.GetContentRegionAvail()))
+                    else
                     {
-                        foreach (var field in Fields)
-                        {
-                            ImGui.TableNextColumn();
-                            DrawChart(snapshot, field);
-                        }
-                        ImGui.EndTable();
+                        // One chart; the combo picks which value of the patches it shows.
+                        ImGui.SetNextItemWidth(Math.Max(ImGuiDpi.Px(100f), ImGui.CalcTextSize("Probability").X + ImGuiDpi.Px(40f)));
+                        ImGui.Combo("##PatchMode", ref mode, Fields, Fields.Length);
+                        DrawChart(snapshot, Fields[mode], names);
                     }
                     ImGui.PopFont();
                     ImGui.PopID();
-                }).Finally(dataSub.Dispose);
+                }).Finally(() => { dataSub.Dispose(); patchSub.Dispose(); });
             });
         }
 
@@ -83,9 +104,9 @@ namespace AllenNeuralDynamics.VrForaging
             }
         }
 
-        static unsafe void DrawChart(PatchState[] states, string field)
+        static unsafe void DrawChart(PatchState[] states, string field, Dictionary<int, string> names)
         {
-            if (!ImPlot.BeginPlot(field, new Vector2(-1, -1), ImPlotFlags.NoLegend | ImPlotFlags.NoMenus)) return;
+            if (!ImPlot.BeginPlot("##" + field, new Vector2(-1, -1), ImPlotFlags.NoLegend | ImPlotFlags.NoMenus)) return;
 
             var axesFlags = ImPlotAxisFlags.NoHighlight | ImPlotAxisFlags.NoInitialFit | ImPlotAxisFlags.NoLabel;
             ImPlot.SetupAxes((string)null, (string)null, axesFlags, axesFlags);
@@ -109,6 +130,18 @@ namespace AllenNeuralDynamics.VrForaging
                 double y = values[i];
                 double xi = i;
                 ImPlot.PlotBars("##patch" + states[i].PatchId, &xi, &y, 1, 0.8);
+            }
+
+            if (ImPlot.IsPlotHovered())
+            {
+                var index = (int)Math.Round(ImPlot.GetPlotMousePos().X);
+                if (index >= 0 && index < states.Length)
+                {
+                    var id = states[index].PatchId;
+                    string label;
+                    if (!names.TryGetValue(id, out label) || string.IsNullOrEmpty(label)) label = "Patch " + id;
+                    ImGui.SetTooltip(string.Format("{0} (#{1})\n{2}: {3:0.###}", label, id, field, values[index]));
+                }
             }
             ImPlot.EndPlot();
         }
