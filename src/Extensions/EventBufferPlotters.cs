@@ -1,9 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AindVrForagingDataSchema;
 using AllenNeuralDynamics.AindBehaviorServices.DataTypes;
+using AllenNeuralDynamics.Core.Design;
+using Hexa.NET.ImGui;
 using Hexa.NET.ImPlot;
 
 namespace AllenNeuralDynamics.VrForaging
@@ -118,11 +120,11 @@ namespace AllenNeuralDynamics.VrForaging
         public readonly string Name;
         public readonly double[] Seconds;
         public readonly double YPoint;
-        public readonly Vector4 Color;
+        public readonly Vector4? Color;
         public readonly ImPlotMarker? Marker;
         public readonly float Size;
 
-        public ScatterSnapshot(string name, double[] seconds, double yPoint, Vector4 color, ImPlotMarker? marker, float size)
+        public ScatterSnapshot(string name, double[] seconds, double yPoint, Vector4? color, ImPlotMarker? marker, float size)
         {
             Name = name;
             Seconds = seconds;
@@ -135,11 +137,13 @@ namespace AllenNeuralDynamics.VrForaging
         public unsafe void Plot()
         {
             if (Seconds.Length == 0) return;
+            // No color: the text color of the current theme.
+            var color = Color ?? ImGui.GetStyle().Colors[(int)ImGuiCol.Text];
             if (Marker.HasValue)
             {
                 var yys = Enumerable.Repeat(YPoint, Seconds.Length).ToArray();
                 ImPlot.PushStyleVar(ImPlotStyleVar.FillAlpha, 1f);
-                ImPlot.SetNextMarkerStyle(Marker.Value, Size, Color, 1.0f, Color);
+                ImPlot.SetNextMarkerStyle(Marker.Value, ImGuiDpi.Px(Size), color, ImGuiDpi.Px(1f), color);
                 fixed (double* x = Seconds)
                 fixed (double* y = yys)
                 {
@@ -149,8 +153,7 @@ namespace AllenNeuralDynamics.VrForaging
             }
             else
             {
-                ImPlot.PushStyleVar(ImPlotStyleVar.LineWeight, 5f);
-                ImPlot.SetNextLineStyle(Color, 5.0f);
+                ImPlot.PushStyleVar(ImPlotStyleVar.LineWeight, ImGuiDpi.Px(2f));
                 foreach (var xv in Seconds)
                 {
                     double[] _xx = new double[] { xv, xv };
@@ -158,6 +161,7 @@ namespace AllenNeuralDynamics.VrForaging
                     fixed (double* _x = _xx)
                     fixed (double* _y = _yy)
                     {
+                        ImPlot.SetNextLineStyle(color, ImGuiDpi.Px(2f));
                         ImPlot.PlotLine(Name, _x, _y, 2);
                     }
                 }
@@ -230,11 +234,11 @@ namespace AllenNeuralDynamics.VrForaging
     {
         public readonly SoftwareEventBuffer Buffer;
         public readonly double YPoint;
-        public readonly Vector4 Color;
+        public readonly Vector4? Color;
         public readonly ImPlotMarker? Marker;
         public readonly float Size;
 
-        public ScatterEventSeries(SoftwareEventBuffer buffer, Vector4 color, double yPoint = 0.5, ImPlotMarker? marker = ImPlotMarker.Circle, float size = 10f)
+        public ScatterEventSeries(SoftwareEventBuffer buffer, Vector4? color, double yPoint = 0.5, ImPlotMarker? marker = ImPlotMarker.Circle, float size = 10f)
         {
             Buffer = buffer;
             YPoint = yPoint;

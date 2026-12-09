@@ -1,86 +1,65 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Numerics;
-using System.Reactive;
 using System.Reactive.Linq;
+using AllenNeuralDynamics.Core.Design;
 using Bonsai;
 using Hexa.NET.ImGui;
 
 [Combinator]
 [WorkflowElementCategory(ElementCategory.Combinator)]
-[Description("Renders subject and experimenter information as a two-column ImGui footer.")]
+[Description("Draws the subject and experimenters as a one-line status bar on every frame tick.")]
 public class SessionInfoFooterVisualizer
 {
-    private bool visible = true;
-    public bool Visible { get { return visible; } set { visible = value; } }
+    [Description("Whether the footer is drawn.")]
+    public bool Visible { get; set; } = true;
 
-    private float fontSize = 16f;
-    public float FontSize { get { return fontSize; } set { fontSize = value; } }
+    [Description("The font size, in pixels at 96 DPI.")]
+    public float FontSize { get; set; } = AindImGuiStyle.FontSize;
 
+    [Description("The subject. Map it with PropertyMapping.")]
     public string Subject { get; set; }
 
     private List<string> experimenters = new List<string>();
     [Editor("System.Windows.Forms.Design.StringCollectionEditor, System.Design", DesignTypes.UITypeEditor)]
+    [Description("The experimenters. Map them with PropertyMapping.")]
     public List<string> Experimenters { get { return experimenters; } set { experimenters = value; } }
 
     public IObservable<TSource> Process<TSource>(IObservable<TSource> source)
     {
-        return Observable.Create<TSource>(observer =>
+        return Observable.Defer(() =>
         {
-            var sourceObserver = Observer.Create<TSource>(
-                value =>
-                {
-                    // Disable native assertions for recoverable ImGui errors
-                    // (mirrors bonsai-rx/imgui PR #29, not yet in 0.1.0).
-                    unsafe { ImGui.GetIO().Handle->ConfigErrorRecoveryEnableAssert = 0; }
-
-                    if (!Visible) return;
-
-                    ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(0, 0));
-                    var childFlags = ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
-                    if (ImGui.BeginChild("##SessionInfoFooterVisualizer", new Vector2(0, 0), ImGuiChildFlags.None, childFlags))
-                    {
-                        ImGui.PushFont(ImGui.GetFont(), FontSize);
-                        DrawFooter(Subject, Experimenters);
-                        ImGui.PopFont();
-                    }
-                    ImGui.EndChild();
-                    ImGui.PopStyleVar();
-                    observer.OnNext(value);
-                },
-                observer.OnError,
-                observer.OnCompleted);
-            return source.SubscribeSafe(sourceObserver);
+            var scopeId = ImGuiWidgets.NewScopeId();
+            return source.Do(_ =>
+            {
+                ImGuiDpi.Apply();
+                if (!Visible) return;
+                ImGui.PushID(scopeId);
+                ImGui.PushFont(ImGui.GetFont(), FontSize);
+                Draw(Subject, Experimenters);
+                ImGui.PopFont();
+                ImGui.PopID();
+            });
         });
     }
 
-    static void DrawFooter(string subject, List<string> experimenters)
+    static void Draw(string subject, List<string> experimenters)
     {
-        var tableFlags = ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingStretchSame;
-        if (ImGui.BeginTable("##SessionInfoFooterTable", 2, tableFlags, new Vector2(-1, 0)))
-        {
-            ImGui.TableNextRow();
+        // Center the line vertically in the space the footer was given.
+        var height = ImGui.GetContentRegionAvail().Y;
+        var lineHeight = ImGui.GetTextLineHeight();
+        if (height > lineHeight) ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (height - lineHeight) / 2f);
 
-            ImGui.TableSetColumnIndex(0);
-            DrawBoldText("Subject:");
-            ImGui.SameLine();
-            ImGui.TextUnformatted(subject ?? string.Empty);
-
-            ImGui.TableSetColumnIndex(1);
-            DrawBoldText("Experimenters:");
-            ImGui.SameLine();
-            ImGui.TextUnformatted(experimenters != null ? string.Join(", ", experimenters) : string.Empty);
-
-            ImGui.EndTable();
-        }
+        Field("Subject", string.IsNullOrEmpty(subject) ? "-" : subject);
+        ImGui.SameLine(0, ImGuiDpi.Px(24f));
+        var names = experimenters != null && experimenters.Count > 0 ? string.Join(", ", experimenters) : "-";
+        Field("Experimenters", names);
     }
 
-    static void DrawBoldText(string text)
+    static void Field(string label, string value)
     {
-        var position = ImGui.GetCursorPos();
-        ImGui.TextUnformatted(text);
-        ImGui.SetCursorPos(new Vector2(position.X + 1, position.Y));
-        ImGui.TextUnformatted(text);
+        ImGuiWidgets.SectionHeader(label);
+        ImGui.SameLine(0, ImGuiDpi.Px(6f));
+        ImGui.TextUnformatted(value);
     }
 }

@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Numerics;
-using System.Reactive;
-using System.Reactive.Disposables;
 using System.Reactive.Linq;
+using AllenNeuralDynamics.Core.Design;
 using Bonsai;
 using Hexa.NET.ImGui;
 using Hexa.NET.ImPlot;
@@ -14,104 +13,94 @@ namespace AllenNeuralDynamics.VrForaging
 {
     [Combinator]
     [WorkflowElementCategory(ElementCategory.Combinator)]
-    [Description("Renders patch-state bar charts inside an ImPlot window on each frame. Source1 = Frame subject; Source2 = PatchState stream.")]
+    [Description("Draws the probability, amount and availability of each patch as bar charts, side by side, on every frame tick.")]
     public class PatchStateVisualizer
     {
-        private bool visible = true;
-        public bool Visible { get { return visible; } set { visible = value; } }
+        static readonly string[] Fields = { "Probability", "Amount", "Available" };
 
-        private float fontSize = 20f;
-        public float FontSize { get { return fontSize; } set { fontSize = value; } }
+        [Description("Whether the charts are drawn.")]
+        public bool Visible { get; set; } = true;
 
-        public IObservable<Unit> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<PatchState> data)
+        [Description("The font size, in pixels at 96 DPI.")]
+        public float FontSize { get; set; } = AindImGuiStyle.FontSize;
+
+        public IObservable<TTickSource> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<PatchState> data)
         {
-            return Observable.Create<Unit>(observer =>
+            return Observable.Defer(() =>
             {
-                var patchStates = new Dictionary<int, PatchState>();
+                var scopeId = ImGuiWidgets.NewScopeId();
+                var patchStates = new SortedDictionary<int, PatchState>();
                 var stateLock = new object();
+                var dataSub = data.Subscribe(state => { lock (stateLock) patchStates[state.PatchId] = state; });
 
-                var dataSub = data.Subscribe(
-                    state => { lock (stateLock) patchStates[state.PatchId] = state; },
-                    observer.OnError);
+                return frames.Do(_ =>
+                {
+                    ImGuiDpi.Apply();
+                    if (!Visible) return;
 
-                var frameSub = frames.SubscribeSafe(Observer.Create<TTickSource>(
-                    _ =>
+                    PatchState[] snapshot;
+                    lock (stateLock) snapshot = patchStates.Values.ToArray();
+
+                    ImGui.PushID(scopeId);
+                    ImGui.PushFont(ImGui.GetFont(), FontSize);
+                    if (snapshot.Length == 0)
                     {
-                        // Disable native assertions for recoverable ImGui errors
-                        // (mirrors bonsai-rx/imgui PR #29, not yet in 0.1.0).
-                        unsafe { ImGui.GetIO().Handle->ConfigErrorRecoveryEnableAssert = 0; }
-
-                        if (!Visible) { observer.OnNext(Unit.Default); return; }
-
-                        Dictionary<int, PatchState> snapshot;
-                        lock (stateLock)
-                            snapshot = new Dictionary<int, PatchState>(patchStates);
-
-                        ImGui.StyleColorsLight();
-                        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(0, 0));
-                        var childFlags = ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
-                        if (ImGui.BeginChild("##PatchStateVisualizer", new Vector2(0, 0), ImGuiChildFlags.None, childFlags))
+                        ImGui.TextDisabled("No patch state yet");
+                    }
+                    else if (ImGui.BeginTable("##PatchColumns", Fields.Length, ImGuiTableFlags.SizingStretchSame, ImGui.GetContentRegionAvail()))
+                    {
+                        foreach (var field in Fields)
                         {
-                            ImGui.PushFont(ImGui.GetFont(), FontSize);
-                            if (ImGui.BeginTable("##PatchColumns", 3, ImGuiTableFlags.None, new Vector2(-1, -1)))
-                            {
-                                ImGui.TableNextColumn(); MakeAxis(snapshot, "Probability", 1.0, FontSize);
-                                ImGui.TableNextColumn(); MakeAxis(snapshot, "Amount", null, FontSize);
-                                ImGui.TableNextColumn(); MakeAxis(snapshot, "Available", null, FontSize);
-                                ImGui.EndTable();
-                            }
-                            ImGui.PopFont();
+                            ImGui.TableNextColumn();
+                            DrawChart(snapshot, field);
                         }
-                        ImGui.EndChild();
-                        ImGui.PopStyleVar();
-                        observer.OnNext(Unit.Default);
-                    },
-                    observer.OnError,
-                    observer.OnCompleted));
-
-                return new CompositeDisposable(dataSub, frameSub);
+                        ImGui.EndTable();
+                    }
+                    ImGui.PopFont();
+                    ImGui.PopID();
+                }).Finally(dataSub.Dispose);
             });
         }
 
-        static unsafe void MakeAxis(Dictionary<int, PatchState> patchStates, string fieldName, double? yMax, float fontSize)
+        static double Value(PatchState state, string field)
         {
-            if (patchStates.Count == 0) return;
-            var axesFlags = ImPlotAxisFlags.NoHighlight | ImPlotAxisFlags.NoInitialFit | ImPlotAxisFlags.AutoFit;
-
-            if (ImPlot.BeginPlot(fieldName, new Vector2(-1, -1), ImPlotFlags.NoLegend))
+            switch (field)
             {
-                var xxs = patchStates.Keys.OrderBy(k => k).ToList();
-                double[] yys;
-                switch (fieldName)
-                {
-                    case "Probability": yys = xxs.Select(i => patchStates[i].Probability).ToArray(); break;
-                    case "Amount": yys = xxs.Select(i => patchStates[i].Amount).ToArray(); break;
-                    case "Available": yys = xxs.Select(i => patchStates[i].Available).ToArray(); break;
-                    default: throw new ArgumentException("Invalid fieldName.", "fieldName");
-                }
-
-                ImPlot.SetupAxes("PatchId", (string)null, axesFlags | ImPlotAxisFlags.NoLabel, axesFlags | ImPlotAxisFlags.NoLabel);
-                double plotYMax = yMax ?? (yys.Length > 0 ? yys.Max() * 1.10 : 1.0);
-                ImPlot.SetupAxesLimits(-0.5, xxs.Count - 0.5, 0, plotYMax, ImPlotCond.Always);
-                fixed (double* x = xxs.Select(v => (double)v).ToArray())
-                {
-                    ImPlot.SetupAxisTicks(ImAxis.X1, x, xxs.Count, xxs.Select(v => v.ToString()).ToArray());
-                }
-
-                for (int i = 0; i < xxs.Count; i++)
-                {
-                    var patchIdx = xxs[i];
-                    var color = ColorExtensions.PatchColors[patchIdx % ColorExtensions.PatchColors.Count];
-                    ImPlot.SetNextLineStyle(color, 4.0f);
-                    ImPlot.SetNextFillStyle(color, 0.95f);
-                    fixed (double* y = new double[] { yys[i] })
-                    fixed (double* x = new double[] { (double)patchIdx })
-                    {
-                        ImPlot.PlotBars(string.Format("Index_{0}", patchIdx), x, y, 1, 0.9f);
-                    }
-                }
-                ImPlot.EndPlot();
+                case "Probability": return state.Probability;
+                case "Amount": return state.Amount;
+                case "Available": return state.Available;
+                default: throw new ArgumentException("Invalid field.", nameof(field));
             }
+        }
+
+        static unsafe void DrawChart(PatchState[] states, string field)
+        {
+            if (!ImPlot.BeginPlot(field, new Vector2(-1, -1), ImPlotFlags.NoLegend | ImPlotFlags.NoMenus)) return;
+
+            var axesFlags = ImPlotAxisFlags.NoHighlight | ImPlotAxisFlags.NoInitialFit | ImPlotAxisFlags.NoLabel;
+            ImPlot.SetupAxes((string)null, (string)null, axesFlags, axesFlags);
+
+            var values = states.Select(s => Value(s, field)).ToArray();
+            var yMax = field == "Probability" ? 1.0 : Math.Max(values.Max() * 1.1, 1e-6);
+            ImPlot.SetupAxesLimits(-0.5, states.Length - 0.5, 0, yMax, ImPlotCond.Always);
+
+            var positions = Enumerable.Range(0, states.Length).Select(i => (double)i).ToArray();
+            var labels = states.Select(s => s.PatchId.ToString()).ToArray();
+            fixed (double* x = positions)
+            {
+                ImPlot.SetupAxisTicks(ImAxis.X1, x, positions.Length, labels);
+            }
+
+            for (int i = 0; i < states.Length; i++)
+            {
+                var color = ColorExtensions.PatchColors[states[i].PatchId % ColorExtensions.PatchColors.Count];
+                ImPlot.SetNextFillStyle(color, 0.95f);
+                ImPlot.SetNextLineStyle(color, ImGuiDpi.Px(1f));
+                double y = values[i];
+                double xi = i;
+                ImPlot.PlotBars("##patch" + states[i].PatchId, &xi, &y, 1, 0.8);
+            }
+            ImPlot.EndPlot();
         }
     }
 }
