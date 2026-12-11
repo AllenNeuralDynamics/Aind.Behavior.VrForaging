@@ -85,17 +85,97 @@
               <Name>MainTick</Name>
             </Expression>
             <Expression xsi:type="cored:ImGuiRegionBuilder">
-              <cored:Name>Cameras</cored:Name>
-              <cored:Visible>true</cored:Visible>
+              <cored:Name>Camera0</cored:Name>
+              <cored:Visible>false</cored:Visible>
               <cored:Height>0.2</cored:Height>
               <cored:Top>0</cored:Top>
-              <cored:Width>0</cored:Width>
+              <cored:Width>0.33</cored:Width>
               <cored:Left>0</cored:Left>
               <cored:MinHeight>80</cored:MinHeight>
               <cored:Card>false</cored:Card>
             </Expression>
             <Expression xsi:type="rx:PublishSubject">
-              <Name>CamerasSlot</Name>
+              <Name>Camera0Slot</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>RigSchema</Name>
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Expression>new(it.TriggeredCameraController.Cameras.Keys.FirstOrDefault() as C0, it.TriggeredCameraController.Cameras.Keys.Skip(1).FirstOrDefault() as C1, iif(it.MonitoringCameraController == null, null, it.MonitoringCameraController.Cameras.Keys.FirstOrDefault()) as C2)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Expression>new(it.C0 != null as Present, it.C0 as Name, Single(0) / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Left, 1.0f / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Width)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="PropertyMapping">
+              <PropertyMappings>
+                <Property Name="Visible" Selector="Present" />
+                <Property Name="Left" Selector="Left" />
+                <Property Name="Width" Selector="Width" />
+              </PropertyMappings>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>MainTick</Name>
+            </Expression>
+            <Expression xsi:type="cored:ImGuiRegionBuilder">
+              <cored:Name>Camera1</cored:Name>
+              <cored:Visible>false</cored:Visible>
+              <cored:Height>0.2</cored:Height>
+              <cored:Top>0</cored:Top>
+              <cored:Width>0.33</cored:Width>
+              <cored:Left>0</cored:Left>
+              <cored:MinHeight>80</cored:MinHeight>
+              <cored:Card>false</cored:Card>
+            </Expression>
+            <Expression xsi:type="rx:PublishSubject">
+              <Name>Camera1Slot</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>RigSchema</Name>
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Expression>new(it.TriggeredCameraController.Cameras.Keys.FirstOrDefault() as C0, it.TriggeredCameraController.Cameras.Keys.Skip(1).FirstOrDefault() as C1, iif(it.MonitoringCameraController == null, null, it.MonitoringCameraController.Cameras.Keys.FirstOrDefault()) as C2)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Expression>new(it.C1 != null as Present, it.C1 as Name, Single(iif(it.C0 != null, 1, 0)) / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Left, 1.0f / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Width)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="PropertyMapping">
+              <PropertyMappings>
+                <Property Name="Visible" Selector="Present" />
+                <Property Name="Left" Selector="Left" />
+                <Property Name="Width" Selector="Width" />
+              </PropertyMappings>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>MainTick</Name>
+            </Expression>
+            <Expression xsi:type="cored:ImGuiRegionBuilder">
+              <cored:Name>Camera2</cored:Name>
+              <cored:Visible>false</cored:Visible>
+              <cored:Height>0.2</cored:Height>
+              <cored:Top>0</cored:Top>
+              <cored:Width>0.33</cored:Width>
+              <cored:Left>0</cored:Left>
+              <cored:MinHeight>80</cored:MinHeight>
+              <cored:Card>false</cored:Card>
+            </Expression>
+            <Expression xsi:type="rx:PublishSubject">
+              <Name>Camera2Slot</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>RigSchema</Name>
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Expression>new(it.TriggeredCameraController.Cameras.Keys.FirstOrDefault() as C0, it.TriggeredCameraController.Cameras.Keys.Skip(1).FirstOrDefault() as C1, iif(it.MonitoringCameraController == null, null, it.MonitoringCameraController.Cameras.Keys.FirstOrDefault()) as C2)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Expression>new(it.C2 != null as Present, it.C2 as Name, Single(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0)) / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Left, 1.0f / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Width)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="PropertyMapping">
+              <PropertyMappings>
+                <Property Name="Visible" Selector="Present" />
+                <Property Name="Left" Selector="Left" />
+                <Property Name="Width" Selector="Width" />
+              </PropertyMappings>
             </Expression>
             <Expression xsi:type="SubscribeSubject">
               <Name>MainTick</Name>
@@ -149,59 +229,19 @@
               <Name>MainTick</Name>
             </Expression>
             <Expression xsi:type="cored:ImGuiRegionBuilder">
-              <cored:Name>Bottom</cored:Name>
+              <cored:Name>BottomLeft</cored:Name>
               <cored:Visible>true</cored:Visible>
               <cored:Height>0.48</cored:Height>
               <cored:Top>0.475</cored:Top>
-              <cored:Width>0</cored:Width>
+              <cored:Width>0.5</cored:Width>
               <cored:Left>0</cored:Left>
               <cored:MinHeight>120</cored:MinHeight>
               <cored:Card>true</cored:Card>
             </Expression>
             <Expression xsi:type="imgui:TabBarBuilder">
-              <imgui:Name>Bottom</imgui:Name>
+              <imgui:Name>BottomLeft</imgui:Name>
               <imgui:Visible>true</imgui:Visible>
               <imgui:Flags>None</imgui:Flags>
-            </Expression>
-            <Expression xsi:type="imgui:TabItemBuilder">
-              <imgui:Name>NotesAndRig</imgui:Name>
-              <imgui:Visible>true</imgui:Visible>
-              <imgui:Text>Notes &amp; rig</imgui:Text>
-              <imgui:Flags>None</imgui:Flags>
-            </Expression>
-            <Expression xsi:type="imgui:TableBuilder">
-              <imgui:Name>NotesAndRig</imgui:Name>
-              <imgui:Visible>true</imgui:Visible>
-              <imgui:Columns>2</imgui:Columns>
-              <imgui:Flags>Resizable BordersInnerV SizingStretchSame</imgui:Flags>
-            </Expression>
-            <Expression xsi:type="imgui:TableNextColumnBuilder" />
-            <Expression xsi:type="cored:ImGuiRegionBuilder">
-              <cored:Name>Notes</cored:Name>
-              <cored:Visible>true</cored:Visible>
-              <cored:Height>0</cored:Height>
-              <cored:Top>-1</cored:Top>
-              <cored:Width>0</cored:Width>
-              <cored:Left>-1</cored:Left>
-              <cored:MinHeight>80</cored:MinHeight>
-              <cored:Card>true</cored:Card>
-            </Expression>
-            <Expression xsi:type="rx:PublishSubject">
-              <Name>NotesSlot</Name>
-            </Expression>
-            <Expression xsi:type="imgui:TableNextColumnBuilder" />
-            <Expression xsi:type="cored:ImGuiRegionBuilder">
-              <cored:Name>Rig</cored:Name>
-              <cored:Visible>true</cored:Visible>
-              <cored:Height>0</cored:Height>
-              <cored:Top>-1</cored:Top>
-              <cored:Width>0</cored:Width>
-              <cored:Left>-1</cored:Left>
-              <cored:MinHeight>80</cored:MinHeight>
-              <cored:Card>true</cored:Card>
-            </Expression>
-            <Expression xsi:type="rx:PublishSubject">
-              <Name>RigSlot</Name>
             </Expression>
             <Expression xsi:type="imgui:TabItemBuilder">
               <imgui:Name>Manipulator</imgui:Name>
@@ -216,12 +256,46 @@
               <cored:Top>-1</cored:Top>
               <cored:Width>0</cored:Width>
               <cored:Left>-1</cored:Left>
-              <cored:MinHeight>120</cored:MinHeight>
-              <cored:Scale>0.9</cored:Scale>
-              <cored:Card>true</cored:Card>
+              <cored:MinHeight>80</cored:MinHeight>
+              <cored:Card>false</cored:Card>
             </Expression>
             <Expression xsi:type="rx:PublishSubject">
               <Name>ManipulatorSlot</Name>
+            </Expression>
+            <Expression xsi:type="imgui:TabItemBuilder">
+              <imgui:Name>Notes</imgui:Name>
+              <imgui:Visible>true</imgui:Visible>
+              <imgui:Text>Notes</imgui:Text>
+              <imgui:Flags>None</imgui:Flags>
+            </Expression>
+            <Expression xsi:type="cored:ImGuiRegionBuilder">
+              <cored:Name>Notes</cored:Name>
+              <cored:Visible>true</cored:Visible>
+              <cored:Height>0</cored:Height>
+              <cored:Top>-1</cored:Top>
+              <cored:Width>0</cored:Width>
+              <cored:Left>-1</cored:Left>
+              <cored:MinHeight>80</cored:MinHeight>
+              <cored:Card>false</cored:Card>
+            </Expression>
+            <Expression xsi:type="rx:PublishSubject">
+              <Name>NotesSlot</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>MainTick</Name>
+            </Expression>
+            <Expression xsi:type="cored:ImGuiRegionBuilder">
+              <cored:Name>Rig</cored:Name>
+              <cored:Visible>true</cored:Visible>
+              <cored:Height>0.48</cored:Height>
+              <cored:Top>0.475</cored:Top>
+              <cored:Width>0</cored:Width>
+              <cored:Left>0.5</cored:Left>
+              <cored:MinHeight>120</cored:MinHeight>
+              <cored:Card>true</cored:Card>
+            </Expression>
+            <Expression xsi:type="rx:PublishSubject">
+              <Name>RigSlot</Name>
             </Expression>
             <Expression xsi:type="SubscribeSubject">
               <Name>MainTick</Name>
@@ -240,74 +314,224 @@
               <Name>FooterSlot</Name>
             </Expression>
             <Expression xsi:type="rx:Defer">
-              <Name>CameraVisualizer</Name>
+              <Name>Camera0Visualizer</Name>
               <Workflow>
                 <Nodes>
                   <Expression xsi:type="SubscribeSubject">
-                    <Name>CamerasSlot</Name>
+                    <Name>RigSchema</Name>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Expression>new(it.TriggeredCameraController.Cameras.Keys.FirstOrDefault() as C0, it.TriggeredCameraController.Cameras.Keys.Skip(1).FirstOrDefault() as C1, iif(it.MonitoringCameraController == null, null, it.MonitoringCameraController.Cameras.Keys.FirstOrDefault()) as C2)</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Expression>new(it.C0 != null as Present, it.C0 as Name, Single(0) / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Left, 1.0f / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Width)</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionCondition">
+                    <scr:Expression>it.Present</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Take">
+                      <rx:Count>1</rx:Count>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="rx:SelectMany">
+                    <Name>Camera0</Name>
+                    <Workflow>
+                      <Nodes>
+                        <Expression xsi:type="WorkflowInput">
+                          <Name>Source1</Name>
+                        </Expression>
+                        <Expression xsi:type="MemberSelector">
+                          <Selector>Name</Selector>
+                        </Expression>
+                        <Expression xsi:type="PropertyMapping">
+                          <PropertyMappings>
+                            <Property Name="Camera" />
+                          </PropertyMappings>
+                        </Expression>
+                        <Expression xsi:type="SubscribeSubject">
+                          <Name>Camera0Slot</Name>
+                        </Expression>
+                        <Expression xsi:type="SubscribeSubject">
+                          <Name>TriggeredCamerasStream</Name>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="viddes:CameraVisualizer">
+                            <viddes:Name>TriggeredCameras</viddes:Name>
+                            <viddes:ShowSaturation>true</viddes:ShowSaturation>
+                            <viddes:LowThreshold>1</viddes:LowThreshold>
+                            <viddes:HighThreshold>254</viddes:HighThreshold>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="WorkflowOutput" />
+                      </Nodes>
+                      <Edges>
+                        <Edge From="0" To="1" Label="Source1" />
+                        <Edge From="1" To="2" Label="Source1" />
+                        <Edge From="3" To="5" Label="Source1" />
+                        <Edge From="4" To="5" Label="Source2" />
+                        <Edge From="2" To="5" Label="Source3" />
+                        <Edge From="5" To="6" Label="Source1" />
+                      </Edges>
+                    </Workflow>
                   </Expression>
                   <Expression xsi:type="WorkflowOutput" />
-                  <Expression xsi:type="imgui:TableBuilder">
-                    <imgui:Name>Cameras</imgui:Name>
-                    <imgui:Columns>3</imgui:Columns>
-                    <imgui:Flags>Resizable BordersInnerV SizingStretchSame</imgui:Flags>
-                  </Expression>
-                  <Expression xsi:type="imgui:TableNextColumnBuilder" />
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>TriggeredCamerasStream</Name>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="viddes:CameraVisualizer">
-                      <viddes:Name>TriggeredCameras</viddes:Name>
-                      <viddes:ShowSaturation>true</viddes:ShowSaturation>
-                      <viddes:LowThreshold>1</viddes:LowThreshold>
-                      <viddes:HighThreshold>254</viddes:HighThreshold>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="imgui:TableNextColumnBuilder" />
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>TriggeredCamerasStream</Name>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="viddes:CameraVisualizer">
-                      <viddes:Name>TriggeredCameras2</viddes:Name>
-                      <viddes:ShowSaturation>true</viddes:ShowSaturation>
-                      <viddes:LowThreshold>1</viddes:LowThreshold>
-                      <viddes:HighThreshold>254</viddes:HighThreshold>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="imgui:TableNextColumnBuilder" />
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>MonitoringCamerasStream</Name>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="viddes:CameraVisualizer">
-                      <viddes:Name>MonitoringCameras</viddes:Name>
-                      <viddes:ShowSaturation>true</viddes:ShowSaturation>
-                      <viddes:LowThreshold>1</viddes:LowThreshold>
-                      <viddes:HighThreshold>254</viddes:HighThreshold>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="rx:PublishSubject">
-                    <Name>CameraTick</Name>
-                  </Expression>
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>CameraTick</Name>
-                  </Expression>
                 </Nodes>
                 <Edges>
-                  <Edge From="0" To="12" Label="Source1" />
-                  <Edge From="12" To="1" Label="Source1" />
-                  <Edge From="13" To="2" Label="Source1" />
+                  <Edge From="1" To="2" Label="Source1" />
+                  <Edge From="0" To="1" Label="Source1" />
                   <Edge From="2" To="3" Label="Source1" />
-                  <Edge From="2" To="6" Label="Source1" />
-                  <Edge From="2" To="9" Label="Source1" />
-                  <Edge From="3" To="5" Label="Source1" />
-                  <Edge From="4" To="5" Label="Source2" />
-                  <Edge From="6" To="8" Label="Source1" />
-                  <Edge From="7" To="8" Label="Source2" />
-                  <Edge From="9" To="11" Label="Source1" />
-                  <Edge From="10" To="11" Label="Source2" />
+                  <Edge From="3" To="4" Label="Source1" />
+                  <Edge From="4" To="5" Label="Source1" />
+                  <Edge From="5" To="6" Label="Source1" />
+                </Edges>
+              </Workflow>
+            </Expression>
+            <Expression xsi:type="rx:Defer">
+              <Name>Camera1Visualizer</Name>
+              <Workflow>
+                <Nodes>
+                  <Expression xsi:type="SubscribeSubject">
+                    <Name>RigSchema</Name>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Expression>new(it.TriggeredCameraController.Cameras.Keys.FirstOrDefault() as C0, it.TriggeredCameraController.Cameras.Keys.Skip(1).FirstOrDefault() as C1, iif(it.MonitoringCameraController == null, null, it.MonitoringCameraController.Cameras.Keys.FirstOrDefault()) as C2)</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Expression>new(it.C1 != null as Present, it.C1 as Name, Single(iif(it.C0 != null, 1, 0)) / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Left, 1.0f / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Width)</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionCondition">
+                    <scr:Expression>it.Present</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Take">
+                      <rx:Count>1</rx:Count>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="rx:SelectMany">
+                    <Name>Camera1</Name>
+                    <Workflow>
+                      <Nodes>
+                        <Expression xsi:type="WorkflowInput">
+                          <Name>Source1</Name>
+                        </Expression>
+                        <Expression xsi:type="MemberSelector">
+                          <Selector>Name</Selector>
+                        </Expression>
+                        <Expression xsi:type="PropertyMapping">
+                          <PropertyMappings>
+                            <Property Name="Camera" />
+                          </PropertyMappings>
+                        </Expression>
+                        <Expression xsi:type="SubscribeSubject">
+                          <Name>Camera1Slot</Name>
+                        </Expression>
+                        <Expression xsi:type="SubscribeSubject">
+                          <Name>TriggeredCamerasStream</Name>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="viddes:CameraVisualizer">
+                            <viddes:Name>TriggeredCameras2</viddes:Name>
+                            <viddes:ShowSaturation>true</viddes:ShowSaturation>
+                            <viddes:LowThreshold>1</viddes:LowThreshold>
+                            <viddes:HighThreshold>254</viddes:HighThreshold>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="WorkflowOutput" />
+                      </Nodes>
+                      <Edges>
+                        <Edge From="0" To="1" Label="Source1" />
+                        <Edge From="1" To="2" Label="Source1" />
+                        <Edge From="3" To="5" Label="Source1" />
+                        <Edge From="4" To="5" Label="Source2" />
+                        <Edge From="2" To="5" Label="Source3" />
+                        <Edge From="5" To="6" Label="Source1" />
+                      </Edges>
+                    </Workflow>
+                  </Expression>
+                  <Expression xsi:type="WorkflowOutput" />
+                </Nodes>
+                <Edges>
+                  <Edge From="1" To="2" Label="Source1" />
+                  <Edge From="0" To="1" Label="Source1" />
+                  <Edge From="2" To="3" Label="Source1" />
+                  <Edge From="3" To="4" Label="Source1" />
+                  <Edge From="4" To="5" Label="Source1" />
+                  <Edge From="5" To="6" Label="Source1" />
+                </Edges>
+              </Workflow>
+            </Expression>
+            <Expression xsi:type="rx:Defer">
+              <Name>Camera2Visualizer</Name>
+              <Workflow>
+                <Nodes>
+                  <Expression xsi:type="SubscribeSubject">
+                    <Name>RigSchema</Name>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Expression>new(it.TriggeredCameraController.Cameras.Keys.FirstOrDefault() as C0, it.TriggeredCameraController.Cameras.Keys.Skip(1).FirstOrDefault() as C1, iif(it.MonitoringCameraController == null, null, it.MonitoringCameraController.Cameras.Keys.FirstOrDefault()) as C2)</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Expression>new(it.C2 != null as Present, it.C2 as Name, Single(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0)) / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Left, 1.0f / Single(Math.Max(iif(it.C0 != null, 1, 0) + iif(it.C1 != null, 1, 0) + iif(it.C2 != null, 1, 0), 1)) as Width)</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="scr:ExpressionCondition">
+                    <scr:Expression>it.Present</scr:Expression>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Take">
+                      <rx:Count>1</rx:Count>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="rx:SelectMany">
+                    <Name>Camera2</Name>
+                    <Workflow>
+                      <Nodes>
+                        <Expression xsi:type="WorkflowInput">
+                          <Name>Source1</Name>
+                        </Expression>
+                        <Expression xsi:type="MemberSelector">
+                          <Selector>Name</Selector>
+                        </Expression>
+                        <Expression xsi:type="PropertyMapping">
+                          <PropertyMappings>
+                            <Property Name="Camera" />
+                          </PropertyMappings>
+                        </Expression>
+                        <Expression xsi:type="SubscribeSubject">
+                          <Name>Camera2Slot</Name>
+                        </Expression>
+                        <Expression xsi:type="SubscribeSubject">
+                          <Name>MonitoringCamerasStream</Name>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="viddes:CameraVisualizer">
+                            <viddes:Name>MonitoringCameras</viddes:Name>
+                            <viddes:ShowSaturation>true</viddes:ShowSaturation>
+                            <viddes:LowThreshold>1</viddes:LowThreshold>
+                            <viddes:HighThreshold>254</viddes:HighThreshold>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="WorkflowOutput" />
+                      </Nodes>
+                      <Edges>
+                        <Edge From="0" To="1" Label="Source1" />
+                        <Edge From="1" To="2" Label="Source1" />
+                        <Edge From="3" To="5" Label="Source1" />
+                        <Edge From="4" To="5" Label="Source2" />
+                        <Edge From="2" To="5" Label="Source3" />
+                        <Edge From="5" To="6" Label="Source1" />
+                      </Edges>
+                    </Workflow>
+                  </Expression>
+                  <Expression xsi:type="WorkflowOutput" />
+                </Nodes>
+                <Edges>
+                  <Edge From="1" To="2" Label="Source1" />
+                  <Edge From="0" To="1" Label="Source1" />
+                  <Edge From="2" To="3" Label="Source1" />
+                  <Edge From="3" To="4" Label="Source1" />
+                  <Edge From="4" To="5" Label="Source1" />
+                  <Edge From="5" To="6" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
@@ -1219,7 +1443,8 @@
                         <Expression xsi:type="Combinator">
                                             <Combinator xsi:type="manipdes:AindManipulatorVisualizer">
                         <manipdes:ShowTitle>false</manipdes:ShowTitle>
-                        <manipdes:Layout>Horizontal</manipdes:Layout>
+                        <manipdes:Layout>Vertical</manipdes:Layout>
+                        <manipdes:JogPanel>Floating</manipdes:JogPanel>
                                               <manipdes:Name>Manipulator</manipdes:Name>
                                             </Combinator>
                                           </Expression>
@@ -1888,27 +2113,40 @@
             <Edge From="10" To="11" Label="Source1" />
             <Edge From="12" To="13" Label="Source1" />
             <Edge From="13" To="14" Label="Source1" />
-            <Edge From="15" To="16" Label="Source1" />
             <Edge From="16" To="17" Label="Source1" />
-            <Edge From="18" To="19" Label="Source1" />
+            <Edge From="15" To="16" Label="Source1" />
+            <Edge From="17" To="18" Label="Source1" />
+            <Edge From="18" To="13" Label="Source2" />
             <Edge From="19" To="20" Label="Source1" />
-            <Edge From="21" To="22" Label="Source1" />
+            <Edge From="20" To="21" Label="Source1" />
+            <Edge From="23" To="24" Label="Source1" />
             <Edge From="22" To="23" Label="Source1" />
             <Edge From="24" To="25" Label="Source1" />
-            <Edge From="25" To="26" Label="Source1" />
+            <Edge From="25" To="20" Label="Source2" />
             <Edge From="26" To="27" Label="Source1" />
             <Edge From="27" To="28" Label="Source1" />
-            <Edge From="28" To="29" Label="Source1" />
-            <Edge From="29" To="30" Label="Source1" />
             <Edge From="30" To="31" Label="Source1" />
-            <Edge From="28" To="32" Label="Source1" />
-            <Edge From="32" To="33" Label="Source1" />
+            <Edge From="29" To="30" Label="Source1" />
+            <Edge From="31" To="32" Label="Source1" />
+            <Edge From="32" To="27" Label="Source2" />
             <Edge From="33" To="34" Label="Source1" />
-            <Edge From="26" To="35" Label="Source1" />
-            <Edge From="35" To="36" Label="Source1" />
+            <Edge From="34" To="35" Label="Source1" />
             <Edge From="36" To="37" Label="Source1" />
-            <Edge From="38" To="39" Label="Source1" />
+            <Edge From="37" To="38" Label="Source1" />
             <Edge From="39" To="40" Label="Source1" />
+            <Edge From="40" To="41" Label="Source1" />
+            <Edge From="42" To="43" Label="Source1" />
+            <Edge From="43" To="44" Label="Source1" />
+            <Edge From="44" To="45" Label="Source1" />
+            <Edge From="45" To="46" Label="Source1" />
+            <Edge From="46" To="47" Label="Source1" />
+            <Edge From="44" To="48" Label="Source1" />
+            <Edge From="48" To="49" Label="Source1" />
+            <Edge From="49" To="50" Label="Source1" />
+            <Edge From="51" To="52" Label="Source1" />
+            <Edge From="52" To="53" Label="Source1" />
+            <Edge From="54" To="55" Label="Source1" />
+            <Edge From="55" To="56" Label="Source1" />
           </Edges>
         </Workflow>
       </Expression>

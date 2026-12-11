@@ -131,14 +131,16 @@ namespace AllenNeuralDynamics.VrForaging
 
                     ImGui.PushID(scopeId);
                     ImGui.PushFont(ImGui.GetFont(), FontSize);
-                    RenderEthogram(scatterSnaps, ethogramSnaps, ts, win, velocity == null ? null : vx, vy, vth, y2Top);
+                    var newWindow = RenderEthogram(scatterSnaps, ethogramSnaps, ts, win, velocity == null ? null : vx, vy, vth, y2Top);
+                    // Edited in the plot: the buffers keep the longer history from now on.
+                    if (newWindow != win) WindowSize = newWindow;
                     ImGui.PopFont();
                     ImGui.PopID();
                 }).Finally(() => { dataSub.Dispose(); velocitySub.Dispose(); });
             });
         }
 
-        static unsafe void RenderEthogram(
+        static unsafe double RenderEthogram(
             List<ScatterSnapshot> scatterSnaps,
             List<EthogramEventSnapshot> ethogramSnaps,
             double latestTimestamp,
@@ -150,8 +152,12 @@ namespace AllenNeuralDynamics.VrForaging
         {
             var axesFlags = ImPlotAxisFlags.NoHighlight | ImPlotAxisFlags.NoInitialFit | ImPlotAxisFlags.AutoFit;
 
+            var plotPos = Vector2.Zero;
+            var plotSize = Vector2.Zero;
+            var plotted = false;
             if (ImPlot.BeginPlot("##Ethogram", new Vector2(-1, -1), ImPlotFlags.NoTitle | ImPlotFlags.NoMenus | ImPlotFlags.NoLegend))
             {
+                plotted = true;
                 ImPlot.PushStyleVar(ImPlotStyleVar.FillAlpha, 0.5f);
                 ImPlot.SetupAxes("Seconds", "", axesFlags | ImPlotAxisFlags.NoLabel, axesFlags | ImPlotAxisFlags.NoDecorations);
                 ImPlot.SetupAxesLimits(latestTimestamp - windowSize, latestTimestamp, 0, 1, ImPlotCond.Always);
@@ -170,7 +176,7 @@ namespace AllenNeuralDynamics.VrForaging
                     ImPlot.SetupAxisLimits(ImAxis.Y2, bottom - 0.05 * y2Top[0], y2Top[0], ImPlotCond.Always);
                 }
                 ImPlot.SetupAxisTicks(ImAxis.X1, latestTimestamp - windowSize, latestTimestamp, 2,
-                    new string[] { "-" + windowSize.ToString(), "0" });
+                    new string[] { "", "0" });  // the left label is the window box, drawn after the plot
 
                 EthogramEventSnapshot.PlotAll(ethogramSnaps);
                 ImPlot.PopStyleVar();
@@ -222,8 +228,29 @@ namespace AllenNeuralDynamics.VrForaging
                 foreach (var snap in scatterSnaps)
                     snap.Plot();
                 ImPlot.PopStyleVar();
+                plotPos = ImPlot.GetPlotPos();
+                plotSize = ImPlot.GetPlotSize();
                 ImPlot.EndPlot();
             }
+            if (!plotted) return windowSize;
+
+            // The window, in seconds, as an editable box where the "-60" tick label was.
+            var boxWidth = ImGuiDpi.Px(52f);
+            var after = ImGui.GetCursorScreenPos();
+            // Under the left end of the axis, but never outside the window (the cell clips it).
+            var left = Math.Max(ImGui.GetWindowPos().X + ImGuiDpi.Px(4f), plotPos.X - boxWidth * 0.5f);
+            ImGui.SetCursorScreenPos(new Vector2(left, plotPos.Y + plotSize.Y + ImGuiDpi.Px(2f)));
+            ImGui.SetNextItemWidth(boxWidth);
+            var seconds = windowSize;
+            ImGui.InputDouble("##EthogramWindow", ref seconds, 0, 0, "-%.0f");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Seconds shown. Click to edit.");
+            var edited = ImGui.IsItemDeactivatedAfterEdit() && !double.IsNaN(seconds);
+            // Back to where the plot ended, with an empty item there: moving the cursor alone is an ImGui error,
+            // and placing it before the item spacing keeps the content height unchanged (no scrollbar).
+            ImGui.SetCursorScreenPos(new Vector2(after.X, after.Y - ImGuiDpi.Px(8f)));
+            ImGui.Dummy(Vector2.Zero);
+            if (edited) return Math.Max(5, Math.Min(3600, Math.Abs(Math.Round(seconds))));
+            return windowSize;
         }
     }
 }
