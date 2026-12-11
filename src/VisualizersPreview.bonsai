@@ -12,7 +12,7 @@
     <Nodes>
       <Expression xsi:type="Annotation">
         <Name>VisualizersPreview</Name>
-        <Text><![CDATA[Previews the VR Foraging visualizers without hardware. Schemas come from the fixtures in Preview\, and the task, sensor, camera and manipulator streams from a synthetic simulation (AllenNeuralDynamics.VrForaging.Preview). Extensions\Visualizers.bonsai is included unchanged, as main.bonsai does. Start the workflow; the visualizer window opens on its own. Start/Stop in the launcher step through the experiment commands on timers.]]></Text>
+        <Text><![CDATA[Previews the VR Foraging visualizers without hardware. Schemas are read from ..\local\, written by the Python examples (run once: uv run examples/rig.py, examples/session.py and examples/task_patch_foraging.py), and the task, sensor, camera and manipulator streams from a synthetic simulation (AllenNeuralDynamics.VrForaging.Preview). Extensions\Visualizers.bonsai is included unchanged, as main.bonsai does. Start the workflow; the visualizer window opens on its own. Start/Stop in the launcher step through the experiment commands on timers.]]></Text>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
         <Property Name="TaskLogicPath" DisplayName="TaskPath" />
@@ -20,9 +20,9 @@
         <Property Name="SessionPath" />
       </Expression>
       <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:ReadSchemas.bonsai">
-        <TaskLogicPath>Preview\AindVrForagingTaskLogic.json</TaskLogicPath>
-        <RigPath>Preview\AindVrForagingRig.json</RigPath>
-        <SessionPath>Preview\Session.json</SessionPath>
+        <TaskLogicPath>..\local\PatchForaging_AindVrForagingTaskLogic.json</TaskLogicPath>
+        <RigPath>..\local\AindVrForagingRig.json</RigPath>
+        <SessionPath>..\local\Session.json</SessionPath>
       </Expression>
       <Expression xsi:type="GroupWorkflow">
         <Name>LoadSchemas</Name>

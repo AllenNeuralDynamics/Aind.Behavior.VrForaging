@@ -81,9 +81,9 @@ namespace AllenNeuralDynamics.VrForaging.Preview
             BehaviorEvents = quad.Delay(TimeSpan.FromMilliseconds(16)).Select(q =>
                 HarpMessage.FromByte(32, q.Item1 + 0.016, MessageType.Event, (byte)q.Item2));
 
-            TriggeredCameras = Cameras(clock, new[] { "FaceCamera", "BodyCamera" }, cameraWidth, cameraHeight,
+            TriggeredCameras = Cameras(clock, new[] { "FaceCamera", "SideCamera" }, cameraWidth, cameraHeight,
                 (image, t) => Bonsai.Harp.Timestamped.Create(new SpinnakerDataFrame(image, null), t));
-            MonitoringCameras = Cameras(clock, new[] { "TopCamera" }, cameraWidth / 2, cameraHeight / 2,
+            MonitoringCameras = Cameras(clock, new[] { "WebCam0" }, cameraWidth / 2, cameraHeight / 2,
                 (image, t) => Bonsai.Harp.Timestamped.Create(image, t));
 
             // A manipulator that answers the UI: moves towards MoveTo/MoveBy targets at 5 mm/s, homes and stops.
