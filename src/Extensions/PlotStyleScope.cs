@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Reactive.Linq;
+using AllenNeuralDynamics.Core.Design;
 using Bonsai;
 using Hexa.NET.ImGui;
 using Hexa.NET.ImPlot;
@@ -12,19 +13,19 @@ using Hexa.NET.ImPlot;
 /// </summary>
 [Combinator]
 [WorkflowElementCategory(ElementCategory.Combinator)]
-[Description("Applies font size and line width style settings to all downstream plot operators for each plot frame.")]
+[Description("Applies font size and line width style settings to all downstream plot operators for each plot frame. Sizes are in pixels at 96 DPI.")]
 public class PlotStyle
 {
-    private float fontSize = 20f;
-    [Description("Font size to use when rendering series labels.")]
+    float fontSize = AindImGuiStyle.FontSize;
+    [Description("The font size of the plot, in pixels at 96 DPI.")]
     public float FontSize
     {
         get { return fontSize; }
         set { fontSize = value; }
     }
 
-    private float lineWidth = 1f;
-    [Description("Width of plotted lines in pixels.")]
+    float lineWidth = 1f;
+    [Description("The width of plotted lines, in pixels at 96 DPI.")]
     public float LineWidth
     {
         get { return lineWidth; }
@@ -37,24 +38,18 @@ public class PlotStyle
             source.Subscribe(
                 value =>
                 {
-                    PushStyle();
-                    observer.OnNext(value);
-                    PopStyle();
+                    ImGuiDpi.Apply();
+                    // Font sizes are scaled by the DPI factor by ImGui itself; line widths are not.
+                    ImGui.PushFont(ImGui.GetFont(), FontSize);
+                    ImPlot.PushStyleVar(ImPlotStyleVar.LineWeight, ImGuiDpi.Px(LineWidth));
+                    try { observer.OnNext(value); }
+                    finally
+                    {
+                        ImPlot.PopStyleVar();
+                        ImGui.PopFont();
+                    }
                 },
                 observer.OnError,
                 observer.OnCompleted));
-    }
-
-    private unsafe void PushStyle()
-    {
-        ImGui.GetIO().Handle->ConfigErrorRecoveryEnableAssert = 0;
-        ImGui.PushFont(ImGui.GetFont(), FontSize);
-        ImPlot.PushStyleVar(ImPlotStyleVar.LineWeight, LineWidth);
-    }
-
-    private void PopStyle()
-    {
-        ImPlot.PopStyleVar();
-        ImGui.PopFont();
     }
 }

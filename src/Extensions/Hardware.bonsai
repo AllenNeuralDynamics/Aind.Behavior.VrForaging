@@ -11,7 +11,7 @@
                  xmlns:sys="clr-namespace:System;assembly=mscorlib"
                  xmlns:cv="clr-namespace:Bonsai.Vision;assembly=Bonsai.Vision"
                  xmlns:p2="clr-namespace:OpenCV.Net;assembly=OpenCV.Net"
-                 xmlns:p3="clr-namespace:AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core"
+                 xmlns:p3="clr-namespace:AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video"
                  xmlns:spk="clr-namespace:Bonsai.Spinnaker;assembly=Bonsai.Spinnaker"
                  xmlns:vid="clr-namespace:Bonsai.Video;assembly=Bonsai.Video"
                  xmlns="https://bonsai-rx.org/2018/workflow">
@@ -72,7 +72,7 @@
                 </gl:GraphicsMode>
               </Combinator>
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:RenderResources.bonsai" />
+            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:RenderResources.bonsai" />
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="res:LoadResources" />
             </Expression>
@@ -161,7 +161,7 @@ Item3 as Right)</scr:Expression>
                       <Property Name="FarClip" />
                     </PropertyMappings>
                   </Expression>
-                  <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:RenderLoop.bonsai">
+                  <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:RenderLoop.bonsai">
                     <Eye>
                       <X>0</X>
                       <Y>0</Y>
@@ -175,7 +175,7 @@ Item3 as Right)</scr:Expression>
                       <Z>0</Z>
                     </Light>
                   </Expression>
-                  <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DisplaySynchQuad.bonsai">
+                  <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DisplaySynchQuad.bonsai">
                     <Minimum>2</Minimum>
                     <Maximum>6</Maximum>
                   </Expression>
@@ -252,7 +252,7 @@ Item3 as Right)</scr:Expression>
                 <Property Name="Path" />
               </PropertyMappings>
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:LoadTextureBank.bonsai">
+            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:LoadTextureBank.bonsai">
               <Path>Textures</Path>
               <SearchPattern>*.jpg</SearchPattern>
             </Expression>

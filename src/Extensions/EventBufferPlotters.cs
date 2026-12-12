@@ -4,6 +4,8 @@ using System.Linq;
 using System.Numerics;
 using AindVrForagingDataSchema;
 using AllenNeuralDynamics.AindBehaviorServices.DataTypes;
+using AllenNeuralDynamics.Core.Design;
+using Hexa.NET.ImGui;
 using Hexa.NET.ImPlot;
 
 namespace AllenNeuralDynamics.VrForaging
@@ -118,11 +120,11 @@ namespace AllenNeuralDynamics.VrForaging
         public readonly string Name;
         public readonly double[] Seconds;
         public readonly double YPoint;
-        public readonly Vector4 Color;
+        public readonly Vector4? Color;
         public readonly ImPlotMarker? Marker;
         public readonly float Size;
 
-        public ScatterSnapshot(string name, double[] seconds, double yPoint, Vector4 color, ImPlotMarker? marker, float size)
+        public ScatterSnapshot(string name, double[] seconds, double yPoint, Vector4? color, ImPlotMarker? marker, float size)
         {
             Name = name;
             Seconds = seconds;
@@ -135,11 +137,15 @@ namespace AllenNeuralDynamics.VrForaging
         public unsafe void Plot()
         {
             if (Seconds.Length == 0) return;
+            // No color: the text color of the current theme.
+            // No color: the text color of the current theme, a little transparent so ticks stay quiet.
+            var color = Color ?? *ImGui.GetStyleColorVec4(ImGuiCol.Text);
+            if (!Color.HasValue) color.W *= 0.65f;
             if (Marker.HasValue)
             {
                 var yys = Enumerable.Repeat(YPoint, Seconds.Length).ToArray();
                 ImPlot.PushStyleVar(ImPlotStyleVar.FillAlpha, 1f);
-                ImPlot.SetNextMarkerStyle(Marker.Value, Size, Color, 1.0f, Color);
+                ImPlot.SetNextMarkerStyle(Marker.Value, ImGuiDpi.Px(Size), color, ImGuiDpi.Px(1.5f), new Vector4(0.08f, 0.09f, 0.10f, 1f));
                 fixed (double* x = Seconds)
                 fixed (double* y = yys)
                 {
@@ -149,8 +155,7 @@ namespace AllenNeuralDynamics.VrForaging
             }
             else
             {
-                ImPlot.PushStyleVar(ImPlotStyleVar.LineWeight, 5f);
-                ImPlot.SetNextLineStyle(Color, 5.0f);
+                ImPlot.PushStyleVar(ImPlotStyleVar.LineWeight, ImGuiDpi.Px(2f));
                 foreach (var xv in Seconds)
                 {
                     double[] _xx = new double[] { xv, xv };
@@ -158,6 +163,7 @@ namespace AllenNeuralDynamics.VrForaging
                     fixed (double* _x = _xx)
                     fixed (double* _y = _yy)
                     {
+                        ImPlot.SetNextLineStyle(color, ImGuiDpi.Px(2f));
                         ImPlot.PlotLine(Name, _x, _y, 2);
                     }
                 }
@@ -209,7 +215,9 @@ namespace AllenNeuralDynamics.VrForaging
                     ? ColorExtensions.PatchColors[e.PatchIndex % ColorExtensions.PatchColors.Count]
                     : ColorExtensions.SiteColors[e.Label];
 
-                ImPlot.SetNextFillStyle(color, 0.8f);
+                // Patches keep their bar-chart colour, softened so markers and velocity read on top;
+                // the dark neutral sites stay opaque.
+                ImPlot.SetNextFillStyle(color, e.Label == VirtualSiteLabels.RewardSite ? 0.55f : 1f);
                 double[] yHigh = new double[] { 1, 1 };
 
                 fixed (double* x = timestamps)
@@ -230,11 +238,11 @@ namespace AllenNeuralDynamics.VrForaging
     {
         public readonly SoftwareEventBuffer Buffer;
         public readonly double YPoint;
-        public readonly Vector4 Color;
+        public readonly Vector4? Color;
         public readonly ImPlotMarker? Marker;
         public readonly float Size;
 
-        public ScatterEventSeries(SoftwareEventBuffer buffer, Vector4 color, double yPoint = 0.5, ImPlotMarker? marker = ImPlotMarker.Circle, float size = 10f)
+        public ScatterEventSeries(SoftwareEventBuffer buffer, Vector4? color, double yPoint = 0.5, ImPlotMarker? marker = ImPlotMarker.Circle, float size = 10f)
         {
             Buffer = buffer;
             YPoint = yPoint;

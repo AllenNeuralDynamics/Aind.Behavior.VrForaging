@@ -1,7 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<WorkflowBuilder Version="2.8.5"
+<WorkflowBuilder Version="2.9.3"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xmlns:harp="clr-namespace:Bonsai.Harp;assembly=Bonsai.Harp"
+                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
+                 xmlns:manip="clr-namespace:AllenNeuralDynamics.AindManipulator;assembly=AllenNeuralDynamics.AindManipulator"
                  xmlns="https://bonsai-rx.org/2018/workflow">
   <Workflow>
     <Nodes>
@@ -38,6 +40,18 @@
       <Expression xsi:type="MulticastSubject">
         <Name>StepperDriverCommands</Name>
       </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="manip:CreateManipulatorChannel">
+          <manip:Name>Manipulator</manip:Name>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>Manipulator</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Manipulator</Name>
+      </Expression>
+      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.AindManipulator:ConnectManipulatorChannel.bonsai" />
     </Nodes>
     <Edges>
       <Edge From="0" To="2" Label="Source1" />
@@ -45,6 +59,8 @@
       <Edge From="2" To="3" Label="Source1" />
       <Edge From="4" To="5" Label="Source1" />
       <Edge From="5" To="6" Label="Source1" />
+      <Edge From="7" To="8" Label="Source1" />
+      <Edge From="9" To="10" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>
