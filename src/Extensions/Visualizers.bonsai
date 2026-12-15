@@ -87,7 +87,7 @@
             <Expression xsi:type="cored:ImGuiRegionBuilder">
               <cored:Name>Camera0</cored:Name>
               <cored:Visible>false</cored:Visible>
-              <cored:Height>0.2</cored:Height>
+              <cored:Height>0.3</cored:Height>
               <cored:Top>0</cored:Top>
               <cored:Width>0.33</cored:Width>
               <cored:Left>0</cored:Left>
@@ -119,7 +119,7 @@
             <Expression xsi:type="cored:ImGuiRegionBuilder">
               <cored:Name>Camera1</cored:Name>
               <cored:Visible>false</cored:Visible>
-              <cored:Height>0.2</cored:Height>
+              <cored:Height>0.3</cored:Height>
               <cored:Top>0</cored:Top>
               <cored:Width>0.33</cored:Width>
               <cored:Left>0</cored:Left>
@@ -151,7 +151,7 @@
             <Expression xsi:type="cored:ImGuiRegionBuilder">
               <cored:Name>Camera2</cored:Name>
               <cored:Visible>false</cored:Visible>
-              <cored:Height>0.2</cored:Height>
+              <cored:Height>0.3</cored:Height>
               <cored:Top>0</cored:Top>
               <cored:Width>0.33</cored:Width>
               <cored:Left>0</cored:Left>
@@ -183,8 +183,8 @@
             <Expression xsi:type="cored:ImGuiRegionBuilder">
               <cored:Name>Patches</cored:Name>
               <cored:Visible>true</cored:Visible>
-              <cored:Height>0.2</cored:Height>
-              <cored:Top>0.2</cored:Top>
+              <cored:Height>0.23</cored:Height>
+              <cored:Top>0.3</cored:Top>
               <cored:Width>0.32</cored:Width>
               <cored:Left>0</cored:Left>
               <cored:MinHeight>80</cored:MinHeight>
@@ -199,8 +199,8 @@
             <Expression xsi:type="cored:ImGuiRegionBuilder">
               <cored:Name>Ethogram</cored:Name>
               <cored:Visible>true</cored:Visible>
-              <cored:Height>0.2</cored:Height>
-              <cored:Top>0.2</cored:Top>
+              <cored:Height>0.23</cored:Height>
+              <cored:Top>0.3</cored:Top>
               <cored:Width>0</cored:Width>
               <cored:Left>0.32</cored:Left>
               <cored:MinHeight>80</cored:MinHeight>
@@ -216,7 +216,7 @@
               <cored:Name>Experiment</cored:Name>
               <cored:Visible>true</cored:Visible>
               <cored:Height>0.07</cored:Height>
-              <cored:Top>0.4</cored:Top>
+              <cored:Top>0.53</cored:Top>
               <cored:Width>0</cored:Width>
               <cored:Left>0</cored:Left>
               <cored:MinHeight>56</cored:MinHeight>
@@ -231,8 +231,8 @@
             <Expression xsi:type="cored:ImGuiRegionBuilder">
               <cored:Name>BottomLeft</cored:Name>
               <cored:Visible>true</cored:Visible>
-              <cored:Height>0.48</cored:Height>
-              <cored:Top>0.475</cored:Top>
+              <cored:Height>0.35</cored:Height>
+              <cored:Top>0.605</cored:Top>
               <cored:Width>0.5</cored:Width>
               <cored:Left>0</cored:Left>
               <cored:MinHeight>120</cored:MinHeight>
@@ -287,8 +287,8 @@
             <Expression xsi:type="cored:ImGuiRegionBuilder">
               <cored:Name>Rig</cored:Name>
               <cored:Visible>true</cored:Visible>
-              <cored:Height>0.48</cored:Height>
-              <cored:Top>0.475</cored:Top>
+              <cored:Height>0.35</cored:Height>
+              <cored:Top>0.605</cored:Top>
               <cored:Width>0</cored:Width>
               <cored:Left>0.5</cored:Left>
               <cored:MinHeight>120</cored:MinHeight>
@@ -506,7 +506,7 @@
                         <Expression xsi:type="Combinator">
                           <Combinator xsi:type="viddes:CameraVisualizer">
                             <viddes:Name>MonitoringCameras</viddes:Name>
-                            <viddes:ShowSaturation>true</viddes:ShowSaturation>
+                            <viddes:ShowSaturation>false</viddes:ShowSaturation>
                             <viddes:LowThreshold>1</viddes:LowThreshold>
                             <viddes:HighThreshold>254</viddes:HighThreshold>
                           </Combinator>
