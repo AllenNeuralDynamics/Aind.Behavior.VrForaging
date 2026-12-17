@@ -57,6 +57,7 @@ exclude_docs: |
 
 plugins:
   - search
+  - awesome-nav
   - autorefs
   - mkdocstrings:
       default_handler: python
@@ -114,20 +115,3 @@ markdown_extensions:
   - toc:
       permalink: true
 
-nav:
-  - Home: index.md
-  - How the task works:
-    - task/index.md
-    - Patches and sites: task/patches-and-sites.md
-    - Stopping and reward: task/stopping-and-reward.md
-    - Depletion and replenishment: task/depletion.md
-    - Leaving patches and blocks: task/leaving.md
-    - Adaptive parameters and curricula: task/curricula.md
-  - API:
-    - Overview: api/index.md
-    - Session: api/session.md
-    - Rig: api/rig.md
-    - Task Logic: api/task_logic.md
-  - JSON Schemas: json-schemas.md
-  - Data Contract: dataset.md
-  - Curricula: curricula_diagrams/index.md

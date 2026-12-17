@@ -92,9 +92,10 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
         stem = module_dir.name
         curriculum = importlib.import_module(f"{CURRICULA_PACKAGE}.{stem}").CURRICULUM
         export_diagram(curriculum, out_dir / f"{stem}.svg")
+        export_diagram(curriculum, out_dir / f"{stem}.html")
 
         parts = [
-            f"# {stem}\n",
+            f"# {curriculum_label(stem)}\n",
             f"**Name**: {curriculum.name}\n",
             f"**Version**: {curriculum.version}\n",
             f"**Pkg-location**: {curriculum.pkg_location}\n",
@@ -103,7 +104,12 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
             parts.append(f"{curriculum.__doc__}\n")
         if readme := get_module_readme_markdown(module_dir):
             parts.append(f"## Module README\n\n{readme}\n")
-        parts.append(f"## Diagram\n\n![{stem} diagram]({stem}.svg)\n")
+        parts.append(
+            f"## Diagram "
+            f'[:lucide-external-link:]({stem}.html "Open the interactive explorer")'
+            f"{{ .curriculum-explorer-link target=_blank }}\n\n"
+            f'<div class="curriculum-diagram" markdown>\n\n![{stem} diagram]({stem}.svg)\n\n</div>\n'
+        )
         parts.append(
             f"## Specification\n\n```json\n{curriculum.model_dump_json(indent=2)}\n```\n"
         )
@@ -114,10 +120,14 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
         "# Curricula\n",
         "Training curricula shipped with `aind-behavior-vr-foraging-curricula`.\n",
     ]
-    index += [f"- [{stem.replace('_', ' ').capitalize()}]({stem}.md)" for stem in stems]
+    index += [f"- [{curriculum_label(stem)}]({stem}.md)" for stem in stems]
     (out_dir / "index.md").write_text("\n".join(index) + "\n", encoding="utf-8")
     log.info(f"Rendered {len(stems)} curricula -> {out_dir}")
     return stems
+
+
+def curriculum_label(stem: str) -> str:
+    return stem.replace("_", " ").capitalize()
 
 
 def main() -> None:
