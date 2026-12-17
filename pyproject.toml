@@ -1,6 +1,7 @@
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
 testpaths = [
+    "tests/docs",
     "src/packages/aind_behavior_vr_foraging/tests",
     "src/packages/aind_behavior_vr_foraging_curricula/tests",
     "src/packages/aind_behavior_vr_foraging_data_mappers/tests",
@@ -20,14 +21,13 @@ aind-behavior-vr-foraging-data-mappers = { workspace = true }
 
 [dependency-groups]
 docs = [
-    'mkdocs',
-    'mkdocs-material',
-    'mkdocstrings[python]',
+    'zensical',
+    'mkdocstrings-python',
     'griffe-pydantic',
     'mkdocs-autorefs>=1.4.4',
     'griffe-typingdoc>=0.3.1',
     'pymdown-extensions',
-    'erdantic; sys_platform == "linux"',
+    'erdantic',
     'aind-behavior-vr-foraging[data]',
     'aind-behavior-vr-foraging-curricula',
 ]

@@ -49,9 +49,8 @@ extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/pygments.css
 
-hooks:
-  - docs/hooks.py
-  - docs/curricula_build.py
+exclude_docs: |
+  generate.py
 
 plugins:
   - search
@@ -117,6 +116,6 @@ nav:
     - Session: api/session.md
     - Rig: api/rig.md
     - Task Logic: api/task_logic.md
-    - Curricula: api/curricula.md
   - JSON Schemas: json-schemas.md
   - Data Contract: dataset.md
+  - Curricula: curricula_diagrams/index.md
