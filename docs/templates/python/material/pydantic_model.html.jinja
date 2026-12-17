@@ -1,0 +1,34 @@
+{#- Pydantic models as a classic class view: docstring, then one table of fields.
+    Overrides griffe-pydantic's template; per-field sections are not rendered. -#}
+{% extends "_base/class.html.jinja" %}
+
+{% block contents %}
+  {% block bases %}{{ super() }}{% endblock %}
+  {%- if "site-packages" not in class.filepath|string %}
+    <p class="source-link"><a href="{{ config.extra.source_base_url }}/{{ class.relative_filepath.as_posix() }}#L{{ class.lineno }}-L{{ class.endlineno }}">View source on GitHub</a></p>
+  {%- endif %}
+  {% block docstring %}{{ super() }}{% endblock %}
+
+  {% with fields = class.extra.griffe_pydantic.fields() %}
+    {% if fields %}
+      <table class="pydantic-fields">
+        <thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          {% for name, field in fields.items() %}
+            <tr>
+              <td><code>{{ name }}</code></td>
+              <td>{% with expression = field.annotation %}<code>{% include "expression.html.jinja" with context %}</code>{% endwith %}</td>
+              <td>{% if field.value is not none %}<code>{{ field.value|string|truncate(40, true) }}</code>{% else %}<em>required</em>{% endif %}</td>
+              <td>
+                {%- if field.docstring %}{{ field.docstring.value|convert_markdown(heading_level, html_id, autoref_hook=autoref_hook) }}{% endif -%}
+                {%- with c = field.extra.griffe_pydantic.constraints %}{% if c %}<span class="pydantic-constraints">{% for k, v in c.items() if k not in ("validate_default", "json_schema_extra", "title", "examples") %}<code>{{ k }}={{ v }}</code> {% endfor %}</span>{% endif %}{% endwith -%}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% endwith %}
+
+  {% block source %}{{ super() }}{% endblock %}
+{% endblock contents %}

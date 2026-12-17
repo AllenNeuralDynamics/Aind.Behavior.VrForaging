@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from docs.curricula_build import get_module_readme_markdown
+from docs.generate import get_module_readme_markdown
 
 
 def _template_module_dir() -> Path:

@@ -58,6 +58,16 @@ uv run scripts/regenerate.py
 
 This runs both `vr-foraging regenerate` and the curricula schema generation in sequence.
 
+## 📚 Documentation
+
+The documentation site is built with [Zensical](https://zensical.org). Generated pages (schemas, curricula, API diagrams) are written by a script first:
+
+```powershell
+uv sync --group docs
+uv run python docs/generate.py
+uv run zensical serve   # or: uv run zensical build --clean
+```
+
 ## 🧪 Tests
 
 This repository includes both Python and .NET tests.

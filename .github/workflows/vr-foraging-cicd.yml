@@ -198,6 +198,13 @@ jobs:
     # Pinned: the graphviz package on ubuntu-latest (26.04) no longer provides `gvpack`
     runs-on: ubuntu-24.04
     needs: [tests, prepare-release]
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     if: |
       always()
       && needs.tests.result == 'success'
@@ -223,12 +230,20 @@ jobs:
       - name: Install docs group of dependencies
         run: uv sync --group docs
 
-      - name: Build MkDocs documentation
-        run: uv run mkdocs build --strict
+      - name: Generate derived documentation pages
+        run: uv run python docs/generate.py
+
+      - name: Build documentation with Zensical
+        run: uv run zensical build --clean --strict
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: site
-          force_orphan: true
+        id: deployment
+        uses: actions/deploy-pages@v5
