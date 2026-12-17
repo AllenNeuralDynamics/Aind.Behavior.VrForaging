@@ -40,7 +40,6 @@ object, serialized as `task.json` and handed to the Bonsai workflow (`src/main.b
 3. [Depletion and replenishment](depletion.md): how a patch's reward changes over time.
 4. [Leaving patches and blocks](leaving.md): terminators and block end conditions.
 5. [Adaptive parameters and curricula](curricula.md): what changes within and across sessions.
-6. [From config to data](config-to-data.md): which events each mechanism leaves in the dataset.
 
 !!! info "Where this lives in code"
     - DSL: `src/packages/aind_behavior_vr_foraging/src/aind_behavior_vr_foraging/task_logic.py`

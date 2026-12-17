@@ -119,7 +119,6 @@ nav:
     - Depletion and replenishment: task/depletion.md
     - Leaving patches and blocks: task/leaving.md
     - Adaptive parameters and curricula: task/curricula.md
-    - From config to data: task/config-to-data.md
   - API:
     - Overview: api/index.md
     - Session: api/session.md
