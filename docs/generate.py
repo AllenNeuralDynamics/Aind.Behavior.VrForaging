@@ -42,22 +42,6 @@ def copy_schemas() -> None:
     log.info("Copied schema/ -> docs/schema/")
 
 
-def generate_erdantic_diagram() -> None:
-    try:
-        import erdantic as erd
-
-        import aind_behavior_vr_foraging.task_logic
-
-        model = aind_behavior_vr_foraging.task_logic.AindVrForagingTaskLogic
-        out = ASSETS_DIR / f"{model.__name__}.svg"
-        erd.create(model).draw(str(out))
-        log.info(f"Generated erdantic diagram -> {out}")
-    except Exception as e:  # erdantic + graphviz are optional (Linux-only in CI)
-        log.warning(
-            f"Skipping erdantic diagram (install erdantic+graphviz to enable): {e}"
-        )
-
-
 def generate_dataset_fragment() -> None:
     try:
         import aind_behavior_vr_foraging.data_contract as contract
@@ -141,7 +125,6 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     copy_readme()
     copy_schemas()
-    generate_erdantic_diagram()
     generate_dataset_fragment()
     render_curricula()
 

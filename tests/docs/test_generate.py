@@ -28,10 +28,3 @@ def test_render_curricula_writes_index(tmp_path):
         assert (tmp_path / f"{stem}.md").is_file()
         assert (tmp_path / f"{stem}.svg").is_file()
         assert f"({stem}.md)" in index
-
-
-def test_optional_steps_do_not_raise_without_tools(tmp_path, monkeypatch):
-    generate = _load_generate()
-    monkeypatch.setattr(generate, "ASSETS_DIR", tmp_path)
-    # erdantic/graphviz may be missing (e.g. on Windows): must warn, not raise.
-    generate.generate_erdantic_diagram()
