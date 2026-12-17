@@ -57,6 +57,7 @@ exclude_docs: |
 
 plugins:
   - search
+  - awesome-nav
   - autorefs
   - mkdocstrings:
       default_handler: python
@@ -114,32 +115,3 @@ markdown_extensions:
   - toc:
       permalink: true
 
-nav:
-  - Home: index.md
-  - How the task works:
-    - task/index.md
-    - Patches and sites: task/patches-and-sites.md
-    - Stopping and reward: task/stopping-and-reward.md
-    - Depletion and replenishment: task/depletion.md
-    - Leaving patches and blocks: task/leaving.md
-    - Adaptive parameters and curricula: task/curricula.md
-  - API:
-    - Overview: api/index.md
-    - Session: api/session.md
-    - Rig: api/rig.md
-    - Task Logic: api/task_logic.md
-  - JSON Schemas: json-schemas.md
-  - Data Contract: dataset.md
-  - Curricula:
-      # BEGIN generated curricula (docs/generate.py rewrites this block)
-      - curricula_diagrams/index.md
-      - Depletion: curricula_diagrams/depletion.md
-      - Depletion stops offset: curricula_diagrams/depletion_stops_offset.md
-      - Depletion stops rate: curricula_diagrams/depletion_stops_rate.md
-      - Deterministic reversals: curricula_diagrams/deterministic_reversals.md
-      - Deterministic reversals reward capped: curricula_diagrams/deterministic_reversals_reward_capped.md
-      - Learning sets: curricula_diagrams/learning_sets.md
-      - Replenishment depletion offset: curricula_diagrams/replenishment_depletion_offset.md
-      - Single site: curricula_diagrams/single_site.md
-      - Template: curricula_diagrams/template.md
-      # END generated curricula

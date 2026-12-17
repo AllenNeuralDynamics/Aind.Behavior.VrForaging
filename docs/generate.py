@@ -95,7 +95,7 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
         export_diagram(curriculum, out_dir / f"{stem}.html")
 
         parts = [
-            f"# {stem}\n",
+            f"# {curriculum_label(stem)}\n",
             f"**Name**: {curriculum.name}\n",
             f"**Version**: {curriculum.version}\n",
             f"**Pkg-location**: {curriculum.pkg_location}\n",
@@ -125,41 +125,8 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
     return stems
 
 
-NAV_BEGIN = "# BEGIN generated curricula"
-NAV_END = "# END generated curricula"
-
-
 def curriculum_label(stem: str) -> str:
     return stem.replace("_", " ").capitalize()
-
-
-def update_curricula_nav(
-    stems: list[str], config: Path = REPO_ROOT / "mkdocs.yml"
-) -> None:
-    """List every curriculum under Curricula in the left menu.
-
-    Rewrites the lines between the BEGIN/END markers in mkdocs.yml, so the menu
-    follows the curricula package without anyone editing the nav by hand.
-    """
-    text = config.read_text(encoding="utf-8")
-    pattern = re.compile(
-        rf"^(?P<indent>[ ]*){re.escape(NAV_BEGIN)}.*?\n.*?^[ ]*{re.escape(NAV_END)}.*?$",
-        re.M | re.S,
-    )
-    match = pattern.search(text)
-    if match is None:
-        raise RuntimeError(f"{config.name} has no '{NAV_BEGIN}' ... '{NAV_END}' block")
-    indent = match["indent"]
-    lines = [
-        f"{indent}{NAV_BEGIN} (docs/generate.py rewrites this block)",
-        f"{indent}- curricula_diagrams/index.md",
-        *(f"{indent}- {curriculum_label(s)}: curricula_diagrams/{s}.md" for s in stems),
-        f"{indent}{NAV_END}",
-    ]
-    new = text[: match.start()] + "\n".join(lines) + text[match.end() :]
-    if new != text:
-        config.write_text(new, encoding="utf-8")
-        log.info(f"Updated the Curricula menu in {config.name}")
 
 
 def main() -> None:
@@ -168,7 +135,7 @@ def main() -> None:
     copy_readme()
     copy_schemas()
     generate_dataset_fragment()
-    update_curricula_nav(render_curricula())
+    render_curricula()
 
 
 if __name__ == "__main__":
