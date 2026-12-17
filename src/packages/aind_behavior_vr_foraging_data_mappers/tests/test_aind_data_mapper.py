@@ -3,7 +3,7 @@ import sys
 import tempfile
 import unittest
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -101,7 +101,6 @@ class TestAindDataMappers(unittest.TestCase):
         self.session_mapper = AindAcquisitionDataMapper(
             data_path=self.data_path,
             repository_path=self.repo_path,
-            session_end_time=self.session_end_time,
         )
 
         self.rig_mapper = AindInstrumentDataMapper(data_path=self.data_path)
@@ -141,6 +140,34 @@ class TestAindDataMappers(unittest.TestCase):
         expected_consumed_ml = sum(MOCK_REWARD_VOLUMES_UL) * 1e-3
         self.assertAlmostEqual(float(mapped.subject_details.reward_consumed_total), expected_consumed_ml)
 
+    def test_acquisition_end_time_comes_from_end_session_event(self):
+        """The acquisition end time is read from the data; it is not passed in."""
+        mapped = self.session_mapper.map()
+        assert mapped is not None
+        self.assertEqual(mapped.acquisition_end_time, self.session_end_time)
+
+    def test_acquisition_end_time_falls_back_to_active_site_span(self):
+        """Without an EndSessionTime event, the end is the start plus the span of the ActiveSite events."""
+        events_dir = self.data_path / "behavior" / "SoftwareEvents"
+        (events_dir / "EndSessionTime.json").unlink()
+        _write_events(
+            events_dir / "ActiveSite.json",
+            TypeAdapter(SoftwareEvent[float]),
+            [
+                SoftwareEvent[float](name="ActiveSite", timestamp=t, timestamp_source="harp", data=0.0)
+                for t in (10.0, 610.0)
+            ],
+        )
+        mapped = self.session_mapper.map()
+        assert mapped is not None
+        self.assertEqual(mapped.acquisition_end_time, self.session_start_time + timedelta(seconds=600))
+
+    def test_missing_end_of_session_data_raises(self):
+        """With neither EndSessionTime nor ActiveSite events the end cannot be derived, so mapping fails."""
+        (self.data_path / "behavior" / "SoftwareEvents" / "EndSessionTime.json").unlink()
+        with self.assertRaises(ValueError):
+            self.session_mapper.map()
+
     @patch("aind_behavior_vr_foraging_data_mappers._instrument.AindInstrumentDataMapper._map")
     def test_rig_mock_map(self, mock_map):
         mock_map.return_value = MagicMock()
@@ -170,7 +197,6 @@ class TestAindDataMappers(unittest.TestCase):
         DataMapperCli(
             data_path=self.data_path,
             repository_path=self.repo_path,
-            session_end_time=self.session_end_time,
         ).cli_cmd()
         instrument_path = self.data_path / "instrument_vrforaging.json"
         acquisition_path = self.data_path / "acquisition_vrforaging.json"
@@ -250,7 +276,6 @@ class TestCurriculumIntegrationInDataMapper(unittest.TestCase):
         return AindAcquisitionDataMapper(
             data_path=self.data_path,
             repository_path=self.repo_path,
-            session_end_time=self.session_end_time,
             curriculum_suggestion=curriculum_suggestion,
         )
 
