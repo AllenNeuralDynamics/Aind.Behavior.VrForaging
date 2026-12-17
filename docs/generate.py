@@ -92,6 +92,7 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
         stem = module_dir.name
         curriculum = importlib.import_module(f"{CURRICULA_PACKAGE}.{stem}").CURRICULUM
         export_diagram(curriculum, out_dir / f"{stem}.svg")
+        export_diagram(curriculum, out_dir / f"{stem}.html")
 
         parts = [
             f"# {stem}\n",
@@ -103,7 +104,11 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
             parts.append(f"{curriculum.__doc__}\n")
         if readme := get_module_readme_markdown(module_dir):
             parts.append(f"## Module README\n\n{readme}\n")
-        parts.append(f"## Diagram\n\n![{stem} diagram]({stem}.svg)\n")
+        parts.append(
+            f"## Diagram\n\n![{stem} diagram]({stem}.svg)\n\n"
+            f"[Open the interactive explorer]({stem}.html){{ .md-button }} "
+            "to see each stage's policies, transitions and parameters.\n"
+        )
         parts.append(
             f"## Specification\n\n```json\n{curriculum.model_dump_json(indent=2)}\n```\n"
         )
