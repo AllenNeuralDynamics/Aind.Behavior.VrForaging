@@ -70,12 +70,16 @@ These three numbers are what reward functions change. They're logged as `PatchSt
 
 ```python
 tl.RewardSpecification(
-    amount=tl.scalar_value(5),          # µL per reward
+    amount=tl.scalar_value(5),  # µL per reward
     probability=tl.scalar_value(0.9),
-    available=tl.scalar_value(50),      # µL in the patch
-    delay=...,                          # distribution, s
-    operant_logic=tl.OperantLogic(is_operant=True, stop_duration=tl.scalar_value(0.5),
-                                  time_to_collect_reward=2, grace_distance_threshold=10),
+    available=tl.scalar_value(50),  # µL in the patch
+    delay=...,  # distribution, s
+    operant_logic=tl.OperantLogic(
+        is_operant=True,
+        stop_duration=tl.scalar_value(0.5),
+        time_to_collect_reward=2,
+        grace_distance_threshold=10,
+    ),
 )
 ```
 
