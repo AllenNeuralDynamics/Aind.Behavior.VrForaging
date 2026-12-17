@@ -41,6 +41,6 @@ They are checked once per patch, after it ends, and the block ends if **any** of
 re-samples every patch's state (amount, probability, available) and logs `Block`.
 
 !!! info "Where this lives in code"
-    - Terminators: `src/Extensions/PatchTerminationLogic.bonsai`
-    - Block transitions: `src/Extensions/SolveBlockTransitions.bonsai`
-    - Patch loop (where the checks happen): `src/Extensions/TaskLogic.bonsai`
+    - Terminators: [`src/Extensions/PatchTerminationLogic.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/PatchTerminationLogic.bonsai)
+    - Block transitions: [`src/Extensions/SolveBlockTransitions.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/SolveBlockTransitions.bonsai)
+    - Patch loop (where the checks happen): [`src/Extensions/TaskLogic.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/TaskLogic.bonsai)

@@ -4,6 +4,7 @@ site_author: Bruno Cruz
 copyright: 2026, Allen Institute for Neural Dynamics
 repo_url: https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging
 repo_name: GitHub
+edit_uri: blob/main/docs/
 docs_dir: docs
 
 validation:
@@ -35,6 +36,7 @@ theme:
   features:
     - content.code.annotate
     - content.code.copy
+    - content.action.view
     - content.tabs.link
     - navigation.tabs
     - navigation.sections
@@ -68,6 +70,8 @@ plugins:
             - https://docs.python.org/3/objects.inv
             - https://docs.pydantic.dev/latest/objects.inv
           options:
+            extra:
+              source_base_url: https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main
             extensions:
               - griffe_typingdoc
               - griffe_pydantic

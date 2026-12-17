@@ -62,7 +62,7 @@ the animal can tell patches apart.
   `patch_indices` using `sampling_mode`.
 
 !!! info "Where this lives in code"
-    - Site generation: `src/Extensions/TaskLogic.bonsai` (`WithinBlockLogic`), `AddInterPatchSite.bonsai`,
-      `AddGapSite.bonsai`, `AddRewardSite.bonsai`, `AddPostPatchSite.bonsai`, `CreateSite.bonsai`
-    - Next patch: `src/Extensions/EnvironmentSampler.cs`
-    - Rendering: `src/Extensions/CorridorFactory.bonsai`
+    - Site generation: [`src/Extensions/TaskLogic.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/TaskLogic.bonsai) (`WithinBlockLogic`), [`AddInterPatchSite.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/AddInterPatchSite.bonsai),
+      [`AddGapSite.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/AddGapSite.bonsai), [`AddRewardSite.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/AddRewardSite.bonsai), [`AddPostPatchSite.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/AddPostPatchSite.bonsai), [`CreateSite.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/CreateSite.bonsai)
+    - Next patch: [`src/Extensions/EnvironmentSampler.cs`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/EnvironmentSampler.cs)
+    - Rendering: [`src/Extensions/CorridorFactory.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/CorridorFactory.bonsai)

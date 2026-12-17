@@ -95,5 +95,5 @@ after each reward* gives a probabilistic depletion instead of a volume one.
     | [`CtcmFunction`][aind_behavior_vr_foraging.task_logic.CtcmFunction] | a random jump between discrete levels |
 
 !!! info "Where this lives in code"
-    - Scoping and ticks: `src/Extensions/PatchManagement.bonsai`
-    - Update functions: `src/Extensions/AindBehaviorVrForaging.cs` (`Invoke` overrides)
+    - Scoping and ticks: [`src/Extensions/PatchManagement.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/PatchManagement.bonsai)
+    - Update functions: [`src/Extensions/AindBehaviorVrForaging.cs`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/AindBehaviorVrForaging.cs) (`Invoke` overrides)

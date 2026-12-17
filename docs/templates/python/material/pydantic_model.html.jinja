@@ -4,6 +4,9 @@
 
 {% block contents %}
   {% block bases %}{{ super() }}{% endblock %}
+  {%- if "site-packages" not in class.filepath|string %}
+    <p class="source-link"><a href="{{ config.extra.source_base_url }}/{{ class.relative_filepath.as_posix() }}#L{{ class.lineno }}-L{{ class.endlineno }}">View source on GitHub</a></p>
+  {%- endif %}
   {% block docstring %}{{ super() }}{% endblock %}
 
   {% with fields = class.extra.griffe_pydantic.fields() %}

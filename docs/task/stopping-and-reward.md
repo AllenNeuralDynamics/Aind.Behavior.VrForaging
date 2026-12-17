@@ -84,6 +84,6 @@ tl.RewardSpecification(
 ```
 
 !!! info "Where this lives in code"
-    - `src/Extensions/InstantiateSite.bonsai` (`RewardControl`: `CheckStop`, `WaitDelay`, `WaitForLick`, `DetermineReward`)
-    - Stopped/velocity filter: `src/Extensions/PositionControl.bonsai`
-    - Valve, audio and lick handling: `src/Extensions/OperationControl.bonsai`
+    - [`src/Extensions/InstantiateSite.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/InstantiateSite.bonsai) (`RewardControl`: `CheckStop`, `WaitDelay`, `WaitForLick`, `DetermineReward`)
+    - Stopped/velocity filter: [`src/Extensions/PositionControl.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/PositionControl.bonsai)
+    - Valve, audio and lick handling: [`src/Extensions/OperationControl.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/OperationControl.bonsai)

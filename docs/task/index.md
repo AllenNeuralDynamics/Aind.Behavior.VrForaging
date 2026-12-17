@@ -42,6 +42,6 @@ object, serialized as `task.json` and handed to the Bonsai workflow (`src/main.b
 5. [Adaptive parameters and curricula](curricula.md): what changes within and across sessions.
 
 !!! info "Where this lives in code"
-    - DSL: `src/packages/aind_behavior_vr_foraging/src/aind_behavior_vr_foraging/task_logic.py`
-    - Runtime: `src/main.bonsai` → `src/Extensions/TaskLogic.bonsai` (patch/site loop)
-    - Examples: `examples/task_patch_foraging.py`, `examples/task_learning_sets.py`, `examples/task_mcm.py`
+    - DSL: [`src/packages/aind_behavior_vr_foraging/src/aind_behavior_vr_foraging/task_logic.py`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/packages/aind_behavior_vr_foraging/src/aind_behavior_vr_foraging/task_logic.py)
+    - Runtime: [`src/main.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/main.bonsai) → [`src/Extensions/TaskLogic.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/TaskLogic.bonsai) (patch/site loop)
+    - Examples: [`examples/task_patch_foraging.py`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/examples/task_patch_foraging.py), [`examples/task_learning_sets.py`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/examples/task_learning_sets.py), [`examples/task_mcm.py`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/examples/task_mcm.py)

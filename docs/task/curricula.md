@@ -39,6 +39,6 @@ Every curriculum shipped with the package has its own generated page with the fu
 and specification: see **[Curricula](../curricula_diagrams/index.md)**.
 
 !!! info "Where this lives in code"
-    - Updaters: `src/Extensions/VariableUpdaters.bonsai`, `src/Extensions/UpdateVariable.cs`
-    - Curricula: `src/packages/aind_behavior_vr_foraging_curricula/src/aind_behavior_vr_foraging_curricula/<name>/`
+    - Updaters: [`src/Extensions/VariableUpdaters.bonsai`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/VariableUpdaters.bonsai), [`src/Extensions/UpdateVariable.cs`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/blob/main/src/Extensions/UpdateVariable.cs)
+    - Curricula: [`src/packages/aind_behavior_vr_foraging_curricula/src/aind_behavior_vr_foraging_curricula/<name>/`](https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/tree/main/src/packages/aind_behavior_vr_foraging_curricula/src/aind_behavior_vr_foraging_curricula)
       (`stages.py`, `policies.py`, `metrics.py`, `curriculum.py`)
