@@ -45,3 +45,14 @@
 .diagram .curve { fill: none; stroke: var(--dg-accent); stroke-width: 2.5; }
 .diagram .curve-2 { fill: none; stroke: var(--dg-odor-1); stroke-width: 2.5; }
 .diagram .grid { stroke: var(--dg-line); stroke-width: 1; }
+
+/* Field tables on the API pages (docs/templates/python/material/pydantic_model.html.jinja) */
+.md-typeset table.pydantic-fields { display: table; width: 100%; table-layout: fixed; font-size: 0.68rem; }
+.md-typeset table.pydantic-fields th { text-align: left; }
+.md-typeset table.pydantic-fields th:nth-child(1) { width: 24%; }
+.md-typeset table.pydantic-fields th:nth-child(2) { width: 22%; }
+.md-typeset table.pydantic-fields th:nth-child(3) { width: 18%; }
+.md-typeset table.pydantic-fields td { vertical-align: top; }
+.md-typeset table.pydantic-fields td * { word-break: normal !important; overflow-wrap: break-word !important; }
+.md-typeset table.pydantic-fields td p { margin: 0; }
+.md-typeset .pydantic-constraints { display: block; margin-top: 0.2em; color: var(--dg-muted); }

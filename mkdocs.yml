@@ -52,12 +52,14 @@ extra_css:
 
 exclude_docs: |
   generate.py
+  templates/
 
 plugins:
   - search
   - autorefs
   - mkdocstrings:
       default_handler: python
+      custom_templates: docs/templates
       handlers:
         python:
           paths:
