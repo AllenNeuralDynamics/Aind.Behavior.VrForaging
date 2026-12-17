@@ -61,3 +61,6 @@ table thead th {
   border-bottom: 0.05rem dotted var(--md-default-fg-color--light);
   cursor: help;
 }
+
+/* Use the full window width instead of the theme's ~61rem cap. */
+.md-grid { max-width: none; }
