@@ -105,9 +105,11 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
         if readme := get_module_readme_markdown(module_dir):
             parts.append(f"## Module README\n\n{readme}\n")
         parts.append(
-            f"## Diagram\n\n![{stem} diagram]({stem}.svg)\n\n"
-            f"[Open the interactive explorer]({stem}.html){{ .md-button }} "
-            "to see each stage's policies, transitions and parameters.\n"
+            f"## Diagram\n\n"
+            f'<iframe class="curriculum-explorer" src="{stem}.html" '
+            f'title="{curriculum_label(stem)} explorer" loading="lazy"></iframe>\n\n'
+            f"[Open the explorer in a new tab]({stem}.html){{ target=_blank }}\n\n"
+            f'??? note "Static diagram"\n\n    ![{stem} diagram]({stem}.svg)\n'
         )
         parts.append(
             f"## Specification\n\n```json\n{curriculum.model_dump_json(indent=2)}\n```\n"
