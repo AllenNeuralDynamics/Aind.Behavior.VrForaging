@@ -1,5 +1,8 @@
 import importlib.util
+import shutil
 from pathlib import Path
+
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -13,6 +16,9 @@ def _load_generate():
     return module
 
 
+@pytest.mark.skipif(
+    shutil.which("dot") is None, reason="needs Graphviz (dot) to draw diagrams"
+)
 def test_render_curricula_writes_index(tmp_path):
     generate = _load_generate()
     stems = generate.render_curricula(tmp_path)
