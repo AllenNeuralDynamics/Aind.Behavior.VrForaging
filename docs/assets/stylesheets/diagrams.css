@@ -57,10 +57,11 @@
 .md-typeset table.pydantic-fields td p { margin: 0; }
 .md-typeset .pydantic-constraints { display: block; margin-top: 0.2em; color: var(--dg-muted); }
 
-/* Interactive curriculum explorer embedded on each curriculum page */
-.curriculum-explorer {
-  width: 100%;
-  height: 600px;
+/* Curriculum diagram: scroll wide diagrams instead of shrinking them */
+.curriculum-diagram {
+  overflow-x: auto;
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 4px;
 }
+.curriculum-diagram img { max-width: none; display: block; }
+.curriculum-explorer-link { font-size: 0.8em; margin-left: 0.3em; }

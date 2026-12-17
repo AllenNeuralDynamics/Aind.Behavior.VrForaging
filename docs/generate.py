@@ -105,11 +105,10 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
         if readme := get_module_readme_markdown(module_dir):
             parts.append(f"## Module README\n\n{readme}\n")
         parts.append(
-            f"## Diagram\n\n"
-            f'<iframe class="curriculum-explorer" src="{stem}.html" '
-            f'title="{curriculum_label(stem)} explorer" loading="lazy"></iframe>\n\n'
-            f"[Open the explorer in a new tab]({stem}.html){{ target=_blank }}\n\n"
-            f'??? note "Static diagram"\n\n    ![{stem} diagram]({stem}.svg)\n'
+            f"## Diagram "
+            f'[:lucide-external-link:]({stem}.html "Open the interactive explorer")'
+            f"{{ .curriculum-explorer-link target=_blank }}\n\n"
+            f'<div class="curriculum-diagram" markdown>\n\n![{stem} diagram]({stem}.svg)\n\n</div>\n'
         )
         parts.append(
             f"## Specification\n\n```json\n{curriculum.model_dump_json(indent=2)}\n```\n"
