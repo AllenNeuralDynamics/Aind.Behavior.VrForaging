@@ -1,0 +1,47 @@
+/* Hand-authored SVG diagrams for the Task overview pages.
+   Colours follow the theme palette so diagrams work in light and dark mode. */
+:root {
+  --dg-fg: #1f2328;
+  --dg-muted: #57606a;
+  --dg-line: #b6bec7;
+  --dg-accent: #009485;
+  --dg-site-interpatch: #b8c0c8;
+  --dg-site-intersite: #e4e8ec;
+  --dg-site-reward: #2bb3a3;
+  --dg-site-postpatch: #e6b35a;
+  --dg-odor-0: #8e6cc4;
+  --dg-odor-1: #e0823d;
+  --dg-odor-2: #4c9f50;
+  --dg-box: #f3f5f7;
+}
+[data-md-color-scheme="slate"] {
+  --dg-fg: #e6edf3;
+  --dg-muted: #9aa4af;
+  --dg-line: #4a525d;
+  --dg-box: #262a33;
+  --dg-site-interpatch: #4a525d;
+  --dg-site-intersite: #343a44;
+  --dg-site-reward: #1f8f83;
+  --dg-site-postpatch: #a87d33;
+}
+.md-typeset figure.diagram { margin: 1.2em 0; width: 100%; max-width: 100%; display: block; }
+.diagram svg { width: 100%; height: auto; display: block; font-family: var(--md-text-font-family, sans-serif); }
+.diagram figcaption { font-size: .75rem; color: var(--dg-muted); max-width: none; text-align: center; margin-top: .4em; }
+.diagram text { fill: var(--dg-fg); font-size: 13px; }
+.diagram .small { font-size: 11px; fill: var(--dg-muted); }
+.diagram .mono { font-family: var(--md-code-font-family, monospace); font-size: 12px; }
+.diagram .box { fill: var(--dg-box); stroke: var(--dg-line); stroke-width: 1.2; }
+.diagram .frame { fill: none; stroke: var(--dg-line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.diagram .arrow { stroke: var(--dg-muted); stroke-width: 1.5; fill: none; marker-end: url(#dg-arrow); }
+.diagram .arrow-accent { stroke: var(--dg-accent); stroke-width: 2; fill: none; }
+.diagram .accent { fill: var(--dg-accent); }
+.diagram .s-InterPatch { fill: var(--dg-site-interpatch); }
+.diagram .s-InterSite { fill: var(--dg-site-intersite); stroke: var(--dg-line); }
+.diagram .s-RewardSite { fill: var(--dg-site-reward); }
+.diagram .s-PostPatch { fill: var(--dg-site-postpatch); }
+.diagram .o-0 { fill: var(--dg-odor-0); }
+.diagram .o-1 { fill: var(--dg-odor-1); }
+.diagram .o-2 { fill: var(--dg-odor-2); }
+.diagram .curve { fill: none; stroke: var(--dg-accent); stroke-width: 2.5; }
+.diagram .curve-2 { fill: none; stroke: var(--dg-odor-1); stroke-width: 2.5; }
+.diagram .grid { stroke: var(--dg-line); stroke-width: 1; }

@@ -48,6 +48,7 @@ theme:
 extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/pygments.css
+  - assets/stylesheets/diagrams.css
 
 exclude_docs: |
   generate.py
@@ -111,6 +112,14 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - How the task works:
+    - task/index.md
+    - Patches and sites: task/patches-and-sites.md
+    - Stopping and reward: task/stopping-and-reward.md
+    - Depletion and replenishment: task/depletion.md
+    - Leaving patches and blocks: task/leaving.md
+    - Adaptive parameters and curricula: task/curricula.md
+    - From config to data: task/config-to-data.md
   - API:
     - Overview: api/index.md
     - Session: api/session.md
