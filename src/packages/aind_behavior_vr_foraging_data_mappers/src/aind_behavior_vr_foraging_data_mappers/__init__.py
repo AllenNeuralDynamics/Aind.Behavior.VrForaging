@@ -2,7 +2,7 @@ import logging
 import os
 from pathlib import Path
 
-from pydantic import AwareDatetime, Field
+from pydantic import Field
 from pydantic_settings import BaseSettings, CliApp
 
 logger = logging.getLogger(__name__)
@@ -21,9 +21,6 @@ class DataMapperCli(BaseSettings, cli_kebab_case=True):
         default=None,
         description="Path to the curriculum repository. If not provided, will use the repository path.",
     )
-    session_end_time: AwareDatetime = Field(
-        description="End time of the session in ISO format. If not provided, will use the time the data mapping is run."
-    )
     suffix: str | None = Field(default="vrforaging", description="Suffix to append to the output filenames.")
 
     def cli_cmd(self):
@@ -34,7 +31,6 @@ class DataMapperCli(BaseSettings, cli_kebab_case=True):
         session_mapper = AindAcquisitionDataMapper(
             data_path=Path(self.data_path),
             repository_path=Path(self.repository_path),
-            session_end_time=self.session_end_time,
             curriculum_repository_path=self.curriculum_repository_path,
             curriculum_suggestion=self.curriculum_suggestion,
         )

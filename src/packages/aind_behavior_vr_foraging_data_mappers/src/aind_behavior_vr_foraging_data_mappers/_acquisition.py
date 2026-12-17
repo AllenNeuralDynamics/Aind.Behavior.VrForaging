@@ -25,7 +25,6 @@ from aind_data_schema_models.modalities import Modality
 from clabe.apps import BonsaiApp, CurriculumSuggestion
 from clabe.data_mapper import aind_data_schema as ads
 from clabe.data_mapper import helpers as data_mapper_helpers
-from pydantic import AwareDatetime
 
 from ._utils import TrackedDevices, _get_water_calibration
 
@@ -37,14 +36,12 @@ class AindAcquisitionDataMapper(ads.AindDataSchemaSessionDataMapper):
         self,
         data_path: os.PathLike,
         repository_path: os.PathLike,
-        session_end_time: AwareDatetime,
         curriculum_suggestion: os.PathLike | None | CurriculumSuggestion = None,
         curriculum_repository_path: os.PathLike | None = None,
     ):
         self._data_path = data_path
         self._repository_path = repository_path
         self._curriculum_repository_path = curriculum_repository_path
-        self.session_end_time = session_end_time
 
         abs_schemas_path = Path(self._data_path) / "Behavior" / "Logs"
         self.session_model = model_from_json_file(abs_schemas_path / "session_input.json", Session)
@@ -117,7 +114,7 @@ class AindAcquisitionDataMapper(ads.AindDataSchemaSessionDataMapper):
             subject_id=self.session_model.subject,
             subject_details=self._get_subject_details(),
             instrument_id=self.rig_model.rig_name,
-            acquisition_end_time=self.session_end_time,
+            acquisition_end_time=self._stream_bound_times[1],
             acquisition_start_time=self.session_model.date,
             experimenters=self.session_model.experimenter,
             acquisition_type=self.task_model.name,
@@ -161,7 +158,7 @@ class AindAcquisitionDataMapper(ads.AindDataSchemaSessionDataMapper):
                     stream_end_time = stream_start_time + duration
                     logger.info("Inferred session end time from ActiveSite stream: %s", stream_end_time.isoformat())
         if stream_end_time is None:
-            msg = "Session end time could not be determined. Pass a session end time explicitly to the mapper."
+            msg = "Session end time could not be determined: neither EndSessionTime nor ActiveSite events were found."
             logger.error(msg)
             raise ValueError(msg)
         return stream_start_time, stream_end_time
