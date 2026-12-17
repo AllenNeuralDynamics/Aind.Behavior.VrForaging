@@ -79,7 +79,7 @@ def generate_dataset_fragment() -> None:
         log.warning(f"Skipping dataset HTML generation: {e}")
 
 
-def _module_readme(module_dir: Path) -> str | None:
+def get_module_readme_markdown(module_dir: Path) -> str | None:
     readme = next(
         (
             p
@@ -117,7 +117,7 @@ def render_curricula(out_dir: Path = CURRICULA_DIR) -> list[str]:
         ]
         if curriculum.__doc__:
             parts.append(f"{curriculum.__doc__}\n")
-        if readme := _module_readme(module_dir):
+        if readme := get_module_readme_markdown(module_dir):
             parts.append(f"## Module README\n\n{readme}\n")
         parts.append(f"## Diagram\n\n![{stem} diagram]({stem}.svg)\n")
         parts.append(
