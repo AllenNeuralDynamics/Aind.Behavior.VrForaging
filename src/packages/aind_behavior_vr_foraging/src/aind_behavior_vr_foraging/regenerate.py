@@ -4,12 +4,14 @@ from typing import Union
 import pydantic
 from aind_behavior_services.schema import BonsaiSgenSerializers, convert_pydantic_to_bonsai
 from aind_behavior_services.session import Session
+from sprig.codegen.cli import generate as generate_sprig_protocols
 
 import aind_behavior_vr_foraging.rig
 import aind_behavior_vr_foraging.task_logic
 
 SCHEMA_ROOT = Path("./schema/")
 EXTENSIONS_ROOT = Path("./src/Extensions/")
+SPRIG_CONFIG = Path("./sprig.toml")
 NAMESPACE_PREFIX = "AindVrForagingDataSchema"
 
 
@@ -32,6 +34,9 @@ def main():
         cs_output_dir=EXTENSIONS_ROOT,
         cs_serializer=[BonsaiSgenSerializers.JSON],
     )
+
+    if generate_sprig_protocols(SPRIG_CONFIG, check=False) != 0:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+sprig: 1
+protocol: VrForaging
+version: 0.1.0
+description: Start and stop the VR foraging task, the same as the Start and Stop buttons of the workflow.
+
+endpoints:
+  zmq: {rpc: 5600, events: 5601}
+  http: {port: 5602}
+
+operations:
+  Start:
+    request: StartRequest
+    reply: StartReply
+    errors: [AlreadyRunning, StartTimedOut]
+    description: Start the task; replies once the experiment is running
+  Stop:
+    request: StopRequest
+    reply: StopReply
+    errors: [NotRunning]
+    description: Stop the task
+
+types:
+  StartRequest: {}
+
+  StartReply: {}
+
+  StopRequest: {}
+
+  StopReply: {}
+
+  AlreadyRunning: {}
+
+  StartTimedOut:
+    properties:
+      WaitedS: {type: number, description: Seconds waited for the experiment to start}
+    required: [WaitedS]
+
+  NotRunning: {}
