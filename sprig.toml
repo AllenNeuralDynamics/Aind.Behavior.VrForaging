@@ -1,4 +1,4 @@
-# Generated protocol code: `uv run vr-foraging regenerate` (CI checks that nothing changes).
+# Generated protocol code: `uv run scripts/regenerate.py` (CI checks that nothing changes).
 
 [[protocol]]
 spec = "protocol.yml"
