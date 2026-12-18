@@ -1140,7 +1140,7 @@
       <Expression xsi:type="WorkflowOutput" />
       <Expression xsi:type="GroupWorkflow">
         <Name>ProtocolServer</Name>
-        <Description>Serves the VrForaging sprig protocol: Start and Stop do what the Start and Stop buttons do. Start waits up to StartTimeout (on the shader scheduler) for the task to start.</Description>
+        <Description>Serves the VrForaging sprig protocol: Start and Stop do what the Start and Stop buttons do. Presses are sent on the shader update frame. Start waits up to StartTimeout (on the shader scheduler) for the task to start.</Description>
         <Workflow>
           <Nodes>
             <Expression xsi:type="Combinator">
@@ -1297,6 +1297,9 @@
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p11:Raise" />
                   </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="gl:SampleOnUpdateFrame" />
+                  </Expression>
                 </Nodes>
                 <Edges>
                   <Edge From="1" To="2" Label="Source1" />
@@ -1307,7 +1310,8 @@
                   <Edge From="7" To="8" Label="Source1" />
                   <Edge From="9" To="10" Label="Source1" />
                   <Edge From="10" To="11" Label="Source1" />
-                  <Edge From="11" To="12" Label="Source1" />
+                  <Edge From="11" To="26" Label="Source1" />
+                  <Edge From="26" To="12" Label="Source1" />
                   <Edge From="12" To="13" Label="Source1" />
                   <Edge From="13" To="14" Label="Source1" />
                   <Edge From="14" To="15" Label="Source1" />
@@ -1412,6 +1416,9 @@
                     <Combinator xsi:type="p10:StopReply" />
                   </Expression>
                   <Expression xsi:type="WorkflowOutput" />
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="gl:SampleOnUpdateFrame" />
+                  </Expression>
                 </Nodes>
                 <Edges>
                   <Edge From="1" To="2" Label="Source1" />
@@ -1422,10 +1429,11 @@
                   <Edge From="7" To="8" Label="Source1" />
                   <Edge From="8" To="9" Label="Source1" />
                   <Edge From="9" To="10" Label="Source1" />
-                  <Edge From="10" To="11" Label="Source1" />
                   <Edge From="11" To="12" Label="Source1" />
                   <Edge From="12" To="13" Label="Source1" />
                   <Edge From="13" To="14" Label="Source1" />
+                  <Edge From="10" To="15" Label="Source1" />
+                  <Edge From="15" To="11" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
