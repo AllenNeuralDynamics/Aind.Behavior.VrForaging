@@ -48,6 +48,13 @@ The workflow can thus be executed using the [Bonsai CLI](https://bonsai-rx.org/d
 "./.bonsai/bonsai.exe" "./src/main.bonsai" -p SessionPath=<path-to-session.json> -p RigPath=<path-to-rig.json> -p TaskPath=<path-to-task.json>
 ```
 
+## 📡 Starting and stopping over sprig
+
+The workflow serves `Start` and `Stop` over the [sprig](https://github.com/bruno-f-cruz/sprig) protocol, doing what the Start and Stop buttons do.
+It listens on `zmq://localhost`, ports 5600 (requests) and 5601 (events).
+The generated Python client is `aind_behavior_vr_foraging.protocol.VrForagingProtocol`.
+The Python client needs the `protocol` extra: `pip install aind-behavior-vr-foraging[protocol]`.
+
 ## 🔄 Regenerating schemas
 
 To regenerate all schemas (task logic, rig, and curricula), run the following from the repository root:
