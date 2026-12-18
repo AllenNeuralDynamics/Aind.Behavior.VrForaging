@@ -8,7 +8,7 @@ Run it against the real workflow on the rig, with the workflow open:
 import argparse
 import asyncio
 
-from aind_behavior_vr_foraging.protocol import VrForagingProtocol
+from aind_behavior_vr_foraging.protocol import VrForagingProtocol, StartTimedOut
 from sprig import connect, run
 
 
@@ -25,6 +25,10 @@ async def call(client, operation) -> None:
         print(
             f"{operation.name}: {reply.error.code} {reply.error.data or ''} - {reply.error.message}"
         )
+        if isinstance(reply.declared, StartTimedOut):
+            print(
+                "The workflow may still be starting: check its window before retrying."
+            )
 
 
 async def main(address: str) -> None:

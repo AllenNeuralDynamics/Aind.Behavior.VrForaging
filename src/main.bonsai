@@ -1140,7 +1140,7 @@
       <Expression xsi:type="WorkflowOutput" />
       <Expression xsi:type="GroupWorkflow">
         <Name>ProtocolServer</Name>
-        <Description>Serves the VrForaging sprig protocol: Start and Stop do what the Start and Stop buttons do. Protocol messages are recorded with the behavior logs.</Description>
+        <Description>Serves the VrForaging sprig protocol: Start and Stop do what the Start and Stop buttons do. Protocol messages are recorded with the behavior logs. The recording gate (SubscribeWhen StartLoggers, TakeUntil StopLoggers) mirrors the loggers' gate and must change with it. Recording starts with logging, so the Start request itself is not in rpc.jsonl; its reply and everything after are.</Description>
         <Workflow>
           <Nodes>
             <Expression xsi:type="Combinator">
@@ -1331,6 +1331,11 @@
                       <rx:Count>1</rx:Count>
                     </Combinator>
                   </Expression>
+                  <Expression xsi:type="scr:ExpressionTransform">
+                    <scr:Name>IsRunningState</scr:Name>
+                    <scr:Description>Running = StartCommand, StartLoggers or StartTask. Any other state is not running.</scr:Description>
+                    <scr:Expression>it == "StartCommand" || it == "StartLoggers" || it == "StartTask"</scr:Expression>
+                  </Expression>
                   <Expression xsi:type="rx:Condition">
                     <Name>IsRunning</Name>
                     <Workflow>
@@ -1338,39 +1343,10 @@
                         <Expression xsi:type="WorkflowInput">
                           <Name>Source1</Name>
                         </Expression>
-                        <Expression xsi:type="Equal">
-                          <Operand xsi:type="WorkflowProperty" TypeArguments="p5:ExperimentCommand">
-                            <Value>StartCommand</Value>
-                          </Operand>
-                        </Expression>
-                        <Expression xsi:type="Equal">
-                          <Operand xsi:type="WorkflowProperty" TypeArguments="p5:ExperimentCommand">
-                            <Value>StartLoggers</Value>
-                          </Operand>
-                        </Expression>
-                        <Expression xsi:type="Equal">
-                          <Operand xsi:type="WorkflowProperty" TypeArguments="p5:ExperimentCommand">
-                            <Value>StartTask</Value>
-                          </Operand>
-                        </Expression>
-                        <Expression xsi:type="Combinator">
-                          <Combinator xsi:type="rx:Zip" />
-                        </Expression>
-                        <Expression xsi:type="scr:ExpressionTransform">
-                          <scr:Name>AnyRunningState</scr:Name>
-                          <scr:Expression>Item1 || Item2 || Item3</scr:Expression>
-                        </Expression>
                         <Expression xsi:type="WorkflowOutput" />
                       </Nodes>
                       <Edges>
                         <Edge From="0" To="1" Label="Source1" />
-                        <Edge From="0" To="2" Label="Source1" />
-                        <Edge From="0" To="3" Label="Source1" />
-                        <Edge From="1" To="4" Label="Source1" />
-                        <Edge From="2" To="4" Label="Source2" />
-                        <Edge From="3" To="4" Label="Source3" />
-                        <Edge From="4" To="5" Label="Source1" />
-                        <Edge From="5" To="6" Label="Source1" />
                       </Edges>
                     </Workflow>
                   </Expression>
@@ -1393,39 +1369,14 @@
                         <Expression xsi:type="WorkflowInput">
                           <Name>Source1</Name>
                         </Expression>
-                        <Expression xsi:type="Equal">
-                          <Operand xsi:type="WorkflowProperty" TypeArguments="p5:ExperimentCommand">
-                            <Value>StartCommand</Value>
-                          </Operand>
-                        </Expression>
-                        <Expression xsi:type="Equal">
-                          <Operand xsi:type="WorkflowProperty" TypeArguments="p5:ExperimentCommand">
-                            <Value>StartLoggers</Value>
-                          </Operand>
-                        </Expression>
-                        <Expression xsi:type="Equal">
-                          <Operand xsi:type="WorkflowProperty" TypeArguments="p5:ExperimentCommand">
-                            <Value>StartTask</Value>
-                          </Operand>
-                        </Expression>
-                        <Expression xsi:type="Combinator">
-                          <Combinator xsi:type="rx:Zip" />
-                        </Expression>
                         <Expression xsi:type="scr:ExpressionTransform">
-                          <scr:Name>NoRunningState</scr:Name>
-                          <scr:Expression>!(Item1 || Item2 || Item3)</scr:Expression>
+                          <scr:Expression>!it</scr:Expression>
                         </Expression>
                         <Expression xsi:type="WorkflowOutput" />
                       </Nodes>
                       <Edges>
                         <Edge From="0" To="1" Label="Source1" />
-                        <Edge From="0" To="2" Label="Source1" />
-                        <Edge From="0" To="3" Label="Source1" />
-                        <Edge From="1" To="4" Label="Source1" />
-                        <Edge From="2" To="4" Label="Source2" />
-                        <Edge From="3" To="4" Label="Source3" />
-                        <Edge From="4" To="5" Label="Source1" />
-                        <Edge From="5" To="6" Label="Source1" />
+                        <Edge From="1" To="2" Label="Source1" />
                       </Edges>
                     </Workflow>
                   </Expression>
@@ -1439,13 +1390,14 @@
                 <Edges>
                   <Edge From="1" To="2" Label="Source1" />
                   <Edge From="2" To="3" Label="Source1" />
-                  <Edge From="2" To="8" Label="Source1" />
                   <Edge From="3" To="4" Label="Source1" />
+                  <Edge From="3" To="9" Label="Source1" />
                   <Edge From="4" To="5" Label="Source1" />
                   <Edge From="5" To="6" Label="Source1" />
                   <Edge From="6" To="7" Label="Source1" />
-                  <Edge From="8" To="9" Label="Source1" />
+                  <Edge From="7" To="8" Label="Source1" />
                   <Edge From="9" To="10" Label="Source1" />
+                  <Edge From="10" To="11" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
