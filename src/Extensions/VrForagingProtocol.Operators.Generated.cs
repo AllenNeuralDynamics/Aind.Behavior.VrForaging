@@ -93,7 +93,7 @@ types:
         Lifecycle,
     }
 
-    /// <summary>The VrForaging operations and channels Parse can select, plus empty for every message.</summary>
+    /// <summary>The VrForaging operations and channels Subscribe can select, plus empty for every message.</summary>
     public class VrForagingProtocolMessageNames : MessageNameConverter
     {
         protected override ProtocolInfo Protocol { get { return VrForagingProtocolInfo.Instance; } }
@@ -113,7 +113,7 @@ types:
         public StopCall(RawMessage message) : base(message) { }
     }
 
-    /// <summary>A running VrForaging server. Feed it to Parse, Reply, Request or Publish.</summary>
+    /// <summary>A running VrForaging server. Feed it to Subscribe, Reply, Request or Publish.</summary>
     public sealed class VrForagingProtocolServer : RpcServer
     {
         public VrForagingProtocolServer(string name, IEnumerable<IServerTransport> transports, TimeSpan timeout, TimeSpan heartbeatPeriod)
@@ -122,6 +122,7 @@ types:
 
     [Description("Serves VrForaging 0.1.0 on the given addresses. Emits the server once; keep it in a ResourceSubject.")]
     [WorkflowElementCategory(ElementCategory.Source)]
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
     public class CreateVrForagingProtocolServer : Source<VrForagingProtocolServer>
     {
         public CreateVrForagingProtocolServer()
@@ -168,7 +169,7 @@ types:
         }
     }
 
-    /// <summary>A running VrForaging client. Feed it to Parse, Reply, Request or Publish.</summary>
+    /// <summary>A running VrForaging client. Feed it to Subscribe, Reply, Request or Publish.</summary>
     public sealed class VrForagingProtocolClient : RpcClient
     {
         public VrForagingProtocolClient(string name, IClientTransport transport, TimeSpan timeout)
@@ -177,6 +178,7 @@ types:
 
     [Description("Connects to a VrForaging server at the given address. Emits the client once; keep it in a ResourceSubject.")]
     [WorkflowElementCategory(ElementCategory.Source)]
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
     public class CreateVrForagingProtocolClient : Source<VrForagingProtocolClient>
     {
         public CreateVrForagingProtocolClient()
@@ -210,10 +212,32 @@ types:
         }
     }
 
-    [Description("Subscribes to a VrForaging server or client: every message, one operation's requests, or one channel.")]
-    public class Parse : ParseBuilder
+    // The generated payload classes (Types file) take the Sprig icon too.
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class StartRequest { }
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class StartReply { }
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class StopRequest { }
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class StopReply { }
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class AlreadyRunning { }
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class StartTimedOut { }
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class NotRunning { }
+    // So do sgen's JSON nodes.
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class SerializeToJson { }
+
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class DeserializeFromJson { }
+
+    [Description("Subscribes to a VrForaging server or client: every message, the requests of one operation, or the events of one channel.")]
+    public class Subscribe : SubscribeBuilder
     {
-        [Description("An operation (server: claims it and emits its requests) or a channel. Empty: every message.")]
+        [Description("What to subscribe to: an operation (on a server, claims it and emits its requests) or a channel. Empty: every message.")]
         [TypeConverter(typeof(VrForagingProtocolMessageNames))]
         public string Type { get; set; }
 

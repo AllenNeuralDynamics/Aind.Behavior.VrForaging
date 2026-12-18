@@ -28,7 +28,7 @@ members = [
 
 [manifest.dependency-groups]
 dev = [
-    { name = "aind-behavior-vr-foraging", extras = ["data"], editable = "src/packages/aind_behavior_vr_foraging" },
+    { name = "aind-behavior-vr-foraging", extras = ["data", "protocol"], editable = "src/packages/aind_behavior_vr_foraging" },
     { name = "aind-behavior-vr-foraging-data-mappers", editable = "src/packages/aind_behavior_vr_foraging_data_mappers" },
     { name = "codespell" },
     { name = "pytest" },
@@ -83,12 +83,14 @@ source = { editable = "src/packages/aind_behavior_vr_foraging" }
 dependencies = [
     { name = "aind-behavior-services" },
     { name = "pydantic-settings" },
-    { name = "sprigpy" },
 ]
 
 [package.optional-dependencies]
 data = [
     { name = "contraqctor" },
+]
+protocol = [
+    { name = "sprigpy" },
 ]
 
 [package.dev-dependencies]
@@ -105,9 +107,9 @@ requires-dist = [
     { name = "aind-behavior-services", specifier = ">=0.13.6" },
     { name = "contraqctor", marker = "extra == 'data'", specifier = ">=0.6.0,<0.7.0" },
     { name = "pydantic-settings" },
-    { name = "sprigpy", specifier = ">=0.1.0.dev2" },
+    { name = "sprigpy", marker = "extra == 'protocol'", specifier = ">=0.1.0" },
 ]
-provides-extras = ["data"]
+provides-extras = ["data", "protocol"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -3169,7 +3171,7 @@ wheels = [
 
 [[package]]
 name = "sprigpy"
-version = "0.1.0.dev2"
+version = "0.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jinja2" },
@@ -3179,9 +3181,9 @@ dependencies = [
     { name = "pyzmq" },
     { name = "tornado" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/84/01/c2998884e980f6aedc2fc214991fe7d4a36516837a528463fb13d364edfe/sprigpy-0.1.0.dev2.tar.gz", hash = "sha256:ef1aa96a6bdd403bc40717fd48294299a0197848b9013d36bf565ad88f12d9d1", size = 98383, upload-time = "2026-12-18T18:16:26.253Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/e5/467f2a9035c82472a21f828f6afd719fd4e330211b1da7a8012a5cd930fa/sprigpy-0.1.0.tar.gz", hash = "sha256:6fc6449fe0ebb65dced8c37cac84740a4394547e3801139aae3e75a9b32c49b1", size = 100659, upload-time = "2026-12-18T20:58:09.565Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/26/2b01f2eb397b8c4f0b4c1abd577f6dd711a72c484f6f7140de1d3064d090/sprigpy-0.1.0.dev2-py3-none-any.whl", hash = "sha256:63a2acd2902d36a7c7de09aa38c80b0d7ed65919439f87371e79575d24f9ec15", size = 49531, upload-time = "2026-12-18T18:16:24.855Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/69/cd3ddd9cf83cfc74296a546c874c95b0b677c84a42e0f8f4115988da0584/sprigpy-0.1.0-py3-none-any.whl", hash = "sha256:8bffd090c549b63f5d19296a4aa361bbc069d7adb90b8ffdbde2b4d856fdb132", size = 49725, upload-time = "2026-12-18T20:58:08.465Z" },
 ]
 
 [[package]]
