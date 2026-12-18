@@ -1,0 +1,7 @@
+# Generated protocol code: `uv run vr-foraging regenerate` (CI checks that nothing changes).
+
+[[protocol]]
+spec = "protocol.yml"
+python = "src/packages/aind_behavior_vr_foraging/src/aind_behavior_vr_foraging/protocol.py"
+bonsai = "src/Extensions"
+namespace = "AindVrForagingProtocol"
