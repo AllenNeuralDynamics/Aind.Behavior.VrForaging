@@ -1157,7 +1157,7 @@
             <Expression xsi:type="SubscribeSubject">
               <Name>VrForagingProtocol</Name>
             </Expression>
-            <Expression xsi:type="p10:Parse">
+            <Expression xsi:type="p10:Subscribe">
               <p10:Type>Start</p10:Type>
             </Expression>
             <Expression xsi:type="SubscribeSubject">
@@ -1331,7 +1331,7 @@
             <Expression xsi:type="SubscribeSubject">
               <Name>VrForagingProtocol</Name>
             </Expression>
-            <Expression xsi:type="p10:Parse">
+            <Expression xsi:type="p10:Subscribe">
               <p10:Type>Stop</p10:Type>
             </Expression>
             <Expression xsi:type="SubscribeSubject">

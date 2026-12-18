@@ -4,7 +4,6 @@ from typing import Union
 import pydantic
 from aind_behavior_services.schema import BonsaiSgenSerializers, convert_pydantic_to_bonsai
 from aind_behavior_services.session import Session
-from sprig.codegen.cli import generate as generate_sprig_protocols
 
 import aind_behavior_vr_foraging.rig
 import aind_behavior_vr_foraging.task_logic
@@ -16,6 +15,8 @@ NAMESPACE_PREFIX = "AindVrForagingDataSchema"
 
 
 def main():
+    from sprig.codegen.cli import generate as generate_sprig_protocols
+
     models = [
         aind_behavior_vr_foraging.task_logic.AindVrForagingTaskLogic,
         aind_behavior_vr_foraging.rig.AindVrForagingRig,
