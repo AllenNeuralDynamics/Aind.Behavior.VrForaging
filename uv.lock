@@ -48,15 +48,15 @@ docs = [
 
 [[package]]
 name = "aind-behavior-curriculum"
-version = "0.0.44"
+version = "0.0.45"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "semver" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/17/e0efb60aaca2f96effc6b2b798f7e14ff75194a346ff6d906f71618c857b/aind_behavior_curriculum-0.0.44.tar.gz", hash = "sha256:ea51aa135af3362899e5e9266dab381f0eba68b44d6fd23ee09cf4af2cff67f1", size = 195964, upload-time = "2026-12-17T14:50:50.692Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/b5/0f371cff246c686133f99c20a840382c2cee158db723a534a3123619bd09/aind_behavior_curriculum-0.0.45.tar.gz", hash = "sha256:cd920e432ab6d8cdef82a3316fb941503182df4297130936e4ba55af13891afa", size = 195788, upload-time = "2026-12-18T23:26:27.516Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/df/85/57e00cc6cb0175f77e2cf4fc1e5c31ff133fb38ecb720f693563f7f5245a/aind_behavior_curriculum-0.0.44-py3-none-any.whl", hash = "sha256:df6c571c2807fdafe0e5b9cf07cb1a24e1f2cb2523d17a00b4f50cd0e988d21b", size = 48101, upload-time = "2026-12-17T14:50:49.75Z" },
+    { url = "https://files.pythonhosted.org/packages/08/27/12227b563f939972672693a65ceacb92e5f3b3bb38973367668ba1e2be06/aind_behavior_curriculum-0.0.45-py3-none-any.whl", hash = "sha256:250f403d27e26c85c21c849b6918f5f92f71e5aa2baea89d36e643b39c3b5ed1", size = 47837, upload-time = "2026-12-18T23:26:26.405Z" },
 ]
 
 [[package]]
@@ -136,7 +136,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aind-behavior-curriculum", specifier = ">=0.0.44" },
+    { name = "aind-behavior-curriculum", specifier = ">=0.0.45" },
     { name = "aind-behavior-vr-foraging", extras = ["data"], editable = "src/packages/aind_behavior_vr_foraging" },
     { name = "pydantic-settings" },
 ]
@@ -174,7 +174,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aind-behavior-curriculum", specifier = ">=0.0.44" },
+    { name = "aind-behavior-curriculum", specifier = ">=0.0.45" },
     { name = "aind-behavior-vr-foraging", extras = ["data"], editable = "src/packages/aind_behavior_vr_foraging" },
     { name = "aind-clabe", extras = ["aind-services"], specifier = ">=0.13" },
     { name = "aind-data-schema", specifier = ">=2.9.0" },

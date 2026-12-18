@@ -23,7 +23,7 @@ readme = {file = "README.md", content-type = "text/markdown"}
 
 dependencies = [
     "aind-behavior-vr-foraging[data]",
-    "aind-behavior-curriculum >= 0.0.44",
+    "aind-behavior-curriculum >= 0.0.45",
     "pydantic-settings",
 ]
 
