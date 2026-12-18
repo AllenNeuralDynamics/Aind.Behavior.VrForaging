@@ -35,7 +35,7 @@ async def main(address: str) -> None:
             f"No reply from {address} in 10 s: is the workflow running?"
         ) from None
     async with client:
-        client.timeout = 60  # Start replies only once the experiment is running
+        client.timeout = 120  # longer than the 60 s start wait
         print(client.manifest.protocol, client.manifest.version)
         for operation in (VrForagingProtocol.start, VrForagingProtocol.stop):
             if await confirm(f"Send {operation.name}?"):
