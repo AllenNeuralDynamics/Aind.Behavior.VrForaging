@@ -51,9 +51,9 @@ The workflow can thus be executed using the [Bonsai CLI](https://bonsai-rx.org/d
 ## 📡 Starting and stopping over sprig
 
 The workflow serves `Start` and `Stop` over the [sprig](https://github.com/bruno-f-cruz/sprig) protocol, doing what the Start and Stop buttons do.
-It listens on ports 5600, 5601 and 5602 (`zmq://localhost`).
+It listens on `zmq://localhost`, ports 5600 (requests) and 5601 (events).
 Protocol messages are recorded next to the behavior logs, in `{session}/behavior/VrForaging/`.
-To try it, open the workflow and run `uv run scripts/protocol_check.py` from the repository root; it asks before sending each request.
+The generated Python client is `aind_behavior_vr_foraging.protocol.VrForagingProtocol`.
 
 ## 🔄 Regenerating schemas
 
