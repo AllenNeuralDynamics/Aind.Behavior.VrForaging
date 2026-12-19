@@ -1,5 +1,11 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Data Contract
 
-The dataset tree below shows the hierarchical structure of all data streams produced by this experiment. It is generated from the `contraqctor` data contract definition. Expand any node to see its type, settings and description.
+Every file a VrForaging session writes, as declared by the `contraqctor` data contract. Open a session with `ds = dataset(path)`, then click any stream to see its description, how to reach it from `ds`, its path in the session folder and how it is read.
 
 --8<-- "docs/assets/dataset_fragment.html"
