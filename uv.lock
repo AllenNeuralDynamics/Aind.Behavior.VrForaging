@@ -102,7 +102,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aind-behavior-services", specifier = ">=0.13.6" },
-    { name = "contraqctor", marker = "extra == 'data'", specifier = ">=0.6.0,<0.7.0" },
+    { name = "contraqctor", marker = "extra == 'data'", git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=eaa1afd4608cc4bbe8387e6e75fa79c35fb5155b" },
     { name = "pydantic-settings" },
 ]
 provides-extras = ["data"]
@@ -825,16 +825,17 @@ wheels = [
 
 [[package]]
 name = "contraqctor"
-version = "0.6.0"
-source = { registry = "https://pypi.org/simple" }
+version = "0.6.1"
+source = { git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=eaa1afd4608cc4bbe8387e6e75fa79c35fb5155b#eaa1afd4608cc4bbe8387e6e75fa79c35fb5155b" }
 dependencies = [
     { name = "aind-behavior-services" },
-    { name = "harp-python" },
+    { name = "harp-data" },
     { name = "jinja2" },
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "opencv-python" },
+    { name = "packaging" },
     { name = "pandas" },
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -843,10 +844,7 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "semver" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e5/b3/60d189079b7f2f022d3eb5fc6ee2179b8c91e28a39e0d4b0e01dcb0effb6/contraqctor-0.6.0.tar.gz", hash = "sha256:a33b3337a687f18869bcfcafd5782d78e512d32ed2b0c42fd37df221f4d642a0", size = 58108, upload-time = "2026-06-30T21:23:56.72Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/09/b733cd351469c8bd2fb2b5679d58132e68463f04193697986f7f731929f8/contraqctor-0.6.0-py3-none-any.whl", hash = "sha256:b62d21227487219a5745189b109002d548f3cb936df3698b278cdac4675d9cd4", size = 71990, upload-time = "2026-06-30T21:23:55.615Z" },
+    { name = "typing-extensions" },
 ]
 
 [[package]]
@@ -1165,16 +1163,47 @@ wheels = [
 ]
 
 [[package]]
-name = "harp-python"
-version = "0.4.2"
+name = "harp-data"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "harp-device" },
+    { name = "harp-protocol" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/35/02/ed591b7f515b365d0acca9f4e37fa020db3bc8f083b8491fd1fbe5cd87f3/harp_data-0.5.0.tar.gz", hash = "sha256:b2077b1db720b6f3a6a64dab505a220dee3325043160d55048668f43cd624901", size = 13570, upload-time = "2026-08-25T23:01:40.012Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/fe/fc5ea9da435b026c89f05a7fb381a26d4049a85509e982add63256da9505/harp_data-0.5.0-py3-none-any.whl", hash = "sha256:e564c5cabd8a21cf9cb3cdcda58e0f271c25f3f7e4859e2a617a28c6f6296bac", size = 13270, upload-time = "2026-08-25T23:01:34.686Z" },
+]
+
+[[package]]
+name = "harp-device"
+version = "0.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "harp-protocol" },
+    { name = "pydantic" },
     { name = "pydantic-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/b5/e73c12f444f1d9bbbc3ed4955e02fe174ce10b647fe9d3c7b6d04f7b0185/harp_python-0.4.2.tar.gz", hash = "sha256:a5d6d5fb8dc00244dc9bb26759cd32d288e2999782bc5ebcf8e6351e2dc320c6", size = 16410, upload-time = "2026-10-21T22:26:24.129Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/84/18/f48f8b553b09ce119e5819b075f1bce538797e333154a20206c557484cdb/harp_device-0.5.0.tar.gz", hash = "sha256:fbeed57addb265e6e040c37b2438c1b8e6e1b2b8524f168f87f8aca98ea42aec", size = 26086, upload-time = "2026-08-25T23:01:40.886Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c2/29/0480975860879ac4afb2149c2b23af337810df93c9901c8628149ebc7b65/harp_python-0.4.2-py3-none-any.whl", hash = "sha256:36902d9f47b5b90e9314e408f03b9ef1bca017cd04160f84c408435e919c6f60", size = 12869, upload-time = "2026-10-21T22:26:23.078Z" },
+    { url = "https://files.pythonhosted.org/packages/03/cd/2303fe6cd78a23fa274f6ffc1943099f450509a89dfd88e94afcbee4db83/harp_device-0.5.0-py3-none-any.whl", hash = "sha256:acf178e38cb943a950914dc69323845c572fef32ce5cb82f6877135395a67bf1", size = 27660, upload-time = "2026-08-25T23:01:35.796Z" },
+]
+
+[[package]]
+name = "harp-protocol"
+version = "0.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6d/7d/48e9ba2d0b8182966a1cc8bba573201ef5256c57b2a172c32e071f34a087/harp_protocol-0.5.0.tar.gz", hash = "sha256:1109c82e4766ae579cec150da125540343dac9c33e8ac171b69f22b3485b1b75", size = 29322, upload-time = "2026-08-25T23:01:41.62Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0e/30/9c92a60a89fbc0360a456201931cfa8002e15c6cbb4a6b252e478eb3f834/harp_protocol-0.5.0-py3-none-any.whl", hash = "sha256:f06d3c69e31c5a5ac5d530006ad003ebf5e552de5eed521a83fb85526d68a152", size = 31172, upload-time = "2026-08-25T23:01:36.993Z" },
 ]
 
 [[package]]

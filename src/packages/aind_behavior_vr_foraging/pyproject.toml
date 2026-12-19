@@ -28,7 +28,7 @@ Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/rel
 
 [project.optional-dependencies]
 
-data = ["contraqctor>=0.6.0, <0.7.0"]
+data = ["contraqctor @ git+https://github.com/AllenNeuralDynamics/contraqctor@eaa1afd4608cc4bbe8387e6e75fa79c35fb5155b"]
 
 [project.scripts]
 vr-foraging = "aind_behavior_vr_foraging.cli:main"
@@ -63,4 +63,7 @@ ignore-words-list = 'nd'
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
+markers = [
+    "integration: loads real sessions from $VRFORAGING_TEST_DATA (skipped when it is not set)",
+]
 testpaths = ["tests"]
