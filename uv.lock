@@ -107,7 +107,7 @@ requires-dist = [
     { name = "aind-behavior-services", specifier = ">=0.13.6" },
     { name = "contraqctor", marker = "extra == 'data'", specifier = ">=0.7.1,<0.8" },
     { name = "pydantic-settings" },
-    { name = "sprigpy", marker = "extra == 'protocol'", specifier = ">=0.1.0" },
+    { name = "sprigpy", marker = "extra == 'protocol'", specifier = ">=0.2.0" },
 ]
 provides-extras = ["data", "protocol"]
 
@@ -3204,7 +3204,7 @@ wheels = [
 
 [[package]]
 name = "sprigpy"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jinja2" },
@@ -3214,9 +3214,9 @@ dependencies = [
     { name = "pyzmq" },
     { name = "tornado" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/eb/e5/467f2a9035c82472a21f828f6afd719fd4e330211b1da7a8012a5cd930fa/sprigpy-0.1.0.tar.gz", hash = "sha256:6fc6449fe0ebb65dced8c37cac84740a4394547e3801139aae3e75a9b32c49b1", size = 100659, upload-time = "2026-12-18T20:58:09.565Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/b8/a174b9286c5ba9c29452865d4887a7ab2845c5a52c143901dae819e16afe/sprigpy-0.2.0.tar.gz", hash = "sha256:a381f073ed3c94a58f9b67c9ea39f80777578726a4a2377c1dc09b8f4ede4a30", size = 130366, upload-time = "2026-12-19T15:13:25.23Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/69/cd3ddd9cf83cfc74296a546c874c95b0b677c84a42e0f8f4115988da0584/sprigpy-0.1.0-py3-none-any.whl", hash = "sha256:8bffd090c549b63f5d19296a4aa361bbc069d7adb90b8ffdbde2b4d856fdb132", size = 49725, upload-time = "2026-12-18T20:58:08.465Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/9e/6ab1a46d5bf75efa13d79bfb06247de9d9730e3ecb335d859e5ce60f047e/sprigpy-0.2.0-py3-none-any.whl", hash = "sha256:b641cb869817d601cf9ba8a872b24d8866047e75cc957c2367370899701f3cb9", size = 53807, upload-time = "2026-12-19T15:13:24.11Z" },
 ]
 
 [[package]]

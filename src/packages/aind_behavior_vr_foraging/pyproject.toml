@@ -29,7 +29,7 @@ Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/rel
 [project.optional-dependencies]
 
 data = ["contraqctor>=0.7.1,<0.8"]
-protocol = ["sprigpy>=0.1.0"]
+protocol = ["sprigpy>=0.2.0"]
 
 [project.scripts]
 vr-foraging = "aind_behavior_vr_foraging.cli:main"
@@ -50,7 +50,6 @@ dev = [
 [tool.ruff]
 line-length = 120
 target-version = 'py311'
-extend-exclude = ["src/aind_behavior_vr_foraging/protocol.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]

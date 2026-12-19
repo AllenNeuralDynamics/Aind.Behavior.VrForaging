@@ -15,7 +15,7 @@ NAMESPACE_PREFIX = "AindVrForagingDataSchema"
 
 
 def main():
-    from sprig.codegen.cli import generate as generate_sprig_protocols
+    from sprig import generate as generate_sprig_protocols
 
     models = [
         aind_behavior_vr_foraging.task_logic.AindVrForagingTaskLogic,
