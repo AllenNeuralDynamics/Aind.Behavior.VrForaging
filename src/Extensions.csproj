@@ -25,7 +25,7 @@
     <PackageReference Include="Bonsai.Dsp.Design" Version="2.9.0" />
     <PackageReference Include="AllenNeuralDynamics.AindBehaviorServices" Version="0.13.9" />
     <PackageReference Include="AllenNeuralDynamics.AindBehaviorServices.Distributions" Version="0.2.0" />
-    <PackageReference Include="BFC.Bonsai.Sprig" Version="0.1.0" />
+    <PackageReference Include="BFC.Bonsai.Sprig" Version="0.2.0" />
 
   </ItemGroup>
 </Project>

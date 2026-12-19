@@ -1327,6 +1327,7 @@
                   <Edge From="24" To="25" Label="Source1" />
                 </Edges>
               </Workflow>
+              <p11:Sequential>true</p11:Sequential>
             </Expression>
             <Expression xsi:type="SubscribeSubject">
               <Name>VrForagingProtocol</Name>
@@ -1436,6 +1437,7 @@
                   <Edge From="15" To="11" Label="Source1" />
                 </Edges>
               </Workflow>
+              <p11:Sequential>true</p11:Sequential>
             </Expression>
             <Expression xsi:type="ExternalizedMapping">
               <Property Name="Value" DisplayName="StartTimeout" />
