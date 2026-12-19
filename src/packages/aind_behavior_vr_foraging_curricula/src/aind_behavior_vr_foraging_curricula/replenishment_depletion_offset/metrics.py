@@ -44,10 +44,10 @@ def past_sessions_from_file(path: os.PathLike) -> list[ReplenishmentSessionMetri
 
 def metrics_from_dataset(data_directory: os.PathLike) -> ReplenishmentCurriculumMetrics:
     base = depletion_metrics_from_dataset(data_directory)
-    input_schemas = vr_foraging_dataset(data_directory)["Behavior"]["InputSchemas"]
-    task_logic = input_schemas["TaskLogic"].load().data
+    metadata = vr_foraging_dataset(data_directory).metadata
+    task_logic = metadata.task.load().data
     patches = task_logic.task_parameters.environment.blocks[0].environment.patches
-    session_id = input_schemas["Session"].load().data.session_name
+    session_id = metadata.session.json["session_name"]
     rate = estimate_replenishment_rate(get_replenishment_function(patches[0]).probability.transition_matrix)
     return ReplenishmentCurriculumMetrics(
         **base.model_dump(),

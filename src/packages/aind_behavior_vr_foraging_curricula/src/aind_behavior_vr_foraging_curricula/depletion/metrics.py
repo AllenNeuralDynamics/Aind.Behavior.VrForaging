@@ -37,24 +37,26 @@ class DepletionCurriculumMetrics(Metrics):
 def metrics_from_dataset(data_directory: os.PathLike) -> DepletionCurriculumMetrics:
     dataset = vr_foraging_dataset(data_directory)
 
-    software_events = dataset["Behavior"]["SoftwareEvents"]
+    software_events = dataset.behavior.software_events
     software_events.load_all()
+    updater_events = dataset.behavior.updater_events
+    updater_events.load_all()
 
     # Get last reward delay offset duration
-    if _has_error_or_empty(software_events["UpdaterRewardDelayOffset"]):
+    if _has_error_or_empty(updater_events.updater_reward_delay_offset):
         last_reward_delay_offset = None
     else:
-        last_reward_delay_offset = software_events["UpdaterRewardDelayOffset"].data["data"].iloc[-1]
+        last_reward_delay_offset = updater_events.updater_reward_delay_offset.data["data"].iloc[-1]
 
     # Calculate water consumed
-    if _has_error_or_empty(software_events["GiveReward"]):
+    if _has_error_or_empty(software_events.give_reward):
         total_water_consumed = 0
     else:
-        total_water_consumed = software_events["GiveReward"].data["data"].sum()
+        total_water_consumed = software_events.give_reward.data["data"].sum()
 
     # Compute patch related metrics
-    choice_events = software_events["ChoiceFeedback"]
-    patches = software_events["ActivePatch"]
+    choice_events = software_events.choice_feedback
+    patches = software_events.active_patch
 
     if _has_error_or_empty(choice_events) or _has_error_or_empty(patches):
         n_patches_visited_per_patch = {0: 0}
@@ -72,11 +74,11 @@ def metrics_from_dataset(data_directory: os.PathLike) -> DepletionCurriculumMetr
                 n_patches_visited_per_patch[int(patches.data["data"].iloc[i]["state_index"])] += 1
 
     # Get reward site related metrics
-    if _has_error_or_empty(software_events["ActiveSite"]):
+    if _has_error_or_empty(software_events.active_site):
         last_reward_site_length = None
         n_reward_sites_traveled = 0
     else:
-        sites_visited = software_events["ActiveSite"].data
+        sites_visited = software_events.active_site.data
         reward_sites = sites_visited[sites_visited["data"].apply(lambda x: x["label"] == "RewardSite")]
         if len(reward_sites) == 0:
             last_reward_site_length = None
@@ -85,7 +87,7 @@ def metrics_from_dataset(data_directory: os.PathLike) -> DepletionCurriculumMetr
             last_reward_site_length = reward_sites["data"].iloc[-1]["length"]
             n_reward_sites_traveled = len(reward_sites)
 
-    last_stop_duration_offset_updater = software_events["UpdaterStopDurationOffset"].data["data"].iloc[-1]
+    last_stop_duration_offset_updater = updater_events.updater_stop_duration_offset.data["data"].iloc[-1]
 
     return DepletionCurriculumMetrics(
         total_water_consumed=total_water_consumed / 1000,
@@ -100,4 +102,4 @@ def metrics_from_dataset(data_directory: os.PathLike) -> DepletionCurriculumMetr
 
 
 def _has_error_or_empty(datastream: SoftwareEvents) -> bool:
-    return datastream.has_error or datastream.data.empty
+    return datastream.has_error or datastream.is_absent or datastream.data.empty

@@ -50,7 +50,7 @@ def _scalar(value) -> float | None:
 def metrics_from_dataset(data_directory: os.PathLike) -> LearningSetsMetrics:
     dataset = vr_foraging_dataset(data_directory)
 
-    task_logic = dataset["Behavior"]["InputSchemas"]["TaskLogic"].load().data
+    task_logic = dataset.metadata.task.load().data
     if isinstance(task_logic, dict):
         task_logic = AindVrForagingTaskLogic.model_validate(task_logic)
 
@@ -61,14 +61,14 @@ def metrics_from_dataset(data_directory: os.PathLike) -> LearningSetsMetrics:
     last_n_neg_sites_per_pair = n_neg_total // N_PAIRS if patch_indices else None
     last_reward_amount = _scalar(patches[0].reward_specification.amount) if patches else None
 
-    total_water_consumed = _try_get_datastream_as_dataframe(dataset["Behavior"]["SoftwareEvents"]["GiveReward"])
-    choices = _try_get_datastream_as_dataframe(dataset["Behavior"]["SoftwareEvents"]["ChoiceFeedback"])
-    visited_patches = _try_get_datastream_as_dataframe(dataset["Behavior"]["SoftwareEvents"]["ActivePatch"])
+    total_water_consumed = _try_get_datastream_as_dataframe(dataset.behavior.software_events.give_reward)
+    choices = _try_get_datastream_as_dataframe(dataset.behavior.software_events.choice_feedback)
+    visited_patches = _try_get_datastream_as_dataframe(dataset.behavior.software_events.active_patch)
     stop_duration_offset = _try_get_datastream_as_dataframe(
-        dataset["Behavior"]["SoftwareEvents"]["UpdaterStopDurationOffset"]
+        dataset.behavior.updater_events.updater_stop_duration_offset
     )
     stop_velocity_threshold = _try_get_datastream_as_dataframe(
-        dataset["Behavior"]["SoftwareEvents"]["UpdaterStopVelocityThreshold"]
+        dataset.behavior.updater_events.updater_stop_velocity_threshold
     )
 
     return LearningSetsMetrics(
