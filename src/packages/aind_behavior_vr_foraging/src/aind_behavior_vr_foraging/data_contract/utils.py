@@ -12,8 +12,9 @@ def calculate_consumed_water(session_path: os.PathLike) -> float | None:
     """
     from aind_behavior_vr_foraging.data_contract import dataset
 
-    reward = dataset(session_path)["Behavior"]["SoftwareEvents"]["GiveReward"].load()
-    extra = dataset(session_path)["Behavior"]["SoftwareEvents"]["ForceGiveReward"].load()
+    software_events = dataset(session_path).behavior.software_events
+    reward = software_events.give_reward.load()
+    extra = software_events.force_give_reward.load()
     total = 0
     if reward.has_data is False and extra.has_data is False:
         return None
