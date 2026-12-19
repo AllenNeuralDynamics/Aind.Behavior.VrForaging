@@ -22,7 +22,7 @@ pytest.importorskip("contraqctor")
 import rich.console
 from contraqctor.contract import print_contract
 
-from aind_behavior_vr_foraging.data_contract import _versions, dataset
+from aind_behavior_vr_foraging.data_contract import dataset, versions
 
 pytestmark = pytest.mark.integration
 
@@ -116,10 +116,12 @@ def test_session_loads(session: pathlib.Path):
     expected = EXPECTED.get(session.name)
     assert expected is not None, f"No expectations recorded for session '{session.name}'; add it to EXPECTED."
 
-    assert _versions().infer_version(session) == expected.version
+    assert versions.infer_version(session) == expected.version
     ds = dataset(session)
     contract = f"{type(ds).__module__.rsplit('.', 1)[-1]}:{type(ds).__name__}"
     assert contract == expected.contract
+    # Only sessions before 0.4 are opened with a best-effort contract.
+    assert (ds.best_effort is not None) == (type(ds).__name__ == "LegacyVrForagingDataset")
 
     ds.load_all()
     errors = {
@@ -133,6 +135,7 @@ def test_session_loads(session: pathlib.Path):
 
     description = ds.describe()
     assert description["metadata"] is not None and description["version"] == type(ds).version
+    assert description["best_effort"] == ds.best_effort
     console = rich.console.Console(file=io.StringIO(), width=200, color_system=None)
     print_contract(ds, console=console)
     assert type(ds).__name__ in console.file.getvalue()  # type: ignore[attr-defined]
