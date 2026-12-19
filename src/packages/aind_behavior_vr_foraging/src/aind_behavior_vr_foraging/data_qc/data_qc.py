@@ -7,7 +7,6 @@ from contraqctor.contract.harp import HarpDevice
 from matplotlib import pyplot as plt
 
 from aind_behavior_vr_foraging.data_contract.v1 import VrForagingDataset
-from aind_behavior_vr_foraging.rig import AindVrForagingRig
 
 
 class VrForagingQcSuite(qc.Suite):
@@ -90,6 +89,11 @@ class Rendering(qc.Suite):
 
     def test_render_latency(self, max_latency: float | None = None):
         """Tests if the render latency is within acceptable bounds."""
+        if self.photodiode_events.empty:
+            return self.fail_test(
+                None,
+                "No photodiode events were recorded (DigitalInputState, DI_PORT0); render latency cannot be measured.",
+            )
         _render_sync_state = self.render_sync_state.copy()
         max_latency = max_latency or (1.0 / self.expected_fps) * 5
         metrics = {}
@@ -232,15 +236,15 @@ class Rendering(qc.Suite):
                 )
 
 
-def _disabled_harp_devices(rig: AindVrForagingRig) -> set[str]:
+def _disabled_harp_devices(rig: dict[str, t.Any]) -> set[str]:
     """Names of optional Harp devices disabled in the rig.
 
     Disabled devices (e.g. the sniff detector for animals without a thermistor) are not logged,
     so their streams fail to load and must be skipped.
     """
     optional_devices = {
-        "HarpSniffDetector": rig.harp_sniff_detector,
-        "HarpEnvironmentSensor": rig.harp_environment_sensor,
+        "HarpSniffDetector": rig.get("harp_sniff_detector"),
+        "HarpEnvironmentSensor": rig.get("harp_environment_sensor"),
     }
     return {name for name, device in optional_devices.items() if device is None}
 
@@ -250,7 +254,9 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     dataset.load_all(strict=False)
     exclude: list[contract.DataStream] = []
     behavior = dataset.behavior
-    rig = dataset.metadata.rig.data
+    # The raw rig file, not the validated model: the QC only reads a few fields, and the rig schema
+    # changed across versions in ways that break validation (0.6 rigs fail the v1 model).
+    rig: dict[str, t.Any] = dataset.metadata.rig.json
 
     disabled_devices = _disabled_harp_devices(rig)
 
@@ -293,10 +299,10 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     )
 
     # Add harp board specific tests
-    if rig.harp_sniff_detector is not None:
+    if rig.get("harp_sniff_detector") is not None:
         _runner.add_suite(qc.harp.HarpSniffDetectorTestSuite(behavior.harp_sniff_detector), "HarpSniffDetector")
 
-    if rig.harp_environment_sensor is not None:
+    if rig.get("harp_environment_sensor") is not None:
         _runner.add_suite(
             qc.harp.HarpEnvironmentSensorTestSuite(behavior.harp_environment_sensor),
             "HarpEnvironmentSensor",
@@ -308,7 +314,8 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     # Add camera qc
     for camera in dataset.behavior_videos:
         _runner.add_suite(
-            qc.camera.CameraTestSuite(camera, expected_fps=rig.triggered_camera_controller.frame_rate), camera.name
+            qc.camera.CameraTestSuite(camera, expected_fps=rig["triggered_camera_controller"]["frame_rate"]),
+            camera.name,
         )
 
     # Add Csv tests
@@ -325,7 +332,7 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     _rendering = Rendering(
         render_sync_state=behavior.renderer.renderer_synch_state,
         photodiode_events=digital_input_state.data.query("message_type == 'Event'")["DI_PORT0"],
-        expected_fps=rig.screen.target_render_frequency,
+        expected_fps=rig["screen"]["target_render_frequency"],
     )
 
     _runner.add_suite(_rendering, "Rendering")
