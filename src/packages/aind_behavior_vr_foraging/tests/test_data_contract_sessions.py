@@ -20,7 +20,7 @@ import pytest
 pytest.importorskip("contraqctor")
 
 import rich.console
-from contraqctor.contract import print_contract
+from contraqctor.contract import ContractVersions, print_contract
 
 from aind_behavior_vr_foraging.data_contract import dataset, versions
 
@@ -117,6 +117,9 @@ def test_session_loads(session: pathlib.Path):
     assert expected is not None, f"No expectations recorded for session '{session.name}'; add it to EXPECTED."
 
     assert versions.infer_version(session) == expected.version
+    reversed_versions = ContractVersions(*reversed(versions.ranges), prerelease=versions.prerelease)
+    assert reversed_versions.infer_version(session) == expected.version  # the order of the ranges does not matter
+    assert reversed_versions.resolve(expected.version) is versions.resolve(expected.version)
     ds = dataset(session)
     contract = f"{type(ds).__module__.rsplit('.', 1)[-1]}:{type(ds).__name__}"
     assert contract == expected.contract
