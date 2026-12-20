@@ -1,4 +1,4 @@
-"""QC entry point: run the VrForaging QC on a session and write a ``contraqctor_qc`` results folder.
+"""QC entry point: run the VrForaging QC on a session and write the results into a folder.
 
 Registered in the ``contraqctor.qc_pipelines`` entry-point group as ``vr_foraging``, so a runner can
 call it without knowing this package::
@@ -68,17 +68,19 @@ def _pipeline_error(exception: Exception) -> Result:
 
 
 def run_qc(session: str | os.PathLike, output: str | os.PathLike) -> UPath:
-    """Run the VrForaging QC on a session and write the results to ``output/contraqctor_qc``.
+    """Run the VrForaging QC on a session and write the results into ``output``.
+
+    Writes ``output/results.json`` and the artifacts in ``output/assets/``.
 
     If the session cannot be opened or the QC runner cannot be built, the results file holds one
     ``error`` result (group ``"pipeline"``) with the traceback instead.
 
     Args:
         session: The root folder of the session.
-        output: The folder to write the ``contraqctor_qc`` folder in.
+        output: The results folder, for example ``<store>/<asset>``.
 
     Returns:
-        The ``contraqctor_qc`` folder.
+        The results folder (``output``).
     """
     folder = UPath(output)
     try:

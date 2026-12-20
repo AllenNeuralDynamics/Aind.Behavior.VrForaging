@@ -28,7 +28,7 @@ Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/rel
 
 [project.optional-dependencies]
 
-data = ["contraqctor @ git+https://github.com/AllenNeuralDynamics/contraqctor@283e3bc9860f7ec7324ccc4be1f99306d837515e", "universal-pathlib"]
+data = ["contraqctor @ git+https://github.com/AllenNeuralDynamics/contraqctor@bef36c55e1cb0551d36aa68d8536cdbba396fc59", "universal-pathlib"]
 
 [project.scripts]
 vr-foraging = "aind_behavior_vr_foraging.cli:main"

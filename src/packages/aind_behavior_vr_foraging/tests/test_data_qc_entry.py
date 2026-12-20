@@ -1,4 +1,4 @@
-"""Tests of the QC entry point that writes a ``contraqctor_qc`` results folder.
+"""Tests of the QC entry point that writes the results into the output folder.
 
 The run on a real session needs ``$VRFORAGING_TEST_DATA`` and is skipped without it::
 
@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("contraqctor")
 
-from contraqctor.qc.results import RESULTS_FILE, RESULTS_FOLDER, ResultsFile
+from contraqctor.qc.results import ASSETS_FOLDER, RESULTS_FILE, ResultsFile
 
 from aind_behavior_vr_foraging.data_qc.entry import run_qc
 
@@ -42,13 +42,14 @@ def test_run_qc_on_an_empty_folder_writes_one_error(tmp_path: pathlib.Path):
     session = tmp_path / "session"
     session.mkdir()
     output = tmp_path / "out"
-    stale = output / RESULTS_FOLDER / "assets"
+    stale = output / ASSETS_FOLDER
     stale.mkdir(parents=True)
     (stale / "old.png").write_bytes(b"stale")
 
     folder = run_qc(session, output)
 
-    assert pathlib.Path(folder) == output / RESULTS_FOLDER
+    assert pathlib.Path(folder) == output
+    assert (output / RESULTS_FILE).is_file()
     results = _read(folder)
     assert len(results.results) == 1
     (entry,) = results.results
@@ -66,7 +67,7 @@ def test_run_qc_on_an_empty_folder_writes_one_error(tmp_path: pathlib.Path):
 def test_run_qc_on_a_session(tmp_path: pathlib.Path):
     folder = run_qc(_session(), tmp_path)
 
-    assert pathlib.Path(folder) == tmp_path / RESULTS_FOLDER
+    assert pathlib.Path(folder) == tmp_path
     results = _read(folder)
     assert results.contract is not None and results.contract.version == "1.0.0"
     assert results.summary.passed >= 80
