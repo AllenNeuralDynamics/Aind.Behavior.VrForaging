@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from contraqctor import contract, qc
 from contraqctor.contract.harp import HarpDevice
-from matplotlib import pyplot as plt
+from matplotlib.figure import Figure
 
 from aind_behavior_vr_foraging.data_contract.v1 import VrForagingDataset
 
@@ -97,7 +97,8 @@ class Rendering(qc.Suite):
         _render_sync_state = self.render_sync_state.copy()
         max_latency = max_latency or (1.0 / self.expected_fps) * 5
         metrics = {}
-        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+        fig = Figure(figsize=(10, 8))
+        axes = fig.subplots(2, 2)
         # Find the first transition that matches the expected direction
         mask = (_render_sync_state["SyncQuadValue"].diff() != 0).shift(0, fill_value=False)
         gpu_toggles = _render_sync_state[mask]
@@ -163,7 +164,6 @@ class Rendering(qc.Suite):
         valid_data = aligned_gpu_photodiode[valid_mask]
 
         if len(valid_data) < 2 or np.unique(valid_data[:, 0]).size < 2:
-            plt.close(fig)
             return self.fail_test(
                 None,
                 f"Insufficient aligned GPU/photodiode pairs for regression ({len(valid_data)} valid rows). "
@@ -219,7 +219,6 @@ class Rendering(qc.Suite):
 
         context = qc.ContextExportableObj.as_context(fig)
         context.update(metrics)
-        fig.show()
 
         match metrics["std_toggle_diff_diff"]:
             case v if v < 0.01:
