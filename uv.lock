@@ -103,7 +103,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aind-behavior-services", specifier = ">=0.13.6" },
-    { name = "contraqctor", marker = "extra == 'data'", git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=6608d5aaea8326d0fe991a46a7b080fdb49a65e1" },
+    { name = "contraqctor", marker = "extra == 'data'", git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=ffbb644aec3f6888d6c50c9c407b114695ca40a4" },
     { name = "pydantic-settings" },
     { name = "universal-pathlib", marker = "extra == 'data'" },
 ]
@@ -828,7 +828,7 @@ wheels = [
 [[package]]
 name = "contraqctor"
 version = "0.6.1"
-source = { git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=6608d5aaea8326d0fe991a46a7b080fdb49a65e1#6608d5aaea8326d0fe991a46a7b080fdb49a65e1" }
+source = { git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=ffbb644aec3f6888d6c50c9c407b114695ca40a4#ffbb644aec3f6888d6c50c9c407b114695ca40a4" }
 dependencies = [
     { name = "aind-behavior-services" },
     { name = "harp-data" },
