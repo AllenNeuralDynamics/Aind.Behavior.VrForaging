@@ -28,10 +28,13 @@ Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/rel
 
 [project.optional-dependencies]
 
-data = ["contraqctor @ git+https://github.com/AllenNeuralDynamics/contraqctor@4a0dc0af6d0adba4eb86e7e4697acd39669ae900"]
+data = ["contraqctor @ git+https://github.com/AllenNeuralDynamics/contraqctor@6608d5aaea8326d0fe991a46a7b080fdb49a65e1", "universal-pathlib"]
 
 [project.scripts]
 vr-foraging = "aind_behavior_vr_foraging.cli:main"
+
+[project.entry-points."contraqctor.qc_pipelines"]
+vr_foraging = "aind_behavior_vr_foraging.data_qc.entry:run_qc"
 
 [tool.uv]
 default-groups = ["dev"]
