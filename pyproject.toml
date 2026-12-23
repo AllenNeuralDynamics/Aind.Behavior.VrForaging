@@ -1,8 +1,5 @@
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
-markers = [
-    "integration: loads real sessions from $VRFORAGING_TEST_DATA (skipped when it is not set)",
-]
 testpaths = [
     "tests/docs",
     "src/packages/aind_behavior_vr_foraging/tests",
