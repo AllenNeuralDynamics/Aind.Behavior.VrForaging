@@ -90,27 +90,6 @@ class SoftwareEventsGroup(Collection):
         name="GiveReward",
         description="The amount of reward given to a subject. The value can be null if no reward was given (P=0) or 0.0 if the reward was delivered but calculated to be 0.",
     )
-    patch_reward_amount = optional(
-        SoftwareEvents(
-            "PatchRewardAmount.json",
-            name="PatchRewardAmount",
-            description="Amount of reward available to be collected in the upcoming site.",
-        )
-    )
-    patch_reward_available = optional(
-        SoftwareEvents(
-            "PatchRewardAvailable.json",
-            name="PatchRewardAvailable",
-            description="Amount of reward left in the patch.",
-        )
-    )
-    patch_reward_probability = optional(
-        SoftwareEvents(
-            "PatchRewardProbability.json",
-            name="PatchRewardProbability",
-            description="Probability of reward being available to be collected in the upcoming site.",
-        )
-    )
     rng_seed = SoftwareEvents(
         "RngSeed.json",
         name="RngSeed",
