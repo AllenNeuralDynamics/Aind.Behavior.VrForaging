@@ -4,18 +4,18 @@ import numpy as np
 import pandas as pd
 from contraqctor import contract, qc
 from contraqctor.contract.harp import HarpDevice
-from matplotlib import pyplot as plt
+from matplotlib.figure import Figure  # never pyplot: the QC runs headless on rig PCs
 
-from aind_behavior_vr_foraging.rig import AindVrForagingRig
+from aind_behavior_vr_foraging.data_contract.v1 import VrForagingDataset
 
 
 class VrForagingQcSuite(qc.Suite):
-    def __init__(self, dataset: contract.Dataset):
+    def __init__(self, dataset: VrForagingDataset):
         self.dataset = dataset
 
     def test_end_session_exists(self):
         """Check that the session has an end event."""
-        end_session = self.dataset["Behavior"]["SoftwareEvents"]["EndSession"]
+        end_session = self.dataset.behavior.software_events.end_session
 
         if not end_session.has_data:
             return self.fail_test(
@@ -30,11 +30,8 @@ class VrForagingQcSuite(qc.Suite):
 
     def test_has_annotations(self):
         """Check that the session has annotations and surfaces them in the context if they exist."""
-        annotations: pd.DataFrame | None
-        try:
-            annotations = self.dataset["Behavior"]["SoftwareEvents"]["Annotations"].read()
-        except (FileNotFoundError, FileExistsError):
-            annotations = None
+        stream = self.dataset.behavior.software_events.annotations
+        annotations = stream.read() if stream.exists() else None
 
         if annotations is None or annotations.empty:
             return self.pass_test(
@@ -92,10 +89,16 @@ class Rendering(qc.Suite):
 
     def test_render_latency(self, max_latency: float | None = None):
         """Tests if the render latency is within acceptable bounds."""
+        if self.photodiode_events.empty:
+            return self.fail_test(
+                None,
+                "No photodiode events were recorded (DigitalInputState, DI_PORT0); render latency cannot be measured.",
+            )
         _render_sync_state = self.render_sync_state.copy()
         max_latency = max_latency or (1.0 / self.expected_fps) * 5
         metrics = {}
-        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+        fig = Figure(figsize=(10, 8))
+        axes = fig.subplots(2, 2)
         # Find the first transition that matches the expected direction
         mask = (_render_sync_state["SyncQuadValue"].diff() != 0).shift(0, fill_value=False)
         gpu_toggles = _render_sync_state[mask]
@@ -161,7 +164,6 @@ class Rendering(qc.Suite):
         valid_data = aligned_gpu_photodiode[valid_mask]
 
         if len(valid_data) < 2 or np.unique(valid_data[:, 0]).size < 2:
-            plt.close(fig)
             return self.fail_test(
                 None,
                 f"Insufficient aligned GPU/photodiode pairs for regression ({len(valid_data)} valid rows). "
@@ -217,7 +219,6 @@ class Rendering(qc.Suite):
 
         context = qc.ContextExportableObj.as_context(fig)
         context.update(metrics)
-        fig.show()
 
         match metrics["std_toggle_diff_diff"]:
             case v if v < 0.01:
@@ -234,29 +235,32 @@ class Rendering(qc.Suite):
                 )
 
 
-def _disabled_harp_devices(rig: AindVrForagingRig) -> set[str]:
+def _disabled_harp_devices(rig: dict[str, t.Any]) -> set[str]:
     """Names of optional Harp devices disabled in the rig.
 
     Disabled devices (e.g. the sniff detector for animals without a thermistor) are not logged,
     so their streams fail to load and must be skipped.
     """
     optional_devices = {
-        "HarpSniffDetector": rig.harp_sniff_detector,
-        "HarpEnvironmentSensor": rig.harp_environment_sensor,
+        "HarpSniffDetector": rig.get("harp_sniff_detector"),
+        "HarpEnvironmentSensor": rig.get("harp_environment_sensor"),
     }
     return {name for name, device in optional_devices.items() if device is None}
 
 
-def make_qc_runner(dataset: contract.Dataset) -> qc.Runner:
+def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     _runner = qc.Runner()
     dataset.load_all(strict=False)
     exclude: list[contract.DataStream] = []
-    rig: AindVrForagingRig = dataset["Behavior"]["InputSchemas"]["Rig"].data
+    behavior = dataset.behavior
+    # The raw rig file, not the validated model: the QC only reads a few fields, and the rig schema
+    # changed across versions in ways that break validation (0.6 rigs fail the v1 model).
+    rig: dict[str, t.Any] = dataset.metadata.rig.json
 
     disabled_devices = _disabled_harp_devices(rig)
 
     # Exclude commands to Harp boards as these are tested separately
-    for cmd in dataset["Behavior"]["HarpCommands"]:
+    for cmd in behavior.harp_commands:
         if cmd.name in disabled_devices:
             continue
         for stream in cmd:
@@ -264,74 +268,70 @@ def make_qc_runner(dataset: contract.Dataset) -> qc.Runner:
                 exclude.append(stream)
 
     # Add Harp tests for ALL Harp devices in the dataset
-    for stream in (_r := dataset["Behavior"]):
+    for stream in behavior:
         if isinstance(stream, HarpDevice) and stream.name not in disabled_devices:
-            commands = t.cast(HarpDevice, _r["HarpCommands"][stream.name])
+            commands = t.cast(HarpDevice, behavior.harp_commands[stream.name])
             _runner.add_suite(qc.harp.HarpDeviceTestSuite(stream, commands), stream.name)
 
     # Also add the HarpOlfactometerExtension if it exists, as it may not be present in all sessions and is not a HarpDevice itself but contains them
-    for stream in dataset["Behavior"]["HarpOlfactometerExtension"]:
+    for stream in behavior.harp_olfactometer_extension:
         if isinstance(stream, HarpDevice):
-            commands = t.cast(HarpDevice, dataset["Behavior"]["HarpCommands"]["HarpOlfactometerExtension"][stream.name])
+            commands = behavior.harp_commands.harp_olfactometer_extension[stream.name]
             _runner.add_suite(qc.harp.HarpDeviceTestSuite(stream, commands), stream.name)
 
     # Add Harp Hub tests
     all_harp_devices = [
         harp_device
-        for harp_device in dataset["Behavior"]
+        for harp_device in behavior
         if isinstance(harp_device, HarpDevice) and harp_device.name not in disabled_devices
     ]
     # Extend from the HarpOlfactometerExtension in case there are additional devices
     all_harp_devices.extend(
-        [
-            harp_device
-            for harp_device in dataset["Behavior"]["HarpOlfactometerExtension"]
-            if isinstance(harp_device, HarpDevice)
-        ]
+        [harp_device for harp_device in behavior.harp_olfactometer_extension if isinstance(harp_device, HarpDevice)]
     )
     _runner.add_suite(
         qc.harp.HarpHubTestSuite(
-            dataset["Behavior"]["HarpClockGenerator"],
+            behavior.harp_clock_generator,
             all_harp_devices,
         ),
         "HarpHub",
     )
 
     # Add harp board specific tests
-    if rig.harp_sniff_detector is not None:
-        _runner.add_suite(
-            qc.harp.HarpSniffDetectorTestSuite(dataset["Behavior"]["HarpSniffDetector"]), "HarpSniffDetector"
-        )
+    if rig.get("harp_sniff_detector") is not None:
+        _runner.add_suite(qc.harp.HarpSniffDetectorTestSuite(behavior.harp_sniff_detector), "HarpSniffDetector")
 
-    if rig.harp_environment_sensor is not None:
+    if rig.get("harp_environment_sensor") is not None:
         _runner.add_suite(
-            qc.harp.HarpEnvironmentSensorTestSuite(dataset["Behavior"]["HarpEnvironmentSensor"]),
+            qc.harp.HarpEnvironmentSensorTestSuite(behavior.harp_environment_sensor),
             "HarpEnvironmentSensor",
         )
 
-    _runner.add_suite(qc.harp.HarpTreadmillTestSuite(dataset["Behavior"]["HarpTreadmill"]), "HarpTreadmill")
-    _runner.add_suite(qc.harp.HarpLicketySplitTestSuite(dataset["Behavior"]["HarpLickometer"]), "HarpLickometer")
+    _runner.add_suite(qc.harp.HarpTreadmillTestSuite(behavior.harp_treadmill), "HarpTreadmill")
+    _runner.add_suite(qc.harp.HarpLicketySplitTestSuite(behavior.harp_lickometer), "HarpLickometer")
 
     # Add camera qc
-    for camera in dataset["BehaviorVideos"]:
+    for camera in dataset.behavior_videos:
         _runner.add_suite(
-            qc.camera.CameraTestSuite(camera, expected_fps=rig.triggered_camera_controller.frame_rate), camera.name
+            qc.camera.CameraTestSuite(camera, expected_fps=rig["triggered_camera_controller"]["frame_rate"]),
+            camera.name,
         )
 
     # Add Csv tests
-    csv_streams = [stream for stream in dataset.iter_all() if isinstance(stream, contract.csv.Csv)]
+    csv_streams = [stream for stream in dataset.walk() if isinstance(stream, contract.csv.Csv)]
     for stream in csv_streams:
         _runner.add_suite(qc.csv.CsvTestSuite(stream), stream.name)
 
     # Add the VR foraging specific tests
     _runner.add_suite(VrForagingQcSuite(dataset), "VrForaging")
 
+    # Registers are not split into one column per bit by default; changing the setting reloads the register.
+    digital_input_state = behavior.harp_behavior.digital_input_state
+    digital_input_state.demux_bit_masks = True
     _rendering = Rendering(
-        render_sync_state=dataset["Behavior"]["OperationControl"]["RendererSynchState"],
-        photodiode_events=t.cast(pd.DataFrame, dataset["Behavior"]["HarpBehavior"]["DigitalInputState"].data).query(
-            "MessageType == 'EVENT'"
-        )["DIPort0"],
-        expected_fps=rig.screen.target_render_frequency,
+        render_sync_state=behavior.renderer.renderer_synch_state,
+        photodiode_events=digital_input_state.data.query("message_type == 'Event'")["DI_PORT0"],
+        expected_fps=rig["screen"]["target_render_frequency"],
     )
 
     _runner.add_suite(_rendering, "Rendering")

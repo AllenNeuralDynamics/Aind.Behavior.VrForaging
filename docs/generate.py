@@ -11,7 +11,6 @@ Usage (from the repository root)::
 
 import importlib
 import logging
-import re
 import shutil
 from pathlib import Path
 
@@ -44,19 +43,13 @@ def copy_schemas() -> None:
 
 def generate_dataset_fragment() -> None:
     try:
-        import aind_behavior_vr_foraging.data_contract as contract
+        from contraqctor.contract.render import to_html
 
-        html = contract.render_dataset()
-        style_match = re.search(r"<style>(.*?)</style>", html, re.DOTALL)
-        raw_css = style_match.group(1) if style_match else ""
-        # Scope every rule under .dataset-tree so it doesn't leak into the theme
-        scoped_css = re.sub(
-            r"(?m)^(\s*)(\w[\w\s,:.#-]*)\s*\{", r"\1.dataset-tree \2 {", raw_css
-        )
-        scoped_css = scoped_css.replace(".dataset-tree body {", ".dataset-tree {")
-        body_match = re.search(r"<body>(.*?)</body>", html, re.DOTALL)
-        body_html = body_match.group(1).strip() if body_match else html
-        fragment = f'<style>{scoped_css}</style>\n<div class="dataset-tree">\n{body_html}\n</div>\n'
+        from aind_behavior_vr_foraging.data_contract import versions
+
+        # An HTML fragment whose CSS is already scoped to its own container.
+        html = to_html(versions.describe(versions.latest.version))
+        fragment = f'<div class="dataset-tree">\n{html}\n</div>\n'
         (ASSETS_DIR / "dataset_fragment.html").write_text(fragment, encoding="utf-8")
         log.info("Generated docs/assets/dataset_fragment.html")
     except Exception as e:

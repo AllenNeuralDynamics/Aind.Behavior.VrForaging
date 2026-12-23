@@ -40,7 +40,7 @@ def _try_get_datastream_as_dataframe(datastream: SoftwareEvents) -> pd.DataFrame
 def metrics_from_dataset(data_directory: os.PathLike) -> SingleSiteMetrics:
     dataset = vr_foraging_dataset(data_directory)
 
-    task_logic = dataset["Behavior"]["InputSchemas"]["TaskLogic"].load().data
+    task_logic = dataset.metadata.task.load().data
     if isinstance(task_logic, dict):
         task_logic = AindVrForagingTaskLogic.model_validate(task_logic)
 
@@ -49,16 +49,14 @@ def metrics_from_dataset(data_directory: os.PathLike) -> SingleSiteMetrics:
         set(cast(int, p.state_index) for p in task_logic.task_parameters.environment.blocks[0].environment.patches)
     )
 
-    total_water_consumed = _try_get_datastream_as_dataframe(dataset["Behavior"]["SoftwareEvents"]["GiveReward"])
-    choices = _try_get_datastream_as_dataframe(dataset["Behavior"]["SoftwareEvents"]["ChoiceFeedback"])
+    total_water_consumed = _try_get_datastream_as_dataframe(dataset.behavior.software_events.give_reward)
+    choices = _try_get_datastream_as_dataframe(dataset.behavior.software_events.choice_feedback)
     stop_velocity_threshold = _try_get_datastream_as_dataframe(
-        dataset["Behavior"]["SoftwareEvents"]["UpdaterStopVelocityThreshold"]
+        dataset.behavior.updater_events.updater_stop_velocity_threshold
     )
-    reward_delay_offset = _try_get_datastream_as_dataframe(
-        dataset["Behavior"]["SoftwareEvents"]["UpdaterRewardDelayOffset"]
-    )
+    reward_delay_offset = _try_get_datastream_as_dataframe(dataset.behavior.updater_events.updater_reward_delay_offset)
 
-    visited_patches = _try_get_datastream_as_dataframe(dataset["Behavior"]["SoftwareEvents"]["ActivePatch"])
+    visited_patches = _try_get_datastream_as_dataframe(dataset.behavior.software_events.active_patch)
 
     visited_patches_per_index = (
         (
