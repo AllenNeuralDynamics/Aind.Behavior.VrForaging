@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from contraqctor import contract, qc
 from contraqctor.contract.harp import HarpDevice
-from matplotlib.figure import Figure
+from matplotlib.figure import Figure  # never pyplot: the QC runs headless on rig PCs
 
 from aind_behavior_vr_foraging.data_contract.v1 import VrForagingDataset
 
