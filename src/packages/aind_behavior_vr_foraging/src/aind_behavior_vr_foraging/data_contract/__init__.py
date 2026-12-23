@@ -5,7 +5,6 @@ task logic file; without one, the latest contract is used (with a warning).
 """
 
 from contraqctor.contract import ContractVersions, VersionRange
-from contraqctor.contract.render import to_html
 
 from . import v0_4_0, v0_5_0, v0_6_0, v1
 
@@ -20,8 +19,3 @@ versions = ContractVersions(
     prerelease="warn",
 )
 dataset = versions.open
-
-
-def render_dataset(version: str | None = None) -> str:
-    """Render the contract of a version (the latest by default) as an HTML tree."""
-    return to_html(versions.describe(version or versions.latest.version))

@@ -43,10 +43,12 @@ def copy_schemas() -> None:
 
 def generate_dataset_fragment() -> None:
     try:
-        import aind_behavior_vr_foraging.data_contract as contract
+        from contraqctor.contract.render import to_html
+
+        from aind_behavior_vr_foraging.data_contract import versions
 
         # An HTML fragment whose CSS is already scoped to its own container.
-        html = contract.render_dataset()
+        html = to_html(versions.describe(versions.latest.version))
         fragment = f'<div class="dataset-tree">\n{html}\n</div>\n'
         (ASSETS_DIR / "dataset_fragment.html").write_text(fragment, encoding="utf-8")
         log.info("Generated docs/assets/dataset_fragment.html")
