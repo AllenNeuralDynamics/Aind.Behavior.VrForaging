@@ -17,7 +17,7 @@ readme = {file = "README.md", content-type = "text/markdown"}
 
 dependencies = [
   "aind_behavior_services>=0.13.6",
-  "pydantic-settings"
+  "pydantic-settings",
 ]
 
 [project.urls]
@@ -29,6 +29,7 @@ Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.VrForaging/rel
 [project.optional-dependencies]
 
 data = ["contraqctor>=0.7.1,<0.8"]
+protocol = ["sprigpy>=0.2.0"]
 
 [project.scripts]
 vr-foraging = "aind_behavior_vr_foraging.cli:main"
