@@ -48,7 +48,8 @@ class VrForagingQcSuite(qc.Suite):
 
 class Rendering(qc.Suite):
     def __init__(self, render_sync_state: contract.csv.Csv, photodiode_events: pd.Series, expected_fps: float):
-        self.render_sync_state = render_sync_state.data
+        # Sessions before 0.4 spell the column "SynchQuadValue"
+        self.render_sync_state = render_sync_state.data.rename(columns={"SynchQuadValue": "SyncQuadValue"})
         self.photodiode_events = photodiode_events
         self.expected_fps = expected_fps
 
@@ -252,6 +253,11 @@ def _disabled_harp_devices(rig: dict[str, t.Any]) -> set[str]:
     return {name for name, device in optional_devices.items() if device is None}
 
 
+def _present(stream: contract.DataStream) -> bool:
+    """Whether a stream is in the session: an optional stream that is missing (pre-0.4 rigs) is not."""
+    return not (stream.is_absent or (stream.optional and not stream.exists()))
+
+
 def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     _runner = qc.Runner()
     dataset.load_all(strict=False)
@@ -273,7 +279,7 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
 
     # Add Harp tests for ALL Harp devices in the dataset
     for stream in behavior:
-        if isinstance(stream, HarpDevice) and stream.name not in disabled_devices:
+        if isinstance(stream, HarpDevice) and _present(stream) and stream.name not in disabled_devices:
             commands = t.cast(HarpDevice, behavior.harp_commands[stream.name])
             _runner.add_suite(qc.harp.HarpDeviceTestSuite(stream, commands), stream.name)
 
@@ -289,7 +295,7 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     all_harp_devices = [
         harp_device
         for harp_device in behavior
-        if isinstance(harp_device, HarpDevice) and harp_device.name not in disabled_devices
+        if isinstance(harp_device, HarpDevice) and _present(harp_device) and harp_device.name not in disabled_devices
     ]
     # Extend from the HarpOlfactometerExtension in case there are additional devices
     all_harp_devices.extend(
@@ -313,7 +319,8 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
             "HarpEnvironmentSensor",
         )
 
-    _runner.add_suite(qc.harp.HarpTreadmillTestSuite(behavior.harp_treadmill), "HarpTreadmill")
+    if _present(behavior.harp_treadmill):
+        _runner.add_suite(qc.harp.HarpTreadmillTestSuite(behavior.harp_treadmill), "HarpTreadmill")
     _runner.add_suite(qc.harp.HarpLicketySplitTestSuite(behavior.harp_lickometer), "HarpLickometer")
 
     # Add camera qc
