@@ -15,9 +15,7 @@ class VrForagingQcSuite(qc.Suite):
 
     def test_end_session_exists(self):
         """Check that the session has an end event."""
-        end_session = getattr(self.dataset.behavior.software_events, "end_session", None)
-        if end_session is None:
-            return self.skip_test("This contract version has no EndSession event.")
+        end_session = self.dataset.behavior.software_events.end_session
 
         if not end_session.has_data:
             return self.fail_test(
@@ -32,9 +30,7 @@ class VrForagingQcSuite(qc.Suite):
 
     def test_has_annotations(self):
         """Check that the session has annotations and surfaces them in the context if they exist."""
-        stream = getattr(self.dataset.behavior.software_events, "annotations", None)
-        if stream is None:
-            return self.skip_test("This contract version has no Annotations stream.")
+        stream = self.dataset.behavior.software_events.annotations
         annotations = stream.read() if stream.exists() else None
 
         if annotations is None or annotations.empty:
@@ -277,10 +273,8 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
             commands = t.cast(HarpDevice, behavior.harp_commands[stream.name])
             _runner.add_suite(qc.harp.HarpDeviceTestSuite(stream, commands), stream.name)
 
-    # Also add the HarpOlfactometerExtension if it exists: contracts before 0.6 do not declare it,
-    # and it is not a HarpDevice itself but contains them
-    olfactometer_extension = getattr(behavior, "harp_olfactometer_extension", None) or []
-    for stream in olfactometer_extension:
+    # Also add the HarpOlfactometerExtension if it exists, as it may not be present in all sessions and is not a HarpDevice itself but contains them
+    for stream in behavior.harp_olfactometer_extension:
         if isinstance(stream, HarpDevice):
             commands = behavior.harp_commands.harp_olfactometer_extension[stream.name]
             _runner.add_suite(qc.harp.HarpDeviceTestSuite(stream, commands), stream.name)
@@ -293,7 +287,7 @@ def make_qc_runner(dataset: VrForagingDataset) -> qc.Runner:
     ]
     # Extend from the HarpOlfactometerExtension in case there are additional devices
     all_harp_devices.extend(
-        [harp_device for harp_device in olfactometer_extension if isinstance(harp_device, HarpDevice)]
+        [harp_device for harp_device in behavior.harp_olfactometer_extension if isinstance(harp_device, HarpDevice)]
     )
     _runner.add_suite(
         qc.harp.HarpHubTestSuite(

@@ -29,7 +29,7 @@ pytestmark = pytest.mark.integration
 
 DATA_ENV = "VRFORAGING_TEST_DATA"
 
-_OLDEST_TESTED = Version("0.4")
+_OLDEST_TESTED = Version("0.6")
 """Sessions before this task version are opened best effort; their load errors are expected."""
 
 
@@ -53,29 +53,7 @@ _V06_CAMERAS = {
     "BehaviorVideos::SideCamera": _NO_VIDEO,
 }
 
-_CLOCK_GENERATOR_FW_1_1 = (
-    "register added in TimestampGeneratorGen3 firmware 1.2; the device ran firmware 1.1 and the 1.1 "
-    "device.yml does not parse with the current Harp schema, so the contract pins the 1.2 one"
-)
-
-_TREADMILL_EARLY_FW = (
-    "register declared by every published treadmill device.yml but absent from this early firmware's read dump"
-)
-
 EXPECTED: dict[str, Expected] = {
-    "behavior_754559_2024-08-26_09-24-17": Expected(
-        "0.4.0",
-        "v0_4_0:VrForagingDataset",
-        {
-            "Behavior::HarpClockGenerator::Timer": _CLOCK_GENERATOR_FW_1_1,
-            "Behavior::HarpClockGenerator::TimerFrequency": _CLOCK_GENERATOR_FW_1_1,
-            "Behavior::HarpTreadmill::ResetTareSensors": _TREADMILL_EARLY_FW,
-            "Behavior::HarpTreadmill::EnableTorqueLimit": _TREADMILL_EARLY_FW,
-            "Behavior::HarpTreadmill::TorqueLimitState": _TREADMILL_EARLY_FW,
-            "BehaviorVideos::FaceCamera": _NO_VIDEO,
-            "BehaviorVideos::SideCamera": _NO_VIDEO,
-        },
-    ),
     "behavior_815103_2025-11-05_22-52-21": Expected("0.6.1", "v0_6_0:VrForagingDataset", _V06_CAMERAS),
     "behavior_815103_2025-11-24_22-54-13": Expected("0.6.2", "v0_6_0:VrForagingDataset", _V06_CAMERAS),
     "behavior_808728_2025-12-10_20-40-41": Expected("0.6.3", "v0_6_0:VrForagingDataset", _V06_CAMERAS),
