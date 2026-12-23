@@ -102,7 +102,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aind-behavior-services", specifier = ">=0.13.6" },
-    { name = "contraqctor", marker = "extra == 'data'", specifier = ">=0.7,<0.8" },
+    { name = "contraqctor", marker = "extra == 'data'", specifier = ">=0.7.1,<0.8" },
     { name = "pydantic-settings" },
 ]
 provides-extras = ["data"]
@@ -825,7 +825,7 @@ wheels = [
 
 [[package]]
 name = "contraqctor"
-version = "0.7.0"
+version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aind-behavior-services" },
@@ -846,9 +846,9 @@ dependencies = [
     { name = "semver" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/ac/58aa9deed6e9ddcccbd49538887c3a2e0c77e54233d9537b49585385c793/contraqctor-0.7.0.tar.gz", hash = "sha256:e0ae756d594f1648d97027723870432a1883dff696b6a108883e76b99d4a5fd4", size = 117959, upload-time = "2026-12-23T16:37:13.798Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/82/57/5ac26db14b7d5676434d57f9731584e09073f2bb5cb512cba8efa9b8dedd/contraqctor-0.7.1.tar.gz", hash = "sha256:e6949e765439e3c5e8b2850394fbeccef930586500f47f5bccd83c12b2b1b99b", size = 118158, upload-time = "2026-12-23T17:32:53.179Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/1b/183a362a94aeda161468d515cdd3b02d3c02739fad2bcdccf3a55cfccd55/contraqctor-0.7.0-py3-none-any.whl", hash = "sha256:ebdb782cb613a5b895597720785dc0db8b5e04677543bc59841284c42769667e", size = 137809, upload-time = "2026-12-23T16:37:12.76Z" },
+    { url = "https://files.pythonhosted.org/packages/30/51/0d8bfea2c72d0f066181508e1af1488210c829138e74d538dc7a883fe8c1/contraqctor-0.7.1-py3-none-any.whl", hash = "sha256:2cf55392730f6ad82d0adae29348132839898d38338cc14b3616169ac98d4fd0", size = 137981, upload-time = "2026-12-23T17:32:52.24Z" },
 ]
 
 [[package]]
