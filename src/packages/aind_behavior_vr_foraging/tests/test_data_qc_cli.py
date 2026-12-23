@@ -42,3 +42,18 @@ def test_output_path_writes_results_and_assets(tmp_path: pathlib.Path, monkeypat
     statuses = sorted(entry["status"] for entry in results["results"])
     assert statuses == ["failed", "passed"]
     assert any((output / ASSETS_FOLDER).glob("*.png"))
+
+
+def test_version_is_read_from_the_session(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch):
+    calls = []
+
+    def _dataset(path, version=None):
+        calls.append(version)
+        return None
+
+    monkeypatch.setattr(data_contract, "dataset", _dataset)
+    monkeypatch.setattr(data_qc, "make_qc_runner", lambda _dataset: qc.Runner())
+
+    DataQcCli(data_path=tmp_path).cli_cmd()
+
+    assert calls == [None]
