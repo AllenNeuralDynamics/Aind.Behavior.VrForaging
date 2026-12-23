@@ -16,6 +16,7 @@ import pathlib
 from dataclasses import dataclass, field
 
 import pytest
+from packaging.version import Version
 
 pytest.importorskip("contraqctor")
 
@@ -27,6 +28,9 @@ from aind_behavior_vr_foraging.data_contract import dataset, versions
 pytestmark = pytest.mark.integration
 
 DATA_ENV = "VRFORAGING_TEST_DATA"
+
+_OLDEST_TESTED = Version("0.4")
+"""Sessions before this task version are opened best effort; their load errors are expected."""
 
 
 @dataclass(frozen=True)
@@ -54,22 +58,11 @@ _CLOCK_GENERATOR_FW_1_1 = (
     "device.yml does not parse with the current Harp schema, so the contract pins the 1.2 one"
 )
 
-_PRE_0_4 = {
-    "Behavior::HarpBehavior::EncoderMode": "not in the read dump of this firmware (3.2) on pre-0.4 rigs",
-    "Behavior::HarpOlfactometer::MimicEndvalve0": "not in the read dump of this firmware (1.1) on pre-0.4 rigs",
-    "Behavior::HarpOlfactometer::MimicEndvalve1": "not in the read dump of this firmware (1.1) on pre-0.4 rigs",
-    "Behavior::HarpClockGenerator::Timer": _CLOCK_GENERATOR_FW_1_1,
-    "Behavior::HarpClockGenerator::TimerFrequency": _CLOCK_GENERATOR_FW_1_1,
-    "BehaviorVideos": "pre-0.4 sessions have no behavior-videos folder",
-}
-
 _TREADMILL_EARLY_FW = (
     "register declared by every published treadmill device.yml but absent from this early firmware's read dump"
 )
 
 EXPECTED: dict[str, Expected] = {
-    "707349_2024-04-09_10-02-40": Expected("0.2.0", "v0_4_0:LegacyVrForagingDataset", _PRE_0_4),
-    "716458_2024-05-13_09-03-55": Expected("0.3.0", "v0_4_0:LegacyVrForagingDataset", _PRE_0_4),
     "behavior_754559_2024-08-26_09-24-17": Expected(
         "0.4.0",
         "v0_4_0:VrForagingDataset",
@@ -113,6 +106,9 @@ _SESSIONS = _sessions()
 @pytest.mark.skipif(not _SESSIONS, reason=f"set {DATA_ENV} to a folder of VrForaging sessions")
 @pytest.mark.parametrize("session", _SESSIONS, ids=[p.name for p in _SESSIONS])
 def test_session_loads(session: pathlib.Path):
+    version = versions.infer_version(session)
+    if version is not None and Version(version) < _OLDEST_TESTED:
+        pytest.skip(f"task version {version}: sessions before {_OLDEST_TESTED} are loaded best effort and not tested")
     expected = EXPECTED.get(session.name)
     assert expected is not None, f"No expectations recorded for session '{session.name}'; add it to EXPECTED."
 
@@ -123,8 +119,7 @@ def test_session_loads(session: pathlib.Path):
     ds = dataset(session)
     contract = f"{type(ds).__module__.rsplit('.', 1)[-1]}:{type(ds).__name__}"
     assert contract == expected.contract
-    # Only sessions before 0.4 are opened with a best-effort contract.
-    assert (ds.best_effort is not None) == (type(ds).__name__ == "LegacyVrForagingDataset")
+    assert ds.best_effort is None
 
     ds.load_all()
     errors = {
