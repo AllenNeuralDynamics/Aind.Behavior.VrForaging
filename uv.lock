@@ -102,7 +102,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aind-behavior-services", specifier = ">=0.13.6" },
-    { name = "contraqctor", marker = "extra == 'data'", git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=8ffe75a653dc4863241f3d5add67c64dd23f0e9e" },
+    { name = "contraqctor", marker = "extra == 'data'", specifier = ">=0.7,<0.8" },
     { name = "pydantic-settings" },
 ]
 provides-extras = ["data"]
@@ -825,8 +825,8 @@ wheels = [
 
 [[package]]
 name = "contraqctor"
-version = "0.6.1"
-source = { git = "https://github.com/AllenNeuralDynamics/contraqctor?rev=8ffe75a653dc4863241f3d5add67c64dd23f0e9e#8ffe75a653dc4863241f3d5add67c64dd23f0e9e" }
+version = "0.7.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aind-behavior-services" },
     { name = "harp-data" },
@@ -845,6 +845,10 @@ dependencies = [
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "semver" },
     { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f7/ac/58aa9deed6e9ddcccbd49538887c3a2e0c77e54233d9537b49585385c793/contraqctor-0.7.0.tar.gz", hash = "sha256:e0ae756d594f1648d97027723870432a1883dff696b6a108883e76b99d4a5fd4", size = 117959, upload-time = "2026-12-23T16:37:13.798Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2a/1b/183a362a94aeda161468d515cdd3b02d3c02739fad2bcdccf3a55cfccd55/contraqctor-0.7.0-py3-none-any.whl", hash = "sha256:ebdb782cb613a5b895597720785dc0db8b5e04677543bc59841284c42769667e", size = 137809, upload-time = "2026-12-23T16:37:12.76Z" },
 ]
 
 [[package]]
