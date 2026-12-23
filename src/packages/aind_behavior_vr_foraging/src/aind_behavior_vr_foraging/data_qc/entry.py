@@ -11,13 +11,13 @@ call it without knowing this package::
 
 import logging
 import os
+import pathlib
 import traceback
 
 from contraqctor.contract import Dataset
 from contraqctor.qc.base import Result, Status
 from contraqctor.qc.results import write_results
 from packaging.version import InvalidVersion, Version
-from upath import UPath
 
 from ..data_contract import v1, versions
 from .data_qc import make_qc_runner
@@ -67,7 +67,7 @@ def _pipeline_error(exception: Exception) -> Result:
     )
 
 
-def run_qc(session: str | os.PathLike, output: str | os.PathLike) -> UPath:
+def run_qc(session: str | os.PathLike, output: str | os.PathLike) -> pathlib.Path:
     """Run the VrForaging QC on a session and write the results into ``output``.
 
     Writes ``output/results.json`` and the artifacts in ``output/assets/``.
@@ -77,12 +77,12 @@ def run_qc(session: str | os.PathLike, output: str | os.PathLike) -> UPath:
 
     Args:
         session: The root folder of the session.
-        output: The results folder, for example ``<store>/<asset>``.
+        output: The results folder on disk, for example ``<output>/<asset>``.
 
     Returns:
         The results folder (``output``).
     """
-    folder = UPath(output)
+    folder = pathlib.Path(output)
     try:
         dataset = _open(session)
         runner = make_qc_runner(dataset)
