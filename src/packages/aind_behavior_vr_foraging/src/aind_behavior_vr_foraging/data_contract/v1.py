@@ -16,6 +16,7 @@ from contraqctor.contract.json import SoftwareEvents
 from contraqctor.contract.mux import MapFromPaths
 from contraqctor.contract.text import Text
 
+from aind_behavior_vr_foraging import __semver__
 from aind_behavior_vr_foraging.rig import AindVrForagingRig
 from aind_behavior_vr_foraging.task_logic import AindVrForagingTaskLogic
 
@@ -287,7 +288,7 @@ class Behavior(Collection):
 class VrForagingDataset(Dataset):
     """A VrForaging dataset"""
 
-    version = "1.0.0"
+    version = __semver__
     behavior = Behavior("behavior", name="Behavior")
     metadata = Metadata(
         "behavior/Logs",
