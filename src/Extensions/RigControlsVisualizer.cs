@@ -83,7 +83,7 @@ public class RigShortcutsVisualizer
     [Description("Whether the buttons are drawn.")]
     public bool Visible { get; set; }
 
-    [Description("Whether the buttons can be pressed. Map it from EnableExperimentUI.")]
+    [Description("Whether the buttons can be pressed. Map it from EnableExperimentUI. The reward button ignores this and is always enabled.")]
     public bool Enabled { get; set; }
 
     public IObservable<RigControlCommand> Process<TTickSource>(IObservable<TTickSource> frames)
@@ -96,9 +96,12 @@ public class RigShortcutsVisualizer
     {
         RigControlKind? pressed = null;
         var size = RigControlLoop.ButtonSize(2);
-        ImGui.BeginDisabled(!Enabled);
+        // Always enabled, even while the task runs.
         if (ImGuiWidgets.ColoredButton("Give reward##RigReward", ImGuiWidgets.Primary, size)) pressed = RigControlKind.ForceReward;
         ImGui.SameLine();
+
+        // Everything else locks while the task runs. Add new buttons inside this block.
+        ImGui.BeginDisabled(!Enabled);
         if (ImGui.Button("Play sound##RigAudio", size)) pressed = RigControlKind.TriggerAudio;
         ImGui.EndDisabled();
         return pressed;
