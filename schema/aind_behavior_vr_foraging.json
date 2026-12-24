@@ -217,8 +217,8 @@
           "type": "string"
         },
         "version": {
-          "const": "1.4.3",
-          "default": "1.4.3",
+          "const": "1.5.0-rc1",
+          "default": "1.5.0-rc1",
           "title": "Version",
           "type": "string"
         },
@@ -603,8 +603,8 @@
           "description": "Parameters of the task logic"
         },
         "version": {
-          "const": "1.4.3",
-          "default": "1.4.3",
+          "const": "1.5.0-rc1",
+          "default": "1.5.0-rc1",
           "title": "Version",
           "type": "string"
         },
